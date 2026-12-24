@@ -1,3 +1,4 @@
+--prefer-binary
 numpy
 pillow
 trimesh

@@ -27,9 +27,10 @@ def outside(V, F, rays=48):
 
 class Page:
     """A square texture page split into square slots."""
-    def __init__(self, slot=128, size=256):
+    def __init__(self, slot=128, size=256, block=None):
+        block = block or slot
         self.img = Image.new('RGBA', (size, size), (0, 0, 0, 255)); self.slot = slot; self.size = size
-        self.rects = {}; self.free = [(x, y, slot) for y in range(0, size, slot) for x in range(0, size, slot)]
+        self.rects = {}; self.free = [(x, y, block) for y in range(0, size, block) for x in range(0, size, block)]
         self.swatches = []
     def add(self, key, img, size=None):
         if key in self.rects: return self.rects[key]
@@ -53,8 +54,8 @@ class Page:
 
 class Bake:
     """Triangle soup: P positions, T texcoords (image space, v down), N normals, E emission, H flicker phase."""
-    def __init__(self, slot=128, size=256):
-        self.page = Page(slot, size); self.parts = []; self.cache = {}; self.lights = []; self.ground = None; self.groundparts = []
+    def __init__(self, slot=128, size=256, block=None):
+        self.page = Page(slot, size, block); self.parts = []; self.cache = {}; self.lights = []; self.ground = None; self.groundparts = []
     def load(self, path):
         if path in self.cache: return self.cache[path]
         out = []

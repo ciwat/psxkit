@@ -141,15 +141,18 @@ def tidy(s):
 
 def build(scene, lib, out):
     """Write all files for a scene. Returns a report."""
-    t0 = time.time(); s = tidy(scene); name = s['name']; b = Bake(128, PAGE); m = Bake(); m.page = b.page; edge = s.get('max_edge', 3); said = io.StringIO()
+    t0 = time.time(); s = tidy(scene); name = s['name']; b = Bake(128, PAGE, 256); m = Bake(); m.page = b.page; edge = s.get('max_edge', 3); said = io.StringIO()
     mover = s.get('mover') or {}; base = os.path.join(out, 'psx_' + name)
     with contextlib.redirect_stdout(said):
         try:
-            add_ground(b, s.get('ground'))
-            order = sorted(range(len(s['items'])), key=lambda i: s['items'][i]['model'].startswith('shape/'))         # small textures last
+            def texels(i):                                     # largest textures first, or the page fragments
+                it = s['items'][i]; mo = it['model']
+                return 0 if mo.startswith('shape/') else DETAIL[it.get('detail', 'high')][1] if is_scan(mo) else 128
+            order = sorted(range(len(s['items'])), key=texels, reverse=True)
             for i in order:
                 it = s['items'][i]; moving = mover.get('item') == i
                 add_item(m if moving else b, b, lib, it, edge, (0, 0, 0) if moving else None)
+            add_ground(b, s.get('ground'))
         except ValueError as e:
             if isinstance(e, SceneError): raise
             raise SceneError('The texture page is full. Use fewer different models, or set some scans to low detail.' if 'page is full' in str(e) else 'Could not read "%s": %s' % (s['items'][i]['model'], e))

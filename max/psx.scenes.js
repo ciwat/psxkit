@@ -1,11 +1,13 @@
 // Drives the PSX demo scenes.
 // in:  bang = next frame | scene dungeon|city|mars|hangar|fossils|reef|statues|anatomy|colossus | reload | reset | speed 1.
 //      step = new texture scramble | tempo <bpm> = step by itself on every beat, 0 = off
+//      walk 1|0 = walk around with [v8 psx.walk.js], or follow the guided camera
 //      set <param> <values> = override any psx.material param until "clear"
-// out: 0 material  1 sky  2 jit.gl.camera  3 world matrix  4 mover matrix  5 mover mesh  6 texture  7 sky mesh
+// out: 0 material  1 sky  2 jit.gl.camera  3 world matrix  4 mover matrix  5 mover mesh  6 texture  7 sky mesh  8 psx.walk.js
 autowatch = 1;
-outlets = 8;
+outlets = 9;
 
+var walking = 0, view = { pos: [0, 0, 0], right: [1, 0, 0], up: [0, 1, 0], fwd: [0, 0, -1], tanfov: [0.829, 0.466], lap: 0 };
 var seed = 0, bpm = 0, beat = 0;
 var FOV = 50, ASPECT = 16 / 9;         // vertical lens angle, node width / height
 
@@ -126,6 +128,10 @@ var SCENES = {
         sky: { zenith: [0.01, 0.015, 0.06], stars: [1] },
         frame: function (t) {                                   // the street repeats every 30 units
             var z = -((t * 8) % 30), on = Math.floor(t * 5) % 2, sway = 0.5 * Math.sin(t * 0.4);
+            if (walking) {                                      // one car on an endless street, seen from wherever you are
+                var me = view.pos[2] - view.lap * 30, gap = -t * 8 - me + 64;
+                z = view.pos[2] + gap - Math.floor(gap / 128) * 128 - 64;
+            }
             return { eye: [0.4 + sway, 2.7, z + 8.5, 0.7, 1.3, z - 6],
                 position: [0.85, 0.5 + 0.02 * Math.sin(t * 23), z], rotate: [0, 180, 0],
                 lights: [[0.3, 2.0, z, 10, on ? 1.5 : 0, 0, 0.05], [1.4, 2.0, z, 10, 0, 0.1, on ? 0 : 1.8],
@@ -157,11 +163,27 @@ function params() {
     for (k in s.material) send(0, k, s.material[k]);
     for (k in s.sky) send(1, k, s.sky[k]);
     send(1, "fog_color", s.material.fog_color);
+    send(0, "affine", [walking ? 0.7 : 1]);      // full warp swims underfoot
+    send(0, "fog_radial", [walking]);
     for (k in overrides) apply(k, overrides[k]);
 }
 function apply(k, v) {
     send(0, k, v);
     if (k == "fog_color" || k == "bits" || k == "dither") send(1, k, v);
+}
+// ---- camera from psx.walk.js, sent every frame through its hooks ----
+function v_pos(x, y, z) { view.pos = [x, y, z]; }
+function v_right(x, y, z) { view.right = [x, y, z]; }
+function v_up(x, y, z) { view.up = [x, y, z]; }
+function v_fwd(x, y, z) { view.fwd = [x, y, z]; }
+function v_tanfov(x, y) { view.tanfov = [x, y]; }
+function v_lap(n) { view.lap = n; }
+
+function walk(v) { walking = v ? 1 : 0; camera(); }
+function camera() {
+    outlet(2, "locklook", walking ? 0 : 1);
+    outlet(8, "walkscene", current, walking);
+    if (!walking) { outlet(2, "lens_angle", FOV); outlet(2, "near_clip", 0.2); outlet(2, "far_clip", 150); }
 }
 function scene(name) {
     if (!SCENES[name]) { post("psx.scenes: no scene called " + name + "\n"); return; }
@@ -174,7 +196,7 @@ function reload() {
     outlet(6, "read", "psx_" + current + ".png");
     outlet(3, "read", "psx_" + current + ".jxf"); outlet(3, "bang");
     outlet(4, "read", "psx_" + current + "_mover.jxf"); outlet(4, "bang");
-    outlet(2, "lens_angle", FOV); outlet(2, "near_clip", 0.2); outlet(2, "far_clip", 150);
+    camera();
     params();
 }
 function reset() { clock = 0; last = Date.now(); }
@@ -208,9 +230,13 @@ function frame(t) {
         var l = f.lights[i] || [0, 0, 0, 1, 0, 0, 0];
         send(0, "l" + i + "_pos", l.slice(0, 4)); send(0, "l" + i + "_color", l.slice(4, 7));
     }
-    outlet(2, "position", e[0], e[1], e[2]); outlet(2, "lookat", e[3], e[4], e[5]);
+    if (!walking) { outlet(2, "position", e[0], e[1], e[2]); outlet(2, "lookat", e[3], e[4], e[5]); }
     outlet(5, "position", f.position[0], f.position[1], f.position[2]);
     outlet(5, "rotatexyz", f.rotate[0], f.rotate[1], f.rotate[2]);
+    if (walking) {
+        send(1, "cam_fwd", view.fwd); send(1, "cam_right", mul(view.right, view.tanfov[0])); send(1, "cam_up", mul(view.up, view.tanfov[1]));
+        return;
+    }
     var h = Math.tan(FOV * Math.PI / 360);
     var fwd = norm([e[3] - e[0], e[4] - e[1], e[5] - e[2]]), right = norm(cross(fwd, [0, 1, 0])), up = cross(right, fwd);
     send(1, "cam_fwd", fwd); send(1, "cam_right", mul(right, h * ASPECT)); send(1, "cam_up", mul(up, h));

@@ -77,24 +77,30 @@ def city():
         return np.where(g[:, None], np.array((1.9, 1.5, .9)), 0.)
     L = ['building-c', 'building-h', 'building-a', 'building-e']; R = ['building-g', 'building-d', 'building-f', 'building-b']
     side = ['building-d', 'building-a', 'building-f']
-    for per in range(-1, 3):                                     # +30 .. -90
+    for per in range(-2, 4):                                     # +60 .. -105, so you can look back
         z0 = -per*PERIOD
-        far = per >= 2
-        b.add(C('road-junction'), (0, 0, z0), 0, s, max_edge=0 if far else E)
-        for sx in (-1, 1):
+        far = per >= 2 or per == -2
+        if per == -2: rows = (3, 4)
+        elif per == 3: rows = (1, 2)
+        else: rows = range(1, 5)
+        ends = per != -2
+        if ends: b.add(C('road-junction'), (0, 0, z0), 0, s, max_edge=0 if far else E)
+        for sx in (-1, 1) if ends else ():
             for k in (1, 2, 3):
                 b.add(C('road-straight'), (sx*6*k, 0, z0), 90, s, max_edge=0 if far else E)
             for k in (2, 3):
                 for sz in (-1, 1):
                     b.add(C(side[(k + (sz > 0) + (sx > 0)) % 3] + '-withoutbase'), (sx*6*k, 0, z0 + sz*6), 0 if sz < 0 else 180, s, glow=windows(k*sx + sz))
-        for i in range(1 if per >= 0 else 3, 5):
+        for i in rows:
             z = z0 - 6*i
             b.add(C('road-straight-crossing' if i in (1, 4) else 'road-straight'), (0, 0, z), 0, s, max_edge=0 if far else E)
             b.add(C(L[i - 1]), (-6, 0, z), 90, s, max_edge=0 if far else E, glow=windows(i))
             b.add(C(R[i - 1]), (6, 0, z), -90, s, max_edge=0 if far else E, glow=windows(i + 9))
         for z, sx in ((-9, -1), (-15, 1), (-21, -1), (-27, 1)):
+            if round(-z/6 + .01) not in rows and per in (-2, 3): continue
             b.add(C('streetlight'), (sx*3.35, .3, z0 + z), 0 if sx > 0 else 180, (s*1.5, s*1.35, s*1.5), glow=lamps)
             b.light((sx*2.35, 3.75, z0 + z), sodium, 9, core=.0)
+        if per in (-2, 3): continue
         b.add(C('trafficlight-c'), (3.4, .3, z0 - 3.6), 0, s*1.25, glow=lamps); b.add(C('trafficlight-c'), (-3.4, .3, z0 + 3.6), 180, s*1.25, glow=lamps)
         for n, x, z, a in (('car-hatchback', -2.25, -11, 0), ('car-stationwagon', -2.25, -19.5, 0), ('car-taxi', 2.25, -13, 180), ('car-sedan', 2.25, -24.5, 180)):
             b.add(C(n), (x, .3, z0 + z), a, s)
@@ -333,8 +339,23 @@ def colossus():
     b.light((85, 34, 50), (1.12, .76, .48), 420)
     m = Bake(); m.page = b.page; m.place(MOD('fish'), size=3.4, center=True); fill(b); return b, m
 
+# Where you can walk in each scene: bounds, start (x, z, yaw), and how the body moves.
+WALK = {
+    'dungeon': dict(bounds=(-3.95, -39.9, 3.95, -.05), spawn=(0, -2.6, 0), params=dict(eyeheight=1.65, movespeed=2.8, sprintmult=2.4)),
+    'city': dict(bounds=(-9, -60, 9, 20), spawn=(-1, -14, 0), loop=(-42, -12),      # small buildings, so a small body
+                 params=dict(eyeheight=1.05, movespeed=2.2, sprintmult=2.8, jumpheight=.95, stepheight=.35, bodyradius=.22, stride=.6, striderun=1.1)),
+    'mars': dict(radius=28, bounds=(-28, -28, 28, 28), spawn=(0, 19, 0), params=dict(eyeheight=1.65, movespeed=3.2, sprintmult=2.4, jumpheight=2.4, gravity=5.5)),
+    'hangar': dict(radius=19, bounds=(-19, -19, 19, 19), spawn=(0, 15, 0), params=dict(eyeheight=1.65, movespeed=3., sprintmult=2.5)),
+    'fossils': dict(radius=15, bounds=(-15, -15, 15, 15), spawn=(0, 12.5, 0), params=dict(eyeheight=1.65, movespeed=2.8, sprintmult=2.4)),
+    'reef': dict(radius=17, bounds=(-17, -17, 17, 17), spawn=(0, 12, 0),                        # under water: slow and floaty
+                 params=dict(eyeheight=1.65, movespeed=2.2, sprintmult=1.8, jumpheight=2.6, gravity=3.2, bobwalk=.05, stride=1.1, striderun=1.6)),
+    'statues': dict(radius=16, bounds=(-17, -17, 17, 17), spawn=(0, 9, 0), params=dict(eyeheight=1.65, movespeed=2.8, sprintmult=2.5)),
+    'anatomy': dict(radius=15.9, bounds=(-15.8, -15.8, 15.8, 15.8), spawn=(0, 6.2, 0), params=dict(eyeheight=1.65, movespeed=2.6, sprintmult=2.4)),
+    'colossus': dict(radius=30, bounds=(-30, -30, 30, 30), spawn=(-1, 19, 0), params=dict(eyeheight=1.65, movespeed=3.4, sprintmult=2.6)),
+}
+
 only = sys.argv[2:]
 for f in (dungeon, city, mars, hangar, fossils, reef, statues, anatomy, colossus):
     n = f.__name__
     if only and n not in only: continue
-    w, m = f(); print(n, w.finish('psx_' + n), 'triangles, mover', m.finish('psx_' + n + '_mover')); w.save_page('psx_' + n)
+    w, m = f(); k = w.walkdata('psx_' + n, **WALK[n]); print(k, 'solid spans,', end=' '); print(n, w.finish('psx_' + n), 'triangles, mover', m.finish('psx_' + n + '_mover')); w.save_page('psx_' + n)

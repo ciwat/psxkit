@@ -16,6 +16,8 @@
   <param name="fog_range" type="vec2" default="6. 34."><description>Distance where fog starts, distance where it is total</description></param>
   <param name="fog_amount" type="float" default="1." />
 
+  <param name="fog_radial" type="float" default="0."><description>0 = fog by depth, as on the hardware. 1 = by true distance, so it holds still while you look around</description></param>
+
   <param name="ambient"   type="vec3" default="0.35 0.35 0.4" />
   <param name="sun_dir"   type="vec3" default="0.4 0.8 0.4"><description>Direction towards the sun</description></param>
   <param name="sun_color" type="vec3" default="0.5 0.5 0.5" />
@@ -34,6 +36,7 @@
   <param name="tex0" type="int" default="0" />
   <param name="mvp"   type="mat4" state="MODELVIEW_PROJECTION_MATRIX" />
   <param name="world" type="mat4" state="WORLD_MATRIX" />
+  <param name="modelview" type="mat4" state="MODELVIEW_MATRIX" />
   <param name="jit_position" type="vec3" state="POSITION" />
   <param name="jit_texcoord" type="vec2" state="TEXCOORD" />
   <param name="jit_normal"   type="vec3" state="NORMAL" />
@@ -44,6 +47,7 @@
     <bind param="flipv" program="vp" />
     <bind param="fog_range" program="vp" />
     <bind param="fog_amount" program="vp" />
+    <bind param="fog_radial" program="vp" />
     <bind param="ambient" program="vp" />
     <bind param="sun_dir" program="vp" />
     <bind param="sun_color" program="vp" />
@@ -60,6 +64,7 @@
     <bind param="l3_color" program="vp" />
     <bind param="mvp" program="vp" />
     <bind param="world" program="vp" />
+    <bind param="modelview" program="vp" />
     <bind param="jit_position" program="vp" />
     <bind param="jit_texcoord" program="vp" />
     <bind param="jit_normal" program="vp" />
@@ -85,10 +90,12 @@ in vec4 jit_color;              // rgb = baked light / 2, a = flicker phase (0 =
 
 uniform mat4 mvp;
 uniform mat4 world;
+uniform mat4 modelview;
 uniform vec2 snap;
 uniform float flipv;
 uniform vec2 fog_range;
 uniform float fog_amount;
+uniform float fog_radial;
 uniform vec3 ambient;
 uniform vec3 sun_dir;
 uniform vec3 sun_color;
@@ -140,7 +147,8 @@ void main() {
     light += point(l0_pos, l0_color, wp.xyz, n) + point(l1_pos, l1_color, wp.xyz, n)
            + point(l2_pos, l2_color, wp.xyz, n) + point(l3_pos, l3_color, wp.xyz, n);
 
-    float fog = clamp((depth - fog_range.x)/max(fog_range.y - fog_range.x, 0.001), 0.0, 1.0);
+    float away = fog_radial > 0.5 ? length((modelview*vec4(jit_position, 1.0)).xyz) : depth;
+    float fog = clamp((away - fog_range.x)/max(fog_range.y - fog_range.x, 0.001), 0.0, 1.0);
     // texture * light can brighten up to 2x, as on the hardware
     // Multiplying by depth here and dividing per pixel cancels the GPU's perspective
     // correction, which gives affine warp. Holding k above 0 keeps polygons that pass

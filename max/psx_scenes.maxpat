@@ -10,10 +10,10 @@
   },
   "classnamespace": "box",
   "rect": [
+   40.0,
    60.0,
-   80.0,
-   1300.0,
-   760.0
+   1320.0,
+   1025.0
   ],
   "boxes": [
    {
@@ -126,8 +126,9 @@
      "id": "js",
      "maxclass": "newobj",
      "numinlets": 1,
-     "numoutlets": 8,
+     "numoutlets": 9,
      "outlettype": [
+      "",
       "",
       "",
       "",
@@ -501,7 +502,7 @@
       310.0,
       22.0
      ],
-     "text": "jit.gl.camera psxnode @locklook 1 @lens_angle 50"
+     "text": "jit.gl.camera psxnode @tripod 0 @locklook 1 @lens_angle 50"
     }
    },
    {
@@ -1427,6 +1428,542 @@
      ],
      "text": "scene colossus"
     }
+   },
+   {
+    "box": {
+     "id": "wlk-tbb",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "bang",
+      "bang"
+     ],
+     "patching_rect": [
+      20.0,
+      150.0,
+      40.0,
+      22.0
+     ],
+     "text": "t b b"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-w0",
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "outlettype": [],
+     "patching_rect": [
+      20.0,
+      785.0,
+      620.0,
+      22.0
+     ],
+     "text": "WALK: turn on, then click the render window. WASD or arrows move, drag looks, space jumps, shift runs, F goes back to the start."
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-wt",
+     "maxclass": "toggle",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      "int"
+     ],
+     "patching_rect": [
+      20.0,
+      813.0,
+      24.0,
+      24.0
+     ],
+     "parameter_enable": 0
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-w1",
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "outlettype": [],
+     "patching_rect": [
+      48.0,
+      814.0,
+      150.0,
+      22.0
+     ],
+     "text": "walk (off = guided)"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-wp",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      20.0,
+      847.0,
+      85.0,
+      22.0
+     ],
+     "text": "prepend walk"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-kd",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 4,
+     "outlettype": [
+      "",
+      "",
+      "",
+      ""
+     ],
+     "patching_rect": [
+      210.0,
+      813.0,
+      50.0,
+      22.0
+     ],
+     "text": "key"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-ku",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 4,
+     "outlettype": [
+      "",
+      "",
+      "",
+      ""
+     ],
+     "patching_rect": [
+      335.0,
+      813.0,
+      50.0,
+      22.0
+     ],
+     "text": "keyup"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-md",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 5,
+     "outlettype": [
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "patching_rect": [
+      450.0,
+      813.0,
+      80.0,
+      22.0
+     ],
+     "text": "modifiers 20"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-pd",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      210.0,
+      847.0,
+      110.0,
+      22.0
+     ],
+     "text": "prepend keydown"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-pu",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      335.0,
+      847.0,
+      100.0,
+      22.0
+     ],
+     "text": "prepend keyup"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-ch",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 3,
+     "outlettype": [
+      "",
+      "",
+      ""
+     ],
+     "patching_rect": [
+      450.0,
+      847.0,
+      55.0,
+      22.0
+     ],
+     "text": "change"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-psp",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      515.0,
+      847.0,
+      100.0,
+      22.0
+     ],
+     "text": "prepend sprint"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-w2",
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "outlettype": [],
+     "patching_rect": [
+      640.0,
+      789.0,
+      70.0,
+      22.0
+     ],
+     "text": "Head bob"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-bb",
+     "maxclass": "flonum",
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      "bang"
+     ],
+     "patching_rect": [
+      710.0,
+      785.0,
+      55.0,
+      22.0
+     ],
+     "format": 6,
+     "minimum": 0.0,
+     "maximum": 4.0,
+     "parameter_enable": 0
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-pbb",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      640.0,
+      815.0,
+      80.0,
+      22.0
+     ],
+     "text": "prepend bob"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-w3",
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "outlettype": [],
+     "patching_rect": [
+      790.0,
+      789.0,
+      110.0,
+      22.0
+     ],
+     "text": "look without drag"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-il",
+     "maxclass": "toggle",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      "int"
+     ],
+     "patching_rect": [
+      900.0,
+      785.0,
+      24.0,
+      24.0
+     ],
+     "parameter_enable": 0
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-pil",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      790.0,
+      815.0,
+      110.0,
+      22.0
+     ],
+     "text": "prepend idlelook"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-rsp",
+     "maxclass": "message",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      930.0,
+      815.0,
+      60.0,
+      22.0
+     ],
+     "text": "respawn"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-m1",
+     "maxclass": "message",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      1000.0,
+      815.0,
+      65.0,
+      22.0
+     ],
+     "text": "mode fly"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-m2",
+     "maxclass": "message",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      1075.0,
+      815.0,
+      75.0,
+      22.0
+     ],
+     "text": "mode walk"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-wk",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 3,
+     "outlettype": [
+      "",
+      "",
+      ""
+     ],
+     "patching_rect": [
+      20.0,
+      895.0,
+      700.0,
+      22.0
+     ],
+     "text": "v8 psx.walk.js"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-rt",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 4,
+     "outlettype": [
+      "",
+      "",
+      "",
+      ""
+     ],
+     "patching_rect": [
+      260.0,
+      930.0,
+      160.0,
+      22.0
+     ],
+     "text": "route step jump land"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-w4",
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "outlettype": [],
+     "patching_rect": [
+      260.0,
+      957.0,
+      420.0,
+      22.0
+     ],
+     "text": "step walk|run, jump, land <speed>: connect these to your sounds"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-hra",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "patching_rect": [
+      700.0,
+      930.0,
+      65.0,
+      22.0
+     ],
+     "text": "route scn"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-hrb",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "patching_rect": [
+      775.0,
+      930.0,
+      80.0,
+      22.0
+     ],
+     "text": "route param"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-lb2",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      900.0,
+      865.0,
+      60.0,
+      22.0
+     ],
+     "text": "loadbang"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-hk",
+     "maxclass": "message",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      900.0,
+      895.0,
+      380.0,
+      50.0
+     ],
+     "text": "viewsize 1280 720, hook scn pos v_pos, hook scn right v_right, hook scn up v_up, hook scn fwd v_fwd, hook scn tanfov v_tanfov, hook scn lap v_lap"
+    }
+   },
+   {
+    "box": {
+     "id": "wlk-sw",
+     "maxclass": "message",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      975.0,
+      865.0,
+      300.0,
+      22.0
+     ],
+     "text": "sendwindow idlemouse 1, sendwindow mousewheel 1"
+    }
    }
   ],
   "lines": [
@@ -1618,18 +2155,6 @@
      ],
      "destination": [
       "w",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "w",
-      1
-     ],
-     "destination": [
-      "js",
       0
      ]
     }
@@ -2254,6 +2779,366 @@
      ],
      "destination": [
       "js",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "w",
+      1
+     ],
+     "destination": [
+      "wlk-tbb",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-tbb",
+      0
+     ],
+     "destination": [
+      "js",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-tbb",
+      1
+     ],
+     "destination": [
+      "wlk-wk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "w",
+      2
+     ],
+     "destination": [
+      "wlk-wk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "js",
+      8
+     ],
+     "destination": [
+      "wlk-wk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-wt",
+      0
+     ],
+     "destination": [
+      "wlk-wp",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-wp",
+      0
+     ],
+     "destination": [
+      "js",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-kd",
+      0
+     ],
+     "destination": [
+      "wlk-pd",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-ku",
+      0
+     ],
+     "destination": [
+      "wlk-pu",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-md",
+      0
+     ],
+     "destination": [
+      "wlk-ch",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-ch",
+      0
+     ],
+     "destination": [
+      "wlk-psp",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-bb",
+      0
+     ],
+     "destination": [
+      "wlk-pbb",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-il",
+      0
+     ],
+     "destination": [
+      "wlk-pil",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-pd",
+      0
+     ],
+     "destination": [
+      "wlk-wk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-pu",
+      0
+     ],
+     "destination": [
+      "wlk-wk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-psp",
+      0
+     ],
+     "destination": [
+      "wlk-wk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-pbb",
+      0
+     ],
+     "destination": [
+      "wlk-wk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-pil",
+      0
+     ],
+     "destination": [
+      "wlk-wk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-rsp",
+      0
+     ],
+     "destination": [
+      "wlk-wk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-m1",
+      0
+     ],
+     "destination": [
+      "wlk-wk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-m2",
+      0
+     ],
+     "destination": [
+      "wlk-wk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-wk",
+      0
+     ],
+     "destination": [
+      "cam",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-wk",
+      1
+     ],
+     "destination": [
+      "wlk-rt",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-wk",
+      2
+     ],
+     "destination": [
+      "wlk-hra",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-hra",
+      0
+     ],
+     "destination": [
+      "wlk-hrb",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-hrb",
+      0
+     ],
+     "destination": [
+      "js",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-lb2",
+      0
+     ],
+     "destination": [
+      "wlk-hk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-lb2",
+      0
+     ],
+     "destination": [
+      "wlk-sw",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-hk",
+      0
+     ],
+     "destination": [
+      "wlk-wk",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wlk-sw",
+      0
+     ],
+     "destination": [
+      "w",
       0
      ]
     }

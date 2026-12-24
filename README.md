@@ -14,6 +14,30 @@ The scenes render at 320 x 180 and scale up 4x to a 1280 x 720 window.
 
 ![Sculpture garden, anatomy theatre and desert](docs/sculpture-anatomy.png)
 
+## Walk around
+
+Turn on `walk` in the patch, then click the render window.
+
+![Walking views in six scenes](docs/walking.png)
+
+| Key | Action |
+|---|---|
+| WASD or arrows | Move |
+| Drag the mouse | Look |
+| Space | Jump: hold for full height, tap for about half |
+| Shift | Run |
+| F | Back to the start |
+| Mouse wheel, `-` and `=` | Walking speed |
+| Tab | Walk, fly, orbit |
+
+You can stand on what you can reach: crates, plinths, the steps of the anatomy theatre. Mars and the reef have low gravity, and the city street goes on for ever in both directions. Moving objects, such as the police car, are not solid.
+
+`max/psx.walk.js` is the camera from [camrig](https://github.com/ciwat/camrig) with jumping, collision and head bob added. All of camrig's messages and hooks still work. Useful settings, sent to `v8 psx.walk.js`: `movespeed`, `sprintmult`, `jumpheight`, `gravity`, `eyeheight`, `bob` (0 = off), `respawn`. Its second outlet reports `step walk`, `step run`, `jump` and `land <speed>`, ready to trigger sounds.
+
+What is solid comes from the geometry itself: the scene builder writes `psx_<scene>_walk.json`. Starting points, walking speeds and limits are in the `WALK` table of `tools/bake_demo_scenes.py`.
+
+While walking, the texture warp is lowered to 0.7 so floors don't swim underfoot, and fog follows true distance (`fog_radial`) so it holds still while you look around. `set affine 1.` brings the full warp back.
+
 ## What the material does
 
 `max/psx.material.jxs` works on any geometry drawn inside a low-resolution `jit.gl.node`.
@@ -24,7 +48,7 @@ The scenes render at 320 x 180 and scale up 4x to a 1280 x 720 window.
 | Affine texture warp | `affine` |
 | 15-bit colour with the PlayStation dither pattern | `bits`, `dither` |
 | Vertex lighting: ambient, sun, four point lights, baked light with flicker | `ambient`, `sun_dir`, `sun_color`, `l0_pos` ... `l3_color`, `baked`, `flicker` |
-| Vertex fog | `fog_color`, `fog_range`, `fog_amount` |
+| Vertex fog | `fog_color`, `fog_range`, `fog_amount`, `fog_radial` |
 | Silhouette: black shapes against the fog | `silhouette` |
 | Texture scramble: swaps parts of the texture page around | `scramble`, `scramble_seed`, `scramble_cells`, `scramble_shift` |
 

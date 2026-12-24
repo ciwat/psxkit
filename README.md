@@ -1,6 +1,6 @@
 # psxkit
 
-A PlayStation 1 look for real-time 3D in Max 9 / Jitter: a reusable material, a converter that turns GLB models into PSX-style geometry, and six demo scenes.
+A PlayStation 1 look for real-time 3D in Max 9 / Jitter: a reusable material, a converter that turns GLB models into PSX-style geometry, and nine demo scenes.
 
 ![Dungeon, city and Mars scenes](docs/kaykit-scenes.png)
 
@@ -8,9 +8,11 @@ A PlayStation 1 look for real-time 3D in Max 9 / Jitter: a reusable material, a 
 
 1. Download the repository and keep everything in `max/` together.
 2. Open `max/psx_scenes.maxpat` in Max 9, using the default `glcore` graphics engine.
-3. Click the toggle, then pick a scene: `dungeon`, `city`, `mars`, `hangar`, `fossils` or `reef`.
+3. Click the toggle, then pick a scene: `dungeon`, `city`, `mars`, `hangar`, `fossils`, `reef`, `statues`, `anatomy` or `colossus`.
 
 The scenes render at 320 x 180 and scale up 4x to a 1280 x 720 window.
+
+![Sculpture garden, anatomy theatre and desert](docs/sculpture-anatomy.png)
 
 ## What the material does
 
@@ -40,7 +42,7 @@ python tools/psx_bake.py model.glb mymodel                # already low-poly
 python tools/psx_bake.py scan.glb myscan --tris 2000      # dense scan: rebuild it first
 ```
 
-`--tris` reduces the mesh and gives every triangle its own few texels, coloured from the original. Thin parts can suffer; the tool warns when more than a quarter of the surface is lost. Other options: `--scale`, `--texture` and `--max-edge`.
+`--tris` reduces the mesh and gives every triangle its own few texels, coloured from the original. Thin parts can suffer; the tool warns when more than a quarter of the surface is lost. Other options: `--scale`, `--texture` and `--max-edge`. For CT scans, such as skulls, add `--shell` to drop the hidden inner surfaces first.
 
 To show the result, with a `jit.gl.shader psxnode @name psxmat @file psx.material.jxs` in the patch:
 
@@ -55,7 +57,7 @@ The scenes come from [open-models](https://github.com/ciwat/open-models). Clone 
 
 ```sh
 cd max
-python ../tools/bake_demo_scenes.py path/to/open-models          # all six
+python ../tools/bake_demo_scenes.py path/to/open-models          # all nine
 python ../tools/bake_demo_scenes.py path/to/open-models reef     # just one
 ```
 

@@ -214,8 +214,127 @@ def reef():
     m = Bake(); m.page = b.page; m.place(G('blue-crab-150k'), size=2.2, turn=(-90, 0, 0), tint=(.42, .62, .85))
     b.light((0, 4.5, 3), (.7, .9, .8), 7); fill(b); return b, m
 
+# --- sculpture and anatomy ------------------------------------------------------
+MODELS = {
+    'dancer': 'smithsonian/figure-of-a-dancer-150k-e35def04',
+    'washington': 'smithsonian/george-washington-greenough-statue-1840-150k-a7b9d26f',
+    'keller': 'smithsonian/hk-npg-75-16-final-render-model-no-color-150k-8ce88125',
+    'garfield': 'smithsonian/james-garfield-bronze-sculpture-150k-ff177149',
+    'macy': 'smithsonian/npg-75-15-as-render-model-no-color-150k-8ce88125',
+    'hayes': 'smithsonian/rutherford-b-150k-031ef641',
+    'waterston': 'smithsonian/saam-1983-95-181-waterson-polish-cleaned-150k-fbe88fb7',
+    'skater': 'smithsonian/saam-2011-29-girl-skating-polish-150k-17f8cdcf',
+    'arm': 'smithsonian/life-cast-of-left-forearm-and-hand-150k-a9b0ce16',
+    'skull': 'khronos/scatteringskull',
+    'vase': 'smithsonian/f1980-191-mesh-smooth-textured-150k-8ce88125',
+    'beaker': 'smithsonian/f1980-193-smooth-textured-150k-8ce88125',
+    'spine': 'smithsonian/branta-hylobadistes-olson-james-1991-150k-191f06c6',
+    'gorilla': 'smithsonian/usnm154553-cranium-600-dec-150k-a75f3049',
+    'orangutan': 'smithsonian/usnm142169-cranium-200-dec-150k-48663569',
+    'chimpanzee': 'smithsonian/usnm084655-cranium-500-dec-150k-2002b54a',
+    'mandrill': 'smithsonian/usnm283109-cranium-600-dec-150k-115976db',
+    'baboon': 'smithsonian/usnm258502-cranium-600-dec-150k-cbd75895',
+    'proboscis': 'smithsonian/usnm142217-cranium-600-dec-150k-0d0233ae',
+    'siamang': 'smithsonian/usnm114497-cranium-600-dec-150k-885c06c9',
+    'macaque': 'smithsonian/usnm114162-cranium-400-dec-150k-3703545d',
+    'femur': 'smithsonian/usnm396934-femur-left-400-dec-150k-15532f31',
+    'humerus': 'smithsonian/usnm396935-humerus-right-500-dec-150k-a14200e1',
+    'radius': 'smithsonian/usnm143586-radius-left-500-150k-a38a34a9',
+    'ulna': 'smithsonian/usnm143586-ulna-left-500-150k-265a0d30',
+    'jaw': 'smithsonian/usnm154554-mandible-200-150k-5b642b6e',
+    'lincoln': 'smithsonian/p0-part-100k-1024-89da3244',
+    'fist': 'smithsonian/npg-71-6-right-hires-unwrapped-150k-8ce88125',
+    'fish': 'khronos/barramundifish',
+}
+MOD = lambda n: ROOT.replace('kaykit/', '') + MODELS[n] + '/model.glb'
+
+def surface(b, key, img, V, U, max_edge=0):
+    """Quads V (n,4,3) with tile coordinates U (n,4,2) in 0..1; normals follow the winding."""
+    x, y, s = b.page.add(key, img, img.size[0]); V = np.asarray(V, float); U = (np.clip(np.asarray(U, float)*s, .5, s - .5) + [x, y])/b.page.size
+    n = np.cross(V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+    N = np.repeat(n[:, None], 3, 1)
+    for q in ([0, 1, 2], [0, 2, 3]): b.soup(V[:, q], U[:, q], N.copy(), None, max_edge)
+SQ = [(0, 1), (1, 1), (1, 0), (0, 0)]
+def column(b, key, img, x, z, r, h, y=0., sides=8):
+    a = np.arange(sides + 1)*2*np.pi/sides; c, s = x + r*np.sin(a), z + r*np.cos(a); k = max(int(round(h/2.2)), 1); V = []
+    for i in range(sides):
+        for j in range(k):
+            lo, hi = y + h*j/k, y + h*(j + 1)/k; V.append([(c[i], lo, s[i]), (c[i + 1], lo, s[i + 1]), (c[i + 1], hi, s[i + 1]), (c[i], hi, s[i])])
+    surface(b, key, img, V, [SQ]*len(V))
+def tier(b, key, img, r0, r1, y0, y1, seg=28):
+    """One step of a round theatre: riser at r0, tread from r0 to r1."""
+    a = np.arange(seg + 1)*2*np.pi/seg; C, S = np.sin(a), np.cos(a); V = []
+    for i in range(seg):
+        j = i + 1; p = lambda r, y, m: (r*C[m], y, r*S[m])
+        V += [[p(r0, y0, j), p(r0, y0, i), p(r0, y1, i), p(r0, y1, j)], [p(r0, y1, j), p(r0, y1, i), p(r1, y1, i), p(r1, y1, j)]]
+    surface(b, key, img, V, [SQ]*len(V))
+def checks(c0, c1, n=64, k=2, seed=1):
+    a = np.asarray(tile((255, 255, 255), n, seed, .05), float)/255; m = np.add.outer(np.arange(n)//(n//k), np.arange(n)//(n//k)) % 2
+    return Image.fromarray(np.clip(a*np.where(m[..., None], np.array(c1), np.array(c0)), 0, 255).astype('u1'))
+
+def statues():
+    b = Bake(128, 512); marble = (1., .95, .9); st = tile((214, 200, 196), seed=21, amount=.09, slabs=32); hedge = tile((52, 104, 62), seed=22, amount=.55)
+    b.quad_grid('checks', checks((226, 206, 204), (86, 118, 140)), np.arange(-27, 28, 3), np.arange(-27, 28, 3))
+    column(b, 'stone', st, 0, 0, 4.1, .4, sides=12); tier(b, 'stone', st, 0.01, 4.1, .39, .4, 12); box(b, 'stone', st, 0, 0, 4, .8, 4, .4)
+    b.place(MOD('washington'), (0, 1.2, 0), 5.4, (0, 90, 0))
+    ring = [('dancer', 4.2, (0, 0, 0), marble, 1.2), ('waterston', 2.6, (0, 0, 0), None, 2.0), ('garfield', 3.6, (0, 90, 90, 30), None, 1.2), ('keller', 3.8, (0, -30, 0), (.92, .84, .8), .6),
+            ('hayes', 2.6, (0, 90, 90), None, 2.0), ('macy', 3.8, (0, -20, 0), (.84, .86, .95), .6)]
+    for i, (n, size, t, tint, h) in enumerate(ring):
+        a = i*np.pi/3 + .52; x, z = 10.6*np.sin(a), 10.6*np.cos(a); out = np.degrees(a) + 180
+        box(b, 'stone', st, x, z, 1.9, h, 1.9); b.place(MOD(n), (x, h, z), size, (t[0], t[1] + out, *t[2:]), tint=tint)
+        b.light((x*.72, h + 3.4, z*.72), (1., .72, .45), 6.5)
+        a += np.pi/6; x, z = 11.2*np.sin(a), 11.2*np.cos(a); n, t = (('vase', (0, 0, 90, -27)), ('beaker', (-90, 0, 0)))[i % 2]
+        box(b, 'stone', st, x, z, 1.3, .9, 1.3); b.place(MOD(n), (x, .9, z), 2.1, t)
+    for i in range(14):
+        a = i*2*np.pi/14; x, z = 16.5*np.sin(a), 16.5*np.cos(a); h = (7., 7., 3.1, 7., 7., 4.6, 7.)[i % 7]
+        box(b, 'stone', st, x, z, 1.9, .4, 1.9); column(b, 'stone', st, x, z, .72, h, .4)
+        if h == 7: box(b, 'stone', st, x, z, 1.9, .5, 1.9, 7.4)
+        a += np.pi/14; box(b, 'hedge', hedge, 19.5*np.sin(a), 19.5*np.cos(a), 6.4, 2.4, 6.4)
+    b.light((40, 22, 34), (.95, .5, .3), 260)
+    m = Bake(); m.page = b.page; m.place(MOD('skater'), size=2.9); fill(b); return b, m
+
+def anatomy():
+    b = Bake(128, 512); tl = checks((150, 186, 178), (128, 166, 162), 64, 4, 3); a_ = np.asarray(tl).copy(); a_[::16] = a_[:, ::16] = (60, 84, 86); tl = Image.fromarray(a_)
+    wood = tile((112, 74, 52), seed=31, amount=.25); b.quad_grid('tiles', tl, np.arange(-9, 9.1, 1.8), np.arange(-9, 9.1, 1.8))
+    heads = [('gorilla', 2.3), ('orangutan', 2.1), ('chimpanzee', 1.9), ('mandrill', 2.2), ('baboon', 2.), ('proboscis', 1.6), ('siamang', 1.6), ('macaque', 1.5)]
+    hues = [(.93, .84, .66), (.84, .72, .54), (.96, .9, .78), (.76, .62, .46)]; k = 0
+    for i in range(3):
+        r0, r1, y = 8.6 + 2.5*i, 11.1 + 2.5*i, 1.1*(i + 1); tier(b, 'wood', wood, r0, r1, y - 1.1, y)
+        n = 12 + 3*i
+        for j in range(n):
+            a = (j + .5*(i % 2))*2*np.pi/n; x, z = (r0 + 1.1)*np.sin(a), (r0 + 1.1)*np.cos(a); h, s = heads[k*5 % 8]
+            b.place(MOD(h), (x, y, z), s, (12, np.degrees(a) + 180, 180), 1400, 128, hues[(k*5 % 8) % 4], shell=True); k += 1
+    tier(b, 'wood', wood, 16.1, 16.4, 3.3, 8.5)
+    box(b, 'tiles', tl, 0, 0, 1.9, 1.3, 1.9); b.place(MOD('skull'), (0, 1.3, 0), 2.5, (0, 0, 0), 2000, 128, (.8, .72, .58))
+    for i in range(4):
+        a = i*np.pi/2 + .78; x, z = 6.6*np.sin(a), 6.6*np.cos(a); box(b, 'tiles', tl, x, z, 1.3, 1., 1.3)
+        b.place(MOD('jaw'), (x, 1., z), 1.6, (180, np.degrees(a), 0), 1000, 128, (.9, .8, .62))
+    m = Bake(); m.page = b.page                                       # double helix of limb bones
+    for i in range(22):
+        a = i*.42; y = .5 + i*.4; n = ('femur', 'humerus', 'radius', 'ulna')[i % 4]
+        for s in (0, np.pi): m.place(MOD(n), (3.1*np.sin(a + s), y, 3.1*np.cos(a + s)), 2.5, (-18, np.degrees(a + s) + 90, 0), 300, 64, hues[i % 4], center=True, shell=True)
+    b.light((0, 8.5, 0), (.95, 1., .92), 15)
+    for i in range(6): b.light((12*np.sin(i*1.047), 6.2, 12*np.cos(i*1.047)), (1., 1.1, 1.), 9.5)
+    fill(b); return b, m
+
+def colossus():
+    b = Bake(128, 512); d = lambda x, z: .7*np.sin(x*.21 + .6)*np.cos(z*.17) + .35*np.sin(x*.12 - z*.31) + .006*np.maximum(np.hypot(x, z) - 22, 0)**2
+    g = np.concatenate([np.arange(-60, -20, 5), np.arange(-20, 20, 1.25), np.arange(20, 61, 5)]); sand = tile((232, 178, 140), seed=41, amount=.12)
+    b.quad_grid('sand', sand, g, g, d); at = lambda x, z, y=0.: (x, float(d(x, z)) + y, z)
+    b.place(MOD('arm'), at(-6.5, -2, -1.6), 10.5, (0, 40, 90, 27), 2000, 128, (1.25, 1.05, .85)); b.place(MOD('fist'), at(16, -14, -1.4), 7.5, (0, 60, 80), 2000, 128)
+    b.place(MOD('skull'), at(5.4, 1.5, -1.9), 7.4, (-14, -25, 8), 2000, 128, (.88, .78, .64))
+    b.place(MOD('waterston'), at(-1.5, -11, -2.2), 10.5, (6, 12, -13)); b.place(MOD('dancer'), at(-15, 9, -3), 11, (0, 120, 12), tint=(1., .9, .86))
+    b.place(MOD('lincoln'), at(1.2, 9.4, -.9), 5.2, (62, -12, 9), 2000, 128); b.place(MOD('beaker'), at(9, -5.5, -1.3), 5.6, (-74, 0, 18)); b.place(MOD('vase'), at(-10.5, -11, -1.2), 5., (0, 0, 62, -27))
+    b.place(MOD('spine'), at(-10, 2.5, -.3), 6., (75, 30, 0))
+    for i in range(14):                                               # avenue of femurs
+        s = 1 if i % 2 else -1; z = -18 - 4.4*(i//2); x = s*5.5; b.place(MOD('femur'), at(x, z, -1), 6.4, (-90, 90*s, 0), 700, 128, (.9, .78, .62), shell=True)
+    for i in range(9):
+        a = i*2.1 + .4; r = 17 + 2.3*i; x, z = r*np.sin(a), r*np.cos(a); b.place(MOD('gorilla' if i % 2 else 'mandrill'), at(x, z, -.6), 4., (-15, i*70, 172), 1400, 128, (.95, .85, .7), shell=True)
+    b.light((85, 34, 50), (1.12, .76, .48), 420)
+    m = Bake(); m.page = b.page; m.place(MOD('fish'), size=3.4, center=True); fill(b); return b, m
+
 only = sys.argv[2:]
-for f in (dungeon, city, mars, hangar, fossils, reef):
+for f in (dungeon, city, mars, hangar, fossils, reef, statues, anatomy, colossus):
     n = f.__name__
     if only and n not in only: continue
     w, m = f(); print(n, w.finish('psx_' + n), 'triangles, mover', m.finish('psx_' + n + '_mover')); w.save_page('psx_' + n)

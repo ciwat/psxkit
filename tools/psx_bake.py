@@ -16,6 +16,15 @@ def rot_y(deg):
     a = np.radians(deg); c, s = np.cos(a), np.sin(a)
     return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
 
+def outside(V, F, rays=48):
+    """Which faces can be reached from outside the mesh in a straight line."""
+    m = trimesh.Trimesh(V, F, process=False); size = np.ptp(V, 0).max(); C = V[F].mean(1); n = m.face_normals; seen = np.zeros(len(F), bool)
+    i = np.arange(rays) + .5; z = 1 - 2*i/rays; a = i*2.39996; r = np.sqrt(1 - z*z)
+    for d in np.stack([r*np.cos(a), r*np.sin(a), z], 1):
+        k = np.where(~seen)[0]; o = C[k] + n[k]*np.sign((n[k]*d).sum(1))[:, None]*size*1e-4
+        seen[k[~m.ray.intersects_any(o + d*size*1e-4, np.broadcast_to(d, o.shape))]] = True
+    return seen
+
 class Page:
     """A square texture page split into square slots."""
     def __init__(self, slot=128, size=256):
@@ -74,10 +83,11 @@ class Bake:
             out.append((P, T, N, raw))
         r = tuple(np.concatenate([o[i] for o in out]) for i in range(4))
         self.cache[path] = r; return r
-    def rebuild(self, path, tris=2000, slot=128, tint=None):
+    def rebuild(self, path, tris=2000, slot=128, tint=None, shell=False):
         """Low-poly version of a dense scan: fewer triangles, each with its own few texels
-        (coloured from the original), so any mesh gets PSX density whatever its UVs."""
-        key = (path, tris, slot, tint)
+        (coloured from the original), so any mesh gets PSX density whatever its UVs. shell=True first drops surfaces that
+        cannot be seen from outside, such as the inside of a CT-scanned skull."""
+        key = (path, tris, slot, tint, shell)
         if key in self.cache: return self.cache[key]
         import fast_simplification
         from scipy.spatial import cKDTree
@@ -88,7 +98,9 @@ class Bake:
             if isinstance(g, trimesh.Trimesh): meshes.append((g, M))
         total = sum(np.linalg.norm(np.cross(*(np.diff((g.vertices @ M[:3, :3].T)[g.faces], axis=1).transpose(1, 0, 2))), axis=1).sum() for g, M in meshes)
         for g, M in meshes:
-            V = g.vertices @ M[:3, :3].T + M[:3, 3]; f = g.faces; A = V[f]
+            V = g.vertices @ M[:3, :3].T + M[:3, 3]; f = g.faces
+            if shell: f = f[outside(V, f)]
+            A = V[f]
             c = np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]); area = np.linalg.norm(c, axis=1)
             if area.sum() <= 0: continue
             n = max(int(400000*area.sum()/total), 50); k = r.choice(len(f), n, p=area/area.sum())
@@ -136,11 +148,12 @@ class Bake:
         N = src[tree.query((P*.8 + P.mean(1, keepdims=True)*.2).reshape(-1, 3))[1], 6:9].reshape(-1, 3, 3)
         G = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); s = np.where((N*G[:, None]).sum(-1, keepdims=True) < 0, -1, 1); N = N*s
         self.cache[key] = (P, (T + [x, y])/self.page.size, N, np.full((n, 2), -1.)); return self.cache[key]
-    def place(self, path, pos=(0, 0, 0), size=1., turn=(0, 0, 0), tris=2000, slot=128, tint=None, max_edge=0, center=False):
-        """Rebuild a model, turn it (degrees about x, then z, then y), fit its longest side to
+    def place(self, path, pos=(0, 0, 0), size=1., turn=(0, 0, 0), tris=2000, slot=128, tint=None, max_edge=0, center=False, shell=False):
+        """Rebuild a model, turn it (degrees about x, y, z, applied x, z, y; an optional
+        fourth value yaws first), fit its longest side to
         `size` and stand it on `pos` (or centre it there)."""
-        P, T, N, _ = self.rebuild(path, tris, slot, tint); r = trimesh.transformations.rotation_matrix
-        R = rot_y(turn[1]) @ r(np.radians(turn[2]), [0, 0, 1])[:3, :3] @ r(np.radians(turn[0]), [1, 0, 0])[:3, :3]
+        P, T, N, _ = self.rebuild(path, tris, slot, tint, shell); r = trimesh.transformations.rotation_matrix
+        R = rot_y(turn[1]) @ r(np.radians(turn[2]), [0, 0, 1])[:3, :3] @ r(np.radians(turn[0]), [1, 0, 0])[:3, :3] @ rot_y(turn[3] if len(turn) > 3 else 0)
         Q = P @ R.T; lo, hi = Q.reshape(-1, 3).min(0), Q.reshape(-1, 3).max(0); o = (lo + hi)/2
         if not center: o[1] = lo[1]
         self.soup((Q - o)*size/(hi - lo).max() + pos, T.copy(), N @ R.T, None, max_edge)
@@ -225,8 +238,9 @@ if __name__ == '__main__':
     p.add_argument('model'); p.add_argument('name')
     p.add_argument('--scale', type=float, default=1); p.add_argument('--texture', type=int, default=128, choices=(32, 64, 128, 256))
     p.add_argument('--tris', type=int, help='rebuild a dense model at about this many triangles (needs fast-simplification)')
+    p.add_argument('--shell', action='store_true', help='with --tris: drop hidden inner surfaces first (CT scans)')
     p.add_argument('--max-edge', type=float, default=0, help='split longer edges: finer lighting, less warp')
     a = p.parse_args(); b = Bake(a.texture)
-    if a.tris: b.parts.append(np.concatenate([(m := b.rebuild(a.model, a.tris, a.texture))[0]*a.scale, m[1], m[2], m[0]*0], -1))
+    if a.tris: b.parts.append(np.concatenate([(m := b.rebuild(a.model, a.tris, a.texture, None, a.shell))[0]*a.scale, m[1], m[2], m[0]*0], -1))
     else: b.add(a.model, scale=a.scale, max_edge=a.max_edge)
     print(b.finish(a.name), 'triangles ->', a.name + '.jxf'); b.save_page(a.name)

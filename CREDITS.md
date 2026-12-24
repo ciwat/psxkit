@@ -2,7 +2,7 @@
 
 Every model here is released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and was taken from [open-models](https://github.com/ciwat/open-models). All were modified: merged, re-lit, and given smaller textures. The Smithsonian scans were also rebuilt with far fewer triangles.
 
-CC0 covers copyright only, not trademarks or publicity rights. Neither KayKit nor the Smithsonian endorses this project.
+CC0 covers copyright only, not trademarks or publicity rights. None of these creators or institutions endorses this project.
 
 ## KayKit, by Kay Lousberg
 
@@ -15,7 +15,7 @@ Used in `dungeon`, `city` and `mars`.
 
 ## Smithsonian Institution (Open Access)
 
-Used in `hangar`, `fossils` and `reef`.
+Used in `hangar`, `fossils`, `reef`, `statues`, `anatomy` and `colossus`.
 
 | Model | Scene |
 |---|---|
@@ -44,5 +44,39 @@ Used in `hangar`, `fossils` and `reef`.
 | [Venus Comb Murex, Venus comb shell](https://3d-api.si.edu/content/document/3d_package:e4f2f155-de31-4b46-b769-2783571f86e2/usnm_1127933-150k-1024-low.glb) | reef |
 | [Porites andrewsi](https://3d-api.si.edu/content/document/3d_package:42dff6fb-313f-4cdb-ab47-bd0003e12b90/Porites_andrewsi-150k-4096-high.glb) | reef |
 | [Blue Crab](https://3d-api.si.edu/content/document/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7/blue-crab-150k-1024-low.glb) | reef |
+| [George Washington](https://3d-api.si.edu/content/document/3d_package:789cf90a-4387-4ac1-9e96-c7d6a7b9d26f/george-washington-greenough-statue-(1840)-150k-1024-low.glb) | statues |
+| [Figure of a Dancer](https://3d-api.si.edu/content/document/3d_package:88de08dd-b8ab-470a-b987-ed6fe35def04/figure-of-a-dancer-150k-1024-low.glb) | colossus, statues |
+| [Baluster vase, from a five-piece garniture (F1980.190-.194)](https://3d-api.si.edu/content/document/3d_package:d8c6393a-4ebc-11ea-b77f-2e728ce88125/f1980_191-mesh-smooth-textured-150k-1024-low.glb) | colossus, statues |
+| [Helen Ruthven Waterston](https://3d-api.si.edu/content/document/3d_package:d825c526-69dd-472a-8d47-7da7fbe88fb7/saam_1983_95_181-waterson-polish-cleaned-150k-1024-low.glb) | colossus, statues |
+| [Beaker-shaped vase, from a five-piece garniture (F1980.190-.194)](https://3d-api.si.edu/content/document/3d_package:d8c63a70-4ebc-11ea-b77f-2e728ce88125/f1980_193-smooth-textured-150k-1024-low.glb) | colossus, statues |
+| [James Garfield](https://3d-api.si.edu/content/document/3d_package:d2887438-0f09-4e72-887d-0966ff177149/james-garfield-bronze-sculpture-150k-1024-low.glb) | statues |
+| [Helen Adams Keller](https://3d-api.si.edu/content/document/3d_package:d8c64ccc-4ebc-11ea-b77f-2e728ce88125/HK_NPG_75_16_Final_Render_Model_No_Color-150k-1024-low.glb) | statues |
+| [Rutherford B. Hayes](https://3d-api.si.edu/content/document/3d_package:1f3700e8-6d01-4488-8ab9-ea14031ef641/rutherford-b-150k-1024-low.glb) | statues |
+| [Anne Sullivan Macy](https://3d-api.si.edu/content/document/3d_package:d8c63804-4ebc-11ea-b77f-2e728ce88125/npg_75_15_as_render_model_no_color-150k-1024-low.glb) | statues |
+| [Girl Skating](https://3d-api.si.edu/content/document/3d_package:e8d1f790-28a8-492d-84f5-cf2817f8cdcf/saam_2011_29-girl_skating-polish-150k-1024-low.glb) | statues |
+| [Gorilla gorilla gorilla: Cranium](https://3d-api.si.edu/content/document/3d_package:6eb35456-0f2b-489b-9b19-9aa8a75f3049/USNM154553_Cranium_-600_dec-150k-1024-low.glb) | anatomy, colossus |
+| [Nasalis larvatus: Cranium](https://3d-api.si.edu/content/document/3d_package:0e1d37a5-c14d-40bc-a63d-84e00d0233ae/USNM142217_cranium_-600_dec-150k-1024-low.glb) | anatomy |
+| [Pan troglodytes: Cranium](https://3d-api.si.edu/content/document/3d_package:f21b8197-af78-48ef-8145-498b2002b54a/USNM084655_Cranium_-500_dec-150k-1024-low.glb) | anatomy |
+| [Macaca fascicularis fuscus: Cranium](https://3d-api.si.edu/content/document/3d_package:de86cbbe-6c3d-4e8c-a7a9-a28e3703545d/USNM114162_cranium_-400_dec-150k-1024-low.glb) | anatomy |
+| [Papio hamadryas: Cranium](https://3d-api.si.edu/content/document/3d_package:0fc5ad79-626e-45ea-8b56-ab60cbd75895/USNM258502_cranium_-600_dec-150k-1024-low.glb) | anatomy |
+| [Pongo pygmaeus: cranium](https://3d-api.si.edu/content/document/3d_package:e8e1da3e-348a-40b6-b33b-268b48663569/USNM142169_Cranium_-200_dec-150k-1024-low.glb) | anatomy |
+| [Symphalangus syndactylus: Cranium](https://3d-api.si.edu/content/document/3d_package:a26aba5d-0d93-4580-b77c-1154885c06c9/USNM114497_cranium_-600_dec-150k-1024-low.glb) | anatomy |
+| [Mandrillus sphinx: Cranium](https://3d-api.si.edu/content/document/3d_package:83efaccc-2462-4306-a52c-14d2115976db/USNM283109_cranium_-600_dec-150k-1024-low.glb) | anatomy, colossus |
+| [Gorilla gorilla gorilla: Mandible](https://3d-api.si.edu/content/document/3d_package:eaf535af-47b3-4143-9678-0b8b5b642b6e/USNM154554_Mandible_-200-150k-1024-low.glb) | anatomy |
+| [Gorilla beringei beringei: Femur Left](https://3d-api.si.edu/content/document/3d_package:04424d85-b691-492f-9f04-989115532f31/USNM396934_femur_left_-400_dec-150k-1024-low.glb) | anatomy, colossus |
+| [Gorilla beringei beringei: Humerus Right](https://3d-api.si.edu/content/document/3d_package:7843fe75-7d3b-4910-be0b-4ac2a14200e1/USNM396935_humerus_right_-500_dec-150k-1024-low.glb) | anatomy |
+| [Pongo abelii: Radius Left](https://3d-api.si.edu/content/document/3d_package:1a0f26ef-3c44-4a02-bbaf-3b40a38a34a9/USNM143586_radius_left_-500-150k-1024-low.glb) | anatomy |
+| [Pongo abelii: Ulna Left](https://3d-api.si.edu/content/document/3d_package:0b57d275-b201-4fca-a756-42dc265a0d30/USNM143586_ulna_left_-500-150k-1024-low.glb) | anatomy |
+| [Life Cast of Left Forearm and Hand (fragment, study for "Greek Slave")](https://3d-api.si.edu/content/document/3d_package:7f2659ba-2953-47a5-9358-921da9b0ce16/life-cast-of-left-forearm-and-hand-150k-1024-low.glb) | colossus |
+| [Abraham Lincoln](https://3d-api.si.edu/content/document/3d_package:d8c642d6-4ebc-11ea-b77f-2e728ce88125/npg_71_6_right-hires_unwrapped-150k-1024-low.glb) | colossus |
+| [Abraham Lincoln](https://3d-api.si.edu/content/document/3d_package:2b4a081a-9ea1-4b0c-b1c3-6f5389da3244/p0-Part-100k-1024.glb) | colossus |
+| [Branta hylobadistes Olson & James, 1991: B:  Pelvis and Vertebral Column](https://3d-api.si.edu/content/document/3d_package:3db8b2a1-bd33-41e2-8c5d-46ba191f06c6/Branta_hylobadistes_Olson_-_James__1991-150k-1024-low.glb) | colossus |
+
+## Khronos glTF Sample Assets
+
+| Model | Creator | Scene |
+|---|---|---|
+| [Skull](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ScatteringSkull) | Vladimir Petkovic | anatomy, colossus |
+| [Barramundi Fish](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BarramundiFish) | Microsoft | colossus |
 
 The floor, stone, sand and colour-strip textures are generated by `tools/bake_demo_scenes.py`.

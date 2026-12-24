@@ -1,5 +1,5 @@
 // Drives the PSX demo scenes.
-// in:  bang = next frame | scene dungeon|city|mars|hangar|fossils|reef | reload | reset | speed 1.
+// in:  bang = next frame | scene dungeon|city|mars|hangar|fossils|reef|statues|anatomy|colossus | reload | reset | speed 1.
 //      step = new texture scramble | tempo <bpm> = step by itself on every beat, 0 = off
 //      set <param> <values> = override any psx.material param until "clear"
 // out: 0 material  1 sky  2 jit.gl.camera  3 world matrix  4 mover matrix  5 mover mesh  6 texture  7 sky mesh
@@ -69,6 +69,43 @@ var SCENES = {
             return { eye: [13 * Math.cos(c), 2.5 + 0.7 * Math.sin(t * 0.3), 13 * Math.sin(c), 0, 1.7, 0],
                 position: [r * Math.cos(a), 0.05 + 0.08 * Math.abs(Math.sin(t * 6)), r * Math.sin(a)],
                 rotate: [0, -a * 180 / Math.PI + 90 + 4 * Math.sin(t * 6), 0], lights: l };   // crabs walk sideways
+        }
+    },
+    statues: {
+        material: { fog_color: [0.88, 0.5, 0.42], fog_range: [14, 52], ambient: [0.4, 0.34, 0.5],
+                    sun_dir: [0.72, 0.42, 0.6], sun_color: [0.22, 0.13, 0.1], flicker: [0] },
+        sky: { zenith: [0.2, 0.14, 0.42], stars: [0.5] },
+        frame: function (t) {                                   // the skater laps the plinth
+            var a = t * 0.6, c = t * 0.1, r = 5.9, x = r * Math.sin(a), z = r * Math.cos(a), e = 8.9 + 0.25 * Math.sin(t * 0.17);
+            return { eye: [e * Math.sin(c), 2.6 + 0.9 * Math.sin(t * 0.23), e * Math.cos(c), 0, 2.9, 0],
+                position: [x, 0.02, z], rotate: [0, a * 180 / Math.PI + 90 + 12 * Math.sin(t * 3), 0],
+                lights: [[x * 0.85, 2.2, z * 0.85, 5, 0.3, 0.45, 0.7],
+                         [0, 5, 5, 9, 0.35, 0.2, 0.1]] };
+        }
+    },
+    anatomy: {
+        material: { fog_color: [0.03, 0.09, 0.1], fog_range: [10, 34], ambient: [0.24, 0.32, 0.34],
+                    sun_dir: [0.1, 1, 0.2], sun_color: [0.12, 0.16, 0.15], flicker: [0] },
+        sky: { zenith: [0.01, 0.025, 0.035], stars: [0] },
+        frame: function (t) {                                   // the bone helix turns, the camera drifts the other way
+            var c = -t * 0.12, a = t * 0.7, e = 7.3 + 0.6 * Math.sin(t * 0.21), w = 4 * Math.sin(t * 0.14);
+            return { eye: [e * Math.sin(c), 2.9 + 1.5 * Math.sin(t * 0.16), e * Math.cos(c), w * Math.sin(c + 1.6), 2.8, w * Math.cos(c + 1.6)],
+                position: [0, 0.1, 0], rotate: [0, t * 16, 0],
+                lights: [[10 * Math.sin(a), 3.4, 10 * Math.cos(a), 8, 0.9, 0.18, 0.12],
+                         [-10 * Math.sin(a), 3.4, -10 * Math.cos(a), 8, 0.1, 0.45, 0.9],
+                         [0, 7, 0, 9, 0.75, 0.8, 0.7], [0, 5, 0, 5, 0.12, 0.15, 0.12]] };
+        }
+    },
+    colossus: {
+        material: { fog_color: [0.96, 0.66, 0.54], fog_range: [18, 78], ambient: [0.36, 0.28, 0.46],
+                    sun_dir: [0.82, 0.33, 0.48], sun_color: [0.16, 0.1, 0.06], flicker: [0] },
+        sky: { zenith: [0.24, 0.42, 0.66], stars: [0] },
+        frame: function (t) {                                   // a fish swims through the desert air
+            var c = 0.5 + 0.95 * Math.sin(t * 0.085), e = 20 + 2.5 * Math.sin(t * 0.13), a = t * 0.32, r = 9.5;
+            var x = r * Math.sin(a), z = r * Math.cos(a) - 1;
+            return { eye: [e * Math.sin(c), 3.6 + 1.1 * Math.sin(t * 0.19), e * Math.cos(c), -0.5, 3.4, -2],
+                position: [x, 6.6 + 0.9 * Math.sin(t * 0.7), z], rotate: [0, a * 180 / Math.PI + 90 + 9 * Math.sin(t * 5), 0],
+                lights: [[x, 5.2, z, 6, 0.2, 0.4, 0.5]] };
         }
     },
     dungeon: {

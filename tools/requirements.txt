@@ -1,0 +1,7 @@
+numpy
+pillow
+trimesh
+scipy
+rtree
+embreex
+fast-simplification

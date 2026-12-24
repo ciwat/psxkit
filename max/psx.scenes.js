@@ -1,0 +1,180 @@
+// Drives the PSX demo scenes.
+// in:  bang = next frame | scene dungeon|city|mars|hangar|fossils|reef | reload | reset | speed 1.
+//      step = new texture scramble | tempo <bpm> = step by itself on every beat, 0 = off
+//      set <param> <values> = override any psx.material param until "clear"
+// out: 0 material  1 sky  2 jit.gl.camera  3 world matrix  4 mover matrix  5 mover mesh  6 texture  7 sky mesh
+autowatch = 1;
+outlets = 8;
+
+var seed = 0, bpm = 0, beat = 0;
+var FOV = 50, ASPECT = 16 / 9;         // vertical lens angle, node width / height
+
+function loop(points, u) {              // closed Catmull-Rom path, u in 0..1
+    var n = points.length, x = (u - Math.floor(u)) * n, i = Math.floor(x), f = x - i, r = [];
+    var a = points[(i + n - 1) % n], b = points[i % n], c = points[(i + 1) % n], d = points[(i + 2) % n];
+    for (var k = 0; k < b.length; k++)
+        r.push(0.5 * (2 * b[k] + (c[k] - a[k]) * f + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * f * f
+             + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * f * f * f));
+    return r;
+}
+function hills(x, z) {                  // same ground as bake_demo_scenes.py
+    var d = Math.sqrt(x * x + z * z), a = Math.min(Math.max((d - 17) / 16, 0), 1);
+    return a * a * (3 - 2 * a) * (2.2 + 1.8 * Math.sin(x * 0.21 + 1) * Math.cos(z * 0.17) + 1.2 * Math.sin(x * 0.4 - z * 0.33));
+}
+
+// eye x y z, target x y z
+var HALL = [[0, 2.1, -3, 0, 1.9, -14], [-0.9, 1.9, -13, 0.8, 1.7, -24], [0.9, 1.7, -23, -0.3, 1.6, -34],
+            [0.6, 1.8, -30.5, 0, 1.6, -38], [-1.2, 1.7, -31, -0.6, 1.7, -38], [-0.6, 2.4, -26, -3, 2.0, -20],
+            [0.8, 2.3, -19, 0.2, 2.0, -8], [0.6, 2.0, -9, 0, 1.9, 1], [-0.4, 2.0, -4.5, -3.5, 2.0, -6]];
+
+var HANGAR = [[0, 2.2, 17, 0, 2.5, 0], [-9, 2.6, 13, -2, 2, 0], [-15, 2.0, 3, -7, 1.8, -3], [-11, 3.4, -11, -1, 2.4, -2],
+              [2, 4.4, -16, 0, 2, 0], [13, 3.0, -11, 5, 1.8, -2], [15.5, 2.0, 1, 8, 1.7, 2], [9, 2.2, 13, 2, 2.2, 1]];
+var BONES = [[0, 2.0, 13, 0, 2.6, 0], [-6.5, 2.3, 10, -1.5, 2.4, 0], [-11, 2.6, 3, -3, 2.2, -1], [-8, 2.2, -7, 0, 2.2, -1],
+             [0, 3.2, -11, 0, 2.2, 0], [8, 2.2, -8, 1, 2.2, 0], [11.5, 2.4, 2, 3.5, 2.3, 0], [6.5, 1.9, 10, 1.5, 2.6, 0]];
+
+var SCENES = {
+    hangar: {
+        material: { fog_color: [0.09, 0.13, 0.2], fog_range: [12, 46], ambient: [0.3, 0.33, 0.42],
+                    sun_dir: [0.3, 1, 0.4], sun_color: [0.3, 0.32, 0.36], flicker: [0] },
+        sky: { zenith: [0.015, 0.02, 0.05], stars: [0] },
+        frame: function (t) {                                   // the X-1 circles overhead
+            var a = t * 0.35, x = 12 * Math.cos(a), z = 12 * Math.sin(a), hx = -Math.sin(a), hz = Math.cos(a);
+            return { eye: loop(HANGAR, t / 48),
+                position: [x, 7.2 + 0.4 * Math.sin(t * 0.8), z], rotate: [0, Math.atan2(-hx, -hz) * 180 / Math.PI, 0],
+                lights: [[x - hx * 4.5, 7.2, z - hz * 4.5, 9, 1.0, 0.45, 0.1],
+                         [x, 4, z, 8, 0.35, 0.4, 0.5]] };
+        }
+    },
+    fossils: {
+        material: { fog_color: [0.05, 0.035, 0.06], fog_range: [9, 34], ambient: [0.4, 0.37, 0.48],
+                    sun_dir: [-0.3, 1, 0.2], sun_color: [0.1, 0.1, 0.16], flicker: [0] },
+        sky: { zenith: [0.01, 0.01, 0.02], stars: [0] },
+        frame: function (t) {
+            var a = t * 0.5;
+            return { eye: loop(BONES, t / 50),
+                position: [0, 3.2 + 0.15 * Math.sin(t * 1.3), 5.5], rotate: [0, t * 40, 0],
+                lights: [[7 * Math.cos(a), 1.6, 5 * Math.sin(a), 7, 0.15, 0.55, 0.8],
+                         [-7 * Math.cos(a), 2.4, -5 * Math.sin(a), 7, 0.8, 0.25, 0.4]] };
+        }
+    },
+    reef: {
+        material: { fog_color: [0.05, 0.33, 0.42], fog_range: [5, 32], ambient: [0.26, 0.42, 0.5],
+                    sun_dir: [0.2, 1, 0.3], sun_color: [0.42, 0.55, 0.5], flicker: [0] },
+        sky: { zenith: [0.25, 0.68, 0.72], stars: [0] },
+        frame: function (t) {
+            var c = -t * 0.11, a = t * 0.16, r = 5.2, l = [], i;
+            for (i = 0; i < 4; i++)                             // light rippling over the sea bed
+                l.push([8 * Math.sin(t * (0.31 + 0.07 * i) + i * 1.7), 2.4, 8 * Math.cos(t * (0.27 + 0.05 * i) + i * 2.3), 6,
+                        0.3 + 0.2 * Math.sin(t * 2.3 + i), 0.55 + 0.2 * Math.sin(t * 2.3 + i), 0.5]);
+            return { eye: [13 * Math.cos(c), 2.5 + 0.7 * Math.sin(t * 0.3), 13 * Math.sin(c), 0, 1.7, 0],
+                position: [r * Math.cos(a), 0.05 + 0.08 * Math.abs(Math.sin(t * 6)), r * Math.sin(a)],
+                rotate: [0, -a * 180 / Math.PI + 90 + 4 * Math.sin(t * 6), 0], lights: l };   // crabs walk sideways
+        }
+    },
+    dungeon: {
+        material: { fog_color: [0.035, 0.03, 0.075], fog_range: [5, 32], ambient: [0.2, 0.2, 0.32],
+                    sun_dir: [0.2, 1, 0.3], sun_color: [0.08, 0.08, 0.14], flicker: [0.45] },
+        sky: { zenith: [0.01, 0.01, 0.03], stars: [0] },
+        frame: function (t) {
+            var a = t * 0.7, wx = Math.sin(a) * 2, wz = -20 + 14 * Math.sin(t * 0.23);
+            return { eye: loop(HALL, t / 45),
+                position: [0, 2.7 + 0.15 * Math.sin(t * 2), -36.6], rotate: [0, t * 90, 0],
+                lights: [[wx, 1.4 + 0.5 * Math.sin(t * 1.9), wz, 6, 0.1, 0.7, 0.45],      // green wisp
+                         [0, 2.6, -35.2, 5, 0.6, 0.45, 0.2]] };
+        }
+    },
+    city: {
+        material: { fog_color: [0.1, 0.075, 0.17], fog_range: [10, 54], ambient: [0.3, 0.3, 0.46],
+                    sun_dir: [-0.4, 0.7, 0.5], sun_color: [0.1, 0.13, 0.26], flicker: [0] },
+        sky: { zenith: [0.01, 0.015, 0.06], stars: [1] },
+        frame: function (t) {                                   // the street repeats every 30 units
+            var z = -((t * 8) % 30), on = Math.floor(t * 5) % 2, sway = 0.5 * Math.sin(t * 0.4);
+            return { eye: [0.4 + sway, 2.7, z + 8.5, 0.7, 1.3, z - 6],
+                position: [0.85, 0.5 + 0.02 * Math.sin(t * 23), z], rotate: [0, 180, 0],
+                lights: [[0.3, 2.0, z, 10, on ? 1.5 : 0, 0, 0.05], [1.4, 2.0, z, 10, 0, 0.1, on ? 0 : 1.8],
+                         [0.85, 1.0, z - 5, 8, 0.8, 0.75, 0.6]] };
+        }
+    },
+    mars: {
+        material: { fog_color: [0.72, 0.42, 0.26], fog_range: [18, 68], ambient: [0.42, 0.34, 0.36],
+                    sun_dir: [0.7, 0.45, 0.35], sun_color: [0.85, 0.65, 0.45], flicker: [0] },
+        sky: { zenith: [0.3, 0.2, 0.24], stars: [0] },
+        frame: function (t) {
+            var c = t * 0.09, a = -t * 0.2, cx = 27 * Math.cos(c), cz = 27 * Math.sin(c);
+            var x = 21 * Math.cos(a), z = 21 * Math.sin(a), blink = (t % 1.5) < 0.25 ? 2 : 0;
+            var hx = Math.sin(a), hz = -Math.cos(a);            // heading
+            return { eye: [cx, hills(cx, cz) + 4, cz, 0, 1.8, 0],
+                position: [x, hills(x, z) + 0.45, z], rotate: [0, Math.atan2(hx, hz) * 180 / Math.PI, 0],
+                lights: [[x + hx * 5, hills(x, z) + 1.5, z + hz * 5, 8, 0.9, 0.8, 0.6],
+                         [11, 5.4, 11, 13, blink, blink * 0.15, 0]] };
+        }
+    }
+};
+
+var current = "dungeon", clock = 0, last = 0, rate = 1, overrides = {};
+var quad = new JitterMatrix(3, "float32", 6);
+
+function send(o, name, v) { outlet.apply(this, [o, "param", name].concat(v)); }
+function params() {
+    var s = SCENES[current], k;
+    for (k in s.material) send(0, k, s.material[k]);
+    for (k in s.sky) send(1, k, s.sky[k]);
+    send(1, "fog_color", s.material.fog_color);
+    for (k in overrides) apply(k, overrides[k]);
+}
+function apply(k, v) {
+    send(0, k, v);
+    if (k == "fog_color" || k == "bits" || k == "dither") send(1, k, v);
+}
+function scene(name) {
+    if (!SCENES[name]) { post("psx.scenes: no scene called " + name + "\n"); return; }
+    current = name; reload(); reset(); bang();
+}
+function reload() {
+    var xy = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]];
+    for (var i = 0; i < 6; i++) quad.setcell1d(i, xy[i][0], xy[i][1], 0);
+    outlet(7, "jit_matrix", quad.name);
+    outlet(6, "read", "psx_" + current + ".png");
+    outlet(3, "read", "psx_" + current + ".jxf"); outlet(3, "bang");
+    outlet(4, "read", "psx_" + current + "_mover.jxf"); outlet(4, "bang");
+    outlet(2, "lens_angle", FOV); outlet(2, "near_clip", 0.2); outlet(2, "far_clip", 150);
+    params();
+}
+function reset() { clock = 0; last = Date.now(); }
+function speed(v) { rate = v; }
+function step() { seed = (seed + 1) % 65536; send(0, "scramble_seed", [seed]); }
+function tempo(v) { bpm = Math.max(v, 0); beat = 0; }
+function set() { var a = arrayfromargs(arguments), k = a.shift(); overrides[k] = a; apply(k, a); }
+function clear() {
+    overrides = {}; seed = 0; bpm = 0;
+    var d = { snap: [320, 180], affine: [1], bits: [5], dither: [1], fog_amount: [1], baked: [1], silhouette: [0], flipv: [0],
+              scramble: [0], scramble_seed: [0], scramble_cells: [16], scramble_shift: [0, 0] };
+    for (var k in d) apply(k, d[k]);
+    params();
+}
+function norm(v) { var l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+function mul(v, s) { return [v[0] * s, v[1] * s, v[2] * s]; }
+
+function bang() {
+    var now = Date.now();
+    clock += Math.min(now - last, 250) / 1000 * rate;
+    if (bpm > 0) { beat += (now - last) / 60000 * bpm; if (beat >= 1) { beat %= 1; step(); } }
+    last = now;
+    params();                           // resent every frame so a late shader compile can't miss them
+    frame(clock);
+}
+function frame(t) {
+    var f = SCENES[current].frame(t), e = f.eye, i;
+    send(0, "time", [t]);
+    for (i = 0; i < 4; i++) {
+        var l = f.lights[i] || [0, 0, 0, 1, 0, 0, 0];
+        send(0, "l" + i + "_pos", l.slice(0, 4)); send(0, "l" + i + "_color", l.slice(4, 7));
+    }
+    outlet(2, "position", e[0], e[1], e[2]); outlet(2, "lookat", e[3], e[4], e[5]);
+    outlet(5, "position", f.position[0], f.position[1], f.position[2]);
+    outlet(5, "rotatexyz", f.rotate[0], f.rotate[1], f.rotate[2]);
+    var h = Math.tan(FOV * Math.PI / 360);
+    var fwd = norm([e[3] - e[0], e[4] - e[1], e[5] - e[2]]), right = norm(cross(fwd, [0, 1, 0])), up = cross(right, fwd);
+    send(1, "cam_fwd", fwd); send(1, "cam_right", mul(right, h * ASPECT)); send(1, "cam_up", mul(up, h));
+}

@@ -1,0 +1,72 @@
+# psxkit
+
+A PlayStation 1 look for real-time 3D in Max 9 / Jitter: a reusable material, a converter that turns GLB models into PSX-style geometry, and six demo scenes.
+
+![Dungeon, city and Mars scenes](docs/kaykit-scenes.png)
+
+## Try it
+
+1. Download the repository and keep everything in `max/` together.
+2. Open `max/psx_scenes.maxpat` in Max 9, using the default `glcore` graphics engine.
+3. Click the toggle, then pick a scene: `dungeon`, `city`, `mars`, `hangar`, `fossils` or `reef`.
+
+The scenes render at 320 x 180 and scale up 4x to a 1280 x 720 window.
+
+## What the material does
+
+`max/psx.material.jxs` works on any geometry drawn inside a low-resolution `jit.gl.node`.
+
+| Effect | Parameters |
+|---|---|
+| Vertex wobble | `snap` (grid in pixels, `0 0` = off) |
+| Affine texture warp | `affine` |
+| 15-bit colour with the PlayStation dither pattern | `bits`, `dither` |
+| Vertex lighting: ambient, sun, four point lights, baked light with flicker | `ambient`, `sun_dir`, `sun_color`, `l0_pos` ... `l3_color`, `baked`, `flicker` |
+| Vertex fog | `fog_color`, `fog_range`, `fog_amount` |
+| Silhouette: black shapes against the fog | `silhouette` |
+| Texture scramble: swaps parts of the texture page around | `scramble`, `scramble_seed`, `scramble_cells`, `scramble_shift` |
+
+In the demo patch, send `set <parameter> <values>` to `js psx.scenes.js` to override any of these, `step` for a new scramble, `tempo 120` to scramble on every beat, and `clear` to reset.
+
+![Scenes with and without texture scramble](docs/scramble.png)
+
+## Convert your own models
+
+`tools/psx_bake.py` turns a GLB into a `.jxf` geometry file and one small `.png` texture page.
+
+```sh
+pip install -r tools/requirements.txt
+python tools/psx_bake.py model.glb mymodel                # already low-poly
+python tools/psx_bake.py scan.glb myscan --tris 2000      # dense scan: rebuild it first
+```
+
+`--tris` reduces the mesh and gives every triangle its own few texels, coloured from the original. Thin parts can suffer; the tool warns when more than a quarter of the surface is lost. Other options: `--scale`, `--texture` and `--max-edge`.
+
+To show the result, with a `jit.gl.shader psxnode @name psxmat @file psx.material.jxs` in the patch:
+
+- Send `read mymodel.jxf`, then a bang, to a `jit.matrix`. Connect it to `jit.gl.mesh psxnode @draw_mode triangles @shader psxmat @texture mypage`.
+- Send `read mymodel.png` to `jit.gl.texture psxnode @name mypage @rectangle 0 @filter nearest`.
+
+`psxnode` is the name of the low-resolution `jit.gl.node`; copy that part from the demo patch.
+
+## Rebuild the demo scenes
+
+The scenes come from [open-models](https://github.com/ciwat/open-models). Clone it, then:
+
+```sh
+cd max
+python ../tools/bake_demo_scenes.py path/to/open-models          # all six
+python ../tools/bake_demo_scenes.py path/to/open-models reef     # just one
+```
+
+Layouts and baked lights are in `tools/bake_demo_scenes.py`. Camera paths, moving lights and fog are in the `SCENES` table of `max/psx.scenes.js`.
+
+## If something looks wrong
+
+- **Plain grey surfaces:** the texture did not load. Check the Max console.
+- **Scrambled or black surfaces with your own texture:** it may be upside down. Send `param flipv 1.` to the shader. Pages made by `psx_bake.py` are detected automatically.
+- **Too bright with your own model:** it may have ordinary vertex colours. Send `param baked 0.` to the shader.
+
+## Credits
+
+Models by Kay Lousberg (KayKit) and the Smithsonian Institution, all CC0. See [CREDITS.md](CREDITS.md) for every source.

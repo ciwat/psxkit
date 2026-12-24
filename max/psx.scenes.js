@@ -183,6 +183,7 @@ function custom(s) {                    // scene file -> an entry like those in 
     var k = s.look, m = s.mover, home = m ? s.items[m.item].pos : [0, -999, 0], c = s.camera || {}, path = c.path || [];
     var seconds = c.seconds || 40, o = c.orbit || { center: [0, 1.5, 0], radius: 10, height: 3 };
     return {
+        far: Math.max(150, k.fog_range[1] * 1.15),          // large maps see further
         material: { fog_color: k.fog_color, fog_range: k.fog_range, ambient: k.ambient, sun_dir: sundir(k.sun_angle, k.sun_height),
                     sun_color: k.sun_color, flicker: [k.flicker || 0] },
         sky: { zenith: k.zenith, stars: [k.stars || 0] },
@@ -235,7 +236,7 @@ function walk(v) { walking = v ? 1 : 0; camera(); }
 function camera() {
     outlet(2, "locklook", walking ? 0 : 1);
     outlet(8, "walkscene", current, walking);
-    if (!walking) { outlet(2, "lens_angle", FOV); outlet(2, "near_clip", 0.2); outlet(2, "far_clip", 150); }
+    if (!walking) { outlet(2, "lens_angle", FOV); outlet(2, "near_clip", 0.2); outlet(2, "far_clip", SCENES[current].far || 150); }
 }
 function scene(name) {
     if (BUILTIN.indexOf(name) < 0) {    // read again every time, so a rebuilt scene shows its changes

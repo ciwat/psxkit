@@ -1,0 +1,480 @@
+{
+ "version": 1,
+ "name": "lighthouse-isle",
+ "max_edge": 3,
+ "ground": {
+  "kind": "plain",
+  "bounds": [
+   -200,
+   -200,
+   200,
+   200
+  ],
+  "tile": 3.2,
+  "feature": 70,
+  "seed": 11,
+  "pads": [
+   [
+    0,
+    0,
+    22
+   ],
+   [
+    58,
+    62,
+    12,
+    2.2
+   ],
+   [
+    -70,
+    40,
+    10
+   ]
+  ],
+  "paths": [
+   {
+    "points": [
+     [
+      58,
+      62
+     ],
+     [
+      34,
+      40
+     ],
+     [
+      12,
+      22
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "width": 4
+   }
+  ],
+  "shape": "island",
+  "height": 26,
+  "water": 0,
+  "water_color": [
+   0.08,
+   0.36,
+   0.48
+  ],
+  "color": [
+   0.34,
+   0.5,
+   0.22
+  ],
+  "colors": {
+   "shore": [
+    0.83,
+    0.73,
+    0.5
+   ],
+   "steep": [
+    0.45,
+    0.4,
+    0.36
+   ],
+   "path": [
+    0.62,
+    0.5,
+    0.32
+   ]
+  },
+  "steep": 0.75
+ },
+ "items": [
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-tower-b-red",
+   "pos": [
+    0,
+    18.97,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 13
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-home-a-blue",
+   "pos": [
+    62,
+    2.2,
+    68
+   ],
+   "turn": [
+    0,
+    200,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-home-b-blue",
+   "pos": [
+    47,
+    2.2,
+    66
+   ],
+   "turn": [
+    0,
+    140,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-tavern-green",
+   "pos": [
+    -70,
+    4.6,
+    40
+   ],
+   "turn": [
+    0,
+    70,
+    0
+   ],
+   "scale": 7
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-well-green",
+   "pos": [
+    12,
+    18.97,
+    -8
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "shape/cluster",
+   "pos": [
+    -8,
+    18.97,
+    9
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 4,
+   "color": [
+    0.35,
+    0.85,
+    0.8
+   ],
+   "glow": 0.6
+  },
+  {
+   "model": "smithsonian/usnm-1444w-20m-150k-229eb703",
+   "pos": [
+    30,
+    5.42,
+    -70
+   ],
+   "turn": [
+    0,
+    40,
+    0
+   ],
+   "scale": 7,
+   "detail": "high"
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    0,
+    32.97,
+    4
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 26,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    55,
+    7.09,
+    62
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 13,
+   "strength": 1,
+   "flicker": true
+  },
+  {
+   "pos": [
+    -8,
+    22.97,
+    9
+   ],
+   "color": [
+    0.3,
+    0.9,
+    0.8
+   ],
+   "radius": 14,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -68,
+    8.6,
+    46
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 12,
+   "strength": 1,
+   "flicker": true
+  }
+ ],
+ "scatter": [
+  {
+   "models": [
+    "kaykit/medieval-hexagon-pack-tree-single-a",
+    "kaykit/medieval-hexagon-pack-tree-single-b"
+   ],
+   "count": 1100,
+   "scale": [
+    4,
+    7.5
+   ],
+   "height": [
+    2.4,
+    14
+   ],
+   "slope": 0.75,
+   "spacing": 3
+  },
+  {
+   "models": [
+    "kaykit/medieval-hexagon-pack-rock-single-a",
+    "kaykit/medieval-hexagon-pack-rock-single-b"
+   ],
+   "count": 420,
+   "scale": [
+    5,
+    16
+   ],
+   "height": [
+    -1,
+    30
+   ],
+   "slope": 1.8
+  }
+ ],
+ "look": {
+  "fog_color": [
+   0.62,
+   0.8,
+   0.88
+  ],
+  "fog_range": [
+   80,
+   370
+  ],
+  "ambient": [
+   0.45,
+   0.5,
+   0.6
+  ],
+  "sun_color": [
+   0.8,
+   0.68,
+   0.48
+  ],
+  "sun_height": 45,
+  "sun_angle": -35,
+  "flicker": 0.4,
+  "zenith": [
+   0.16,
+   0.42,
+   0.8
+  ],
+  "stars": 0
+ },
+ "camera": {
+  "path": [
+   [
+    0.0,
+    13.1,
+    150.0,
+    47.7,
+    5.9,
+    47.7
+   ],
+   [
+    57.4,
+    13.6,
+    138.6,
+    62.4,
+    6.1,
+    25.8
+   ],
+   [
+    106.1,
+    13.6,
+    106.1,
+    67.5,
+    6.1,
+    0.0
+   ],
+   [
+    138.6,
+    14.5,
+    57.4,
+    62.4,
+    6.5,
+    -25.8
+   ],
+   [
+    150.0,
+    14.5,
+    0.0,
+    47.7,
+    6.5,
+    -47.7
+   ],
+   [
+    138.6,
+    14.4,
+    -57.4,
+    25.8,
+    6.5,
+    -62.4
+   ],
+   [
+    106.1,
+    14.5,
+    -106.1,
+    0.0,
+    6.5,
+    -67.5
+   ],
+   [
+    57.4,
+    15.4,
+    -138.6,
+    -25.8,
+    6.9,
+    -62.4
+   ],
+   [
+    0.0,
+    15.4,
+    -150.0,
+    -47.7,
+    6.9,
+    -47.7
+   ],
+   [
+    -57.4,
+    14.2,
+    -138.6,
+    -62.4,
+    6.4,
+    -25.8
+   ],
+   [
+    -106.1,
+    14.2,
+    -106.1,
+    -67.5,
+    6.4,
+    -0.0
+   ],
+   [
+    -138.6,
+    14.4,
+    -57.4,
+    -62.4,
+    6.5,
+    25.8
+   ],
+   [
+    -150.0,
+    14.4,
+    -0.0,
+    -47.7,
+    6.5,
+    47.7
+   ],
+   [
+    -138.6,
+    13.3,
+    57.4,
+    -25.8,
+    6.0,
+    62.4
+   ],
+   [
+    -106.1,
+    13.3,
+    106.1,
+    0.0,
+    6.0,
+    67.5
+   ],
+   [
+    -57.4,
+    13.2,
+    138.6,
+    25.8,
+    5.9,
+    62.4
+   ]
+  ],
+  "seconds": 150,
+  "orbit": {
+   "center": [
+    0,
+    4,
+    0
+   ],
+   "radius": 150,
+   "height": 26
+  }
+ },
+ "walk": {
+  "spawn": [
+   52,
+   56,
+   45
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 5.0,
+   "sprintmult": 3.5,
+   "jumpheight": 1.6,
+   "gravity": 15.0,
+   "maxslope": 1.1
+  }
+ }
+}

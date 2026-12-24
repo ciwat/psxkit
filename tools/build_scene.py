@@ -11,6 +11,7 @@ import trimesh
 from PIL import Image
 from psx_bake import Bake, rot_y
 from psx_shapes import SQ, checks, column, surface, tile
+from psx_terrain import SHAPES as LANDFORMS, add_terrain, height_function, place_scatter
 
 DEMOS = 'dungeon city mars hangar fossils reef statues anatomy colossus'.split()
 REMOTE = 'https://raw.githubusercontent.com/ciwat/open-models/main/'
@@ -117,12 +118,34 @@ def add_item(b, page, lib, item, edge, pos=None):
     b.soup(P, T.copy(), N, np.full_like(P, float(item.get('glow', 0))), 0 if is_scan(item['model']) else item.get('max_edge', edge))
 
 def add_ground(b, g):
+    """Returns the height function when there is a landform."""
     if not g or g.get('kind', 'plain') == 'none': return
+    if g.get('shape'): return add_terrain(b, g, rgb)
     x0, z0, x1, z1 = g['bounds']; t = max(float(g.get('tile', 2)), .5); hill = float(g.get('hills', 0)); c = rgb(g['color'])
     line = lambda a, e: a + t*np.arange(int(np.ceil((e - a)/t - 1e-6)) + 1)
     if len(line(x0, x1))*len(line(z0, z1)) > 12000: raise SceneError('The ground has too many tiles: make it smaller or the tiles bigger.')
     img = {'checks': lambda: checks(c, rgb(g.get('color2') or g['color'])), 'slabs': lambda: tile(c, slabs=32)}.get(g.get('kind'), lambda: tile(c))()
     b.quad_grid('ground', img, line(x0, x1), line(z0, z1), (lambda x, z: hill*(.7*np.sin(x*.21 + .6)*np.cos(z*.17) + .35*np.sin(x*.12 - z*.31))) if hill else None)
+
+def add_scatter(b, page, lib, scene):
+    """Many copies of a few models, placed by rule. Returns a warning list."""
+    g = scene.get('ground'); warn = []
+    if not scene.get('scatter') or not g or g.get('kind') == 'none': return warn
+    h = height_function(g) if g.get('shape') else (lambda x, z: np.zeros(np.shape(x))); total = 0
+    for n, rule in enumerate(scene['scatter']):
+        models = rule.get('models') or [rule['model']]; spots = place_scatter(rule, g, h, n + 1)
+        if len(spots) < rule.get('count', 100)*.8: warn.append('only room for %d of %d copies of %s' % (len(spots), rule.get('count', 100), lib.row(models[0])['title'] if models[0] in lib.rows else models[0]))
+        for k, model in enumerate(models):
+            item = dict(rule, model=model, pos=(0, 0, 0), turn=(0, 0, 0), scale=1); P, T, N = piece(page, lib, item); mine = spots[k::len(models)]
+            if not len(mine): continue
+            P0, N0 = arrange(item, P, N)
+            R = np.stack([rot_y(a) for a in mine[:, 3]]); Q = np.einsum('kj,nij->nki', P0.reshape(-1, 3), R)*mine[:, 4, None, None] + mine[:, None, :3]
+            M = np.einsum('kj,nij->nki', N0.reshape(-1, 3), R); total += Q.shape[0]*len(P0)
+            if total > 700000: raise SceneError('Scattering makes more than 700,000 triangles. Lower the counts.')
+            first = len(b.parts)
+            b.soup(Q.reshape(-1, 3, 3), np.tile(T, (len(mine), 1, 1)), M.reshape(-1, 3, 3), np.full((len(mine)*len(P0), 3, 3), float(rule.get('glow', 0))))
+            if rule.get('solid') is False: b.softparts += range(first, len(b.parts))
+    return warn
 
 def tidy(s):
     """Reject anything malformed before it reaches the file system or numpy."""
@@ -135,14 +158,25 @@ def tidy(s):
                 and t.get('detail', 'high') in DETAIL and num(t.get('glow', 0))): raise SceneError('Object %d has a bad position, turn or size.' % (i + 1))
     for i, l in enumerate(s.setdefault('lights', [])):
         if not (vec(l.get('pos'), 3) and vec(l.get('color'), 3) and num(l.get('radius')) and l['radius'] > 0): raise SceneError('Light %d has a bad position, colour or reach.' % (i + 1))
+    total = 0
+    for i, r in enumerate(s.setdefault('scatter', [])):
+        models = r.get('models') or [r.get('model')]; pair = lambda k: r.get(k) is None or vec(r[k], 2)
+        if not (all(isinstance(m, str) for m in models) and models and num(r.get('count', 100)) and 0 <= r.get('count', 100) <= 4000 and pair('scale') and pair('height')
+                and r.get('detail', 'high') in DETAIL and (r.get('area') is None or vec(r['area'], 3)) and all(num(r.get(k, 0)) for k in ('slope', 'spacing', 'sink', 'glow', 'seed'))):
+            raise SceneError('Scatter rule %d is not right: up to 4,000 copies of listed models.' % (i + 1))
+        total += r.get('count', 100)
+    if total > 8000: raise SceneError('Too many scattered copies: keep it under 8,000.')
     g = s.get('ground')
+    if g and g.get('shape') and (g['shape'] not in LANDFORMS or not all(num(g.get(k, 1)) for k in ('height', 'feature', 'seed', 'high', 'steep', 'tile'))
+            or not all(vec(p, 3) or vec(p, 4) for p in g.get('pads') or []) or not all(len(p.get('points', [])) > 1 and all(vec(q, 2) for q in p['points']) and num(p.get('width', 4)) for p in g.get('paths') or [])
+            or not all(vec(c, 3) for c in (g.get('colors') or {}).values() if c) or not (g.get('water') is None or num(g['water']))): raise SceneError('The landform settings are not right.')
     if g and g.get('kind') != 'none' and not (vec(g.get('bounds'), 4) and g['bounds'][0] < g['bounds'][2] and g['bounds'][1] < g['bounds'][3] and vec(g.get('color'), 3)): raise SceneError('The ground has a bad size or colour.')
     return s
 
 def build(scene, lib, out):
     """Write all files for a scene. Returns a report."""
-    t0 = time.time(); s = tidy(scene); name = s['name']; b = Bake(128, PAGE, 256); m = Bake(); m.page = b.page; edge = s.get('max_edge', 3); said = io.StringIO()
-    mover = s.get('mover') or {}; base = os.path.join(out, 'psx_' + name)
+    t0 = time.time(); s = tidy(scene); name = s['name']; b = Bake(128, PAGE, 256); warn = []; m = Bake(); m.page = b.page; edge = s.get('max_edge', 3); said = io.StringIO()
+    mover = s.get('mover') or {}; base = os.path.join(out, 'psx_' + name); os.makedirs(out, exist_ok=True)
     with contextlib.redirect_stdout(said):
         try:
             def texels(i):                                     # largest textures first, or the page fragments
@@ -153,6 +187,7 @@ def build(scene, lib, out):
                 it = s['items'][i]; moving = mover.get('item') == i
                 add_item(m if moving else b, b, lib, it, edge, (0, 0, 0) if moving else None)
             add_ground(b, s.get('ground'))
+            warn = add_scatter(b, b, lib, s)
         except ValueError as e:
             if isinstance(e, SceneError): raise
             raise SceneError('The texture page is full. Use fewer different models, or set some scans to low detail.' if 'page is full' in str(e) else 'Could not read "%s": %s' % (s['items'][i]['model'], e))
@@ -162,22 +197,33 @@ def build(scene, lib, out):
         nothing = np.zeros((1, 3, 11)); nothing[..., 1] = -999; nothing[..., 6] = 1                                     # a speck far below, so no list is ever empty
         if not b.parts or len(b.parts) == len(b.groundparts): b.parts.append(nothing)
         if not m.parts: m.parts.append(nothing)
-        w = s.get('walk') or {}; bounds = w.get('bounds')
+        w = dict(s.get('walk') or {}); g = s.get('ground') or {}; h = b.ground[2] if b.ground else None; bounds = w.get('bounds')
         if not bounds:
-            if b.ground: bounds = [b.ground[0][0] + .3, b.ground[1][0] + .3, b.ground[0][-1] - .3, b.ground[1][-1] - .3]
+            if b.ground: bounds = [b.ground[0][0] + 1, b.ground[1][0] + 1, b.ground[0][-1] - 1, b.ground[1][-1] - 1]
             else:
                 A = np.concatenate(b.parts)[..., :3].reshape(-1, 3); bounds = [A[:, 0].min() - 3, A[:, 2].min() - 3, A[:, 0].max() + 3, A[:, 2].max() + 3]
-        if (bounds[2] - bounds[0])*(bounds[3] - bounds[1]) > 40000: raise SceneError('The scene is too large to walk in: keep it under about 200 x 200 units.')
-        spans = b.walkdata(base, [float(v) for v in bounds], w.get('spawn', [0, 0, 0]), w.get('params') or {})
+        wide, deep = bounds[2] - bounds[0], bounds[3] - bounds[1]
+        if wide*deep > 1_100_000: raise SceneError('The scene is too large to walk in: keep it under about 1000 x 1000 units.')
+        big = wide*deep > 40000; extra = {}
+        if g.get('shape') and h is not None:                                    # mountains: solid things can be high up
+            X, Z = np.meshgrid(b.ground[0], b.ground[1]); extra = dict(ceiling=float(h(X, Z).max()) + 14, step=float(max(1., max(wide, deep)/400)))
+            if g.get('water') is not None: extra['wade'] = float(g['water']) - .7
+        if big: extra.update(cell=.4, spacing=.16, quick=True)
+        spans = b.walkdata(base, [float(v) for v in bounds], w.get('spawn', [0, 0, 0]), w.get('params') or {}, **extra)
         tris = b.finish(base); tm = m.finish(base + '_mover'); b.save_page(base)
+    far = (s.get('look') or {}).get('fog_range', [0, 0])[1]*1.15
+    if far > 150:
+        with open(base + '_walk.json') as f: walk = json.load(f)
+        walk['far'] = round(far)
+        with open(base + '_walk.json', 'w') as f: json.dump(walk, f, separators=(',', ':'))
     with open(base + '_scene.json', 'w') as f: json.dump(s, f, indent=1)
-    used = sorted({i['model'] for i in s['items'] if not i['model'].startswith('shape/')})
+    used = sorted({m for m in [i['model'] for i in s['items']] + [m for r in s['scatter'] for m in (r.get('models') or [r.get('model')])] if not m.startswith('shape/')})
     with open(base + '_credits.txt', 'w', encoding='utf-8') as f:
         for u in used: r = lib.row(u); f.write('%s: %s, %s, %s\n' % (r['title'], r.get('creator') or r['source'], r['license'], r['sourceUrl']))
     write_list(out)
     free = sum(f[2]**2 for f in b.page.free)
     return dict(name=name, triangles=tris + (tm if mover else 0), texture=round(100*(1 - free/PAGE**2)), solid=spans, seconds=round(time.time() - t0, 1),
-                warnings=[l[9:].replace(lib.root or CACHE, '') for l in said.getvalue().splitlines() if l.startswith('warning: ')])
+                warnings=warn + [l[9:].replace(lib.root or CACHE, '') for l in said.getvalue().splitlines() if l.startswith('warning: ')])
 
 def names(out): return sorted(os.path.basename(p)[4:-11] for p in glob.glob(os.path.join(out, 'psx_*_scene.json')))
 def write_list(out):

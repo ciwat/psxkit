@@ -78,6 +78,7 @@ const params = {
     gravity: 15.0,      // units per second squared
     stepheight: 0.45,   // ledges this high are walked up without jumping
     headroom: 0.15,     // body height above the eyes
+    maxslope: 0,        // ground steeper than this (rise over run) can't be walked up, 0 = no limit
     coyote: 0.1,        // seconds after leaving a ledge when a jump still counts
     jumpbuffer: 0.12,   // seconds before landing when a jump is remembered
     bob: 1.0,           // head bob amount, 0 = off
@@ -307,9 +308,10 @@ function walkscene(name, on) {
             if (!s.cells.has(key)) s.cells.set(key, []);
             s.cells.get(key).push([s.spans[i + 1] / 100, s.spans[i + 2] / 100]);
         }
+        params.maxslope = 0;
         for (const k of Object.keys(s.params)) if (k in params) params[k] = s.params[k];
         limits = s.bounds.slice();
-        lens(50); clip(0.1, 150);
+        lens(50); clip(s.far ? 0.2 : 0.1, s.far || 150);
         outlet(1, "speed", params.movespeed);
     } else limits = null;
     respawn();
@@ -371,6 +373,11 @@ function ceilingat(x, z, lowest) {
 function crowding(x, z) {
     const step = feet + params.stepheight;
     if (terrain(x, z) > step) return 1000;
+    if (params.maxslope > 0 && scenedata && scenedata.terrain && terrain(x, z) > feet - 0.1) {
+        const here = eyeof(goal), up = terrain(x, z) - terrain(here[0], here[2]);
+        const steep = Math.hypot(terrain(x + 0.6, z) - terrain(x - 0.6, z), terrain(x, z + 0.6) - terrain(x, z - 0.6)) / 1.2;
+        if (up > 1e-4 && steep > params.maxslope) return 1000;
+    }
     // stepping up lifts the head too, so measure from the floor found there
     const top = Math.max(feet, floorat(x, z, step)) + params.eyeheight + params.headroom;
     let n = 0;

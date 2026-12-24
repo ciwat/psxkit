@@ -22,3 +22,32 @@ Each item has:
 - `glow`: 0 to 2, light of its own
 - Scans: `detail` (`low` 500, `high` 2,000, `max` 4,500 triangles), `shell` (drop the hidden insides of CT scans), `tint`
 - Shapes: `color`
+
+## Large maps
+
+Add `shape` to the ground to make a landform: `flat`, `hills`, `mountains`, `valley`, `canyon`, `craters`, `island`, `dunes` or `marsh`.
+
+| Key | Meaning |
+| --- | --- |
+| `height`, `feature` | how tall the land is, and how wide its hills or valleys are |
+| `seed` | another number gives another map of the same kind |
+| `water`, `water_color` | a flat water level; deep water is waded |
+| `color`, `colors` | base colour, plus optional `steep`, `high`, `shore` and `path` colours |
+| `steep`, `high` | the slope and the height where those colours start |
+| `pads` | `[x, z, radius, height?]`: level ground for buildings |
+| `paths` | `{"points": [[x, z], ...], "width": 5}`: a smoothed track |
+
+`scatter`, at the top level of the scene, is a list of rules that cover the land with copies of a model:
+
+```json
+{"models": ["kaykit/medieval-hexagon-pack-tree-single-a"], "count": 800, "scale": [4, 8],
+ "slope": 0.8, "height": [2, 14], "spacing": 3, "seed": 1, "solid": true}
+```
+
+`area: [x, z, radius]` limits a rule to one place. Up to 4,000 copies per rule, 8,000 in all and 700,000 triangles.
+
+The `maxslope` walking setting stops the walker climbing ground steeper than that (0 means no limit).
+
+The six large templates in `editor/templates/` are written by `python tools/make_worlds.py`.
+Run `python tools/make_worlds.py 5` for a different set of maps; things placed by hand move with the land's height,
+but it is worth walking the result to check nothing landed somewhere awkward.

@@ -9,7 +9,7 @@ import argparse, hashlib, io, json, os, struct, sys, threading, urllib.parse, we
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import numpy as np
 from psx_bake import Bake
-from build_scene import CACHE, SHAPES, Library, SceneError, add_ground, build, check_name, names, piece, tidy, write_list, DETAIL
+from build_scene import CACHE, LANDFORMS, SHAPES, Library, SceneError, add_ground, add_scatter, build, check_name, names, piece, tidy, write_list, DETAIL
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json',
@@ -18,24 +18,29 @@ baking = threading.Lock()
 
 def version():
     h = hashlib.sha256()
-    for f in ('psx_bake.py', 'psx_shapes.py', 'build_scene.py'): h.update(open(os.path.join(HERE, f), 'rb').read())
+    for f in ('psx_bake.py', 'psx_shapes.py', 'psx_terrain.py', 'build_scene.py'): h.update(open(os.path.join(HERE, f), 'rb').read())
     return h.hexdigest()[:12]
 
 def geometry(lib, spec, stamp):
-    """What the converter makes of one model or the ground: vertex count, png size, 8 floats per vertex, texture page."""
+    """What the converter makes of one model, or the ground with its scattered copies: vertex count, png size,
+    how many of the vertices can be clicked on, 8 floats per vertex, texture page."""
     key = hashlib.sha256((stamp + json.dumps(spec, sort_keys=True)).encode()).hexdigest(); path = os.path.join(CACHE, 'pieces', key)
     if os.path.isfile(path): return open(path, 'rb').read()
     with baking:
         if 'ground' in spec:
-            b = Bake(128, 128); add_ground(b, spec['ground']); A = np.concatenate(b.parts) if b.parts else np.zeros((0, 3, 11))
+            tidy(dict(name='preview', ground=spec['ground'], scatter=spec.get('scatter') or []))
+            b = Bake(128, 512, 256); add_ground(b, spec['ground']); hit = sum(map(len, b.parts))*3
+            add_scatter(b, b, lib, spec); A = np.concatenate(b.parts) if b.parts else np.zeros((0, 3, 11))
         else:
-            slot = DETAIL[spec.get('detail', 'high')][1]; b = Bake(max(slot, 128), max(slot*2, 256)); A = np.concatenate(piece(b, lib, spec), -1)
+            slot = DETAIL[spec.get('detail', 'high')][1]; b = Bake(max(slot, 128), max(slot*2, 256)); A = np.concatenate(piece(b, lib, spec), -1); hit = len(A)*3
     V = A.reshape(-1, A.shape[-1])[:, :8].astype('<f4'); V[:, 4] = 1 - V[:, 4]
     im = b.page.img.convert('RGB'); im.putpixel((0, 0), (255, 0, 255)); im.putpixel((0, b.page.size - 1), (0, 255, 0)); f = io.BytesIO(); im.save(f, 'PNG'); png = f.getvalue()
-    data = struct.pack('<II', len(V), len(png)) + V.tobytes() + png
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path + '.%d' % threading.get_ident(), 'wb') as f: f.write(data)
-    os.replace(f.name, path); return data
+    data = struct.pack('<III', len(V), len(png), hit) + V.tobytes() + png
+    if 'ground' not in spec:                    # grounds are large and change often: not worth keeping on disk
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path + '.%d' % threading.get_ident(), 'wb') as f: f.write(data)
+        os.replace(f.name, path)
+    return data
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'; lib = out = stamp = None
@@ -70,7 +75,7 @@ class Handler(BaseHTTPRequestHandler):
             with open(self.lib.thumb(rest), 'rb') as f: return self.reply(f.read(), 'image/webp', cache=True)
         if path == '/api/library':
             rows = [[k, r['title'], r['triangles']['after'], r['license'], bool(r.get('review'))] for k, r in self.lib.rows.items()]
-            return self.reply(dict(models=rows, shapes=SHAPES, local=bool(self.lib.root)))
+            return self.reply(dict(models=rows, shapes=SHAPES, landforms=LANDFORMS, local=bool(self.lib.root)))
         if path == '/api/scenes': return self.reply(dict(scenes=names(self.out), templates=sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'editor', 'templates')) if f.endswith('.json'))))
         if path == '/api/scene': return self.disk(self.out, 'psx_%s_scene.json' % check_name(q.get('name')))
         if path == '/api/piece': return self.reply(geometry(self.lib, json.loads(q.get('spec', '{}')), self.stamp), 'application/octet-stream')

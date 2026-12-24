@@ -1,0 +1,644 @@
+{
+ "version": 1,
+ "name": "crater-base",
+ "max_edge": 3,
+ "ground": {
+  "kind": "plain",
+  "bounds": [
+   -200,
+   -200,
+   200,
+   200
+  ],
+  "tile": 3.2,
+  "feature": 70,
+  "seed": 3,
+  "pads": [
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    -60,
+    45,
+    12
+   ],
+   [
+    58,
+    -52,
+    9
+   ]
+  ],
+  "paths": [],
+  "shape": "craters",
+  "height": 16,
+  "color": [
+   0.46,
+   0.46,
+   0.5
+  ],
+  "colors": {
+   "steep": [
+    0.3,
+    0.3,
+    0.35
+   ],
+   "high": [
+    0.66,
+    0.66,
+    0.7
+   ]
+  },
+  "high": 4,
+  "steep": 0.55
+ },
+ "items": [
+  {
+   "model": "kaykit/space-base-bits-basemodule-e",
+   "pos": [
+    0,
+    0.0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "kaykit/space-base-bits-tunnel-straight-a",
+   "pos": [
+    10,
+    0.0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "kaykit/space-base-bits-basemodule-a",
+   "pos": [
+    20,
+    0.0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "kaykit/space-base-bits-tunnel-straight-a",
+   "pos": [
+    -10,
+    0.0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "kaykit/space-base-bits-basemodule-garage",
+   "pos": [
+    -20,
+    0.0,
+    0
+   ],
+   "turn": [
+    0,
+    20,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "kaykit/space-base-bits-basemodule-b",
+   "pos": [
+    0,
+    0.0,
+    -20
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "kaykit/space-base-bits-tunnel-straight-a",
+   "pos": [
+    0,
+    0.0,
+    -10
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "kaykit/space-base-bits-landingpad-large",
+   "pos": [
+    34,
+    0.0,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "kaykit/space-base-bits-lander-a",
+   "pos": [
+    34,
+    2.2,
+    30
+   ],
+   "turn": [
+    0,
+    30,
+    0
+   ],
+   "scale": 4.5
+  },
+  {
+   "model": "kaykit/space-base-bits-cargodepot-c",
+   "pos": [
+    -18,
+    0.0,
+    -20
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "kaykit/space-base-bits-drill-structure",
+   "pos": [
+    -60,
+    3.34,
+    45
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "kaykit/space-base-bits-windturbine-tall",
+   "pos": [
+    16,
+    0.0,
+    -30
+   ],
+   "turn": [
+    0,
+    30,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/space-base-bits-windturbine-tall",
+   "pos": [
+    27,
+    0.0,
+    -22
+   ],
+   "turn": [
+    0,
+    10,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "kaykit/space-base-bits-structure-tall",
+   "pos": [
+    -32,
+    0.0,
+    -8
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "smithsonian/x3d-cm-exterior-shell-90k-uvs-150k-8ce88125",
+   "pos": [
+    58,
+    1.25,
+    -52
+   ],
+   "turn": [
+    0,
+    40,
+    0
+   ],
+   "scale": 7,
+   "detail": "high"
+  },
+  {
+   "model": "kaykit/space-base-bits-solarpanel",
+   "pos": [
+    14,
+    0.0,
+    -10
+   ],
+   "turn": [
+    0,
+    10,
+    0
+   ],
+   "scale": 5.5
+  },
+  {
+   "model": "kaykit/space-base-bits-solarpanel",
+   "pos": [
+    21,
+    0.0,
+    -10
+   ],
+   "turn": [
+    0,
+    10,
+    0
+   ],
+   "scale": 5.5
+  },
+  {
+   "model": "kaykit/space-base-bits-solarpanel",
+   "pos": [
+    28,
+    0.0,
+    -10
+   ],
+   "turn": [
+    0,
+    10,
+    0
+   ],
+   "scale": 5.5
+  },
+  {
+   "model": "kaykit/space-base-bits-solarpanel",
+   "pos": [
+    35,
+    0.0,
+    -10
+   ],
+   "turn": [
+    0,
+    10,
+    0
+   ],
+   "scale": 5.5
+  },
+  {
+   "model": "kaykit/space-base-bits-solarpanel",
+   "pos": [
+    42,
+    0.0,
+    -10
+   ],
+   "turn": [
+    0,
+    10,
+    0
+   ],
+   "scale": 5.5
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    0,
+    8.0,
+    8
+   ],
+   "color": [
+    0.75,
+    0.85,
+    1.0
+   ],
+   "radius": 20,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    34,
+    8.9,
+    38
+   ],
+   "color": [
+    1.0,
+    0.5,
+    0.3
+   ],
+   "radius": 20,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -22,
+    6.0,
+    10
+   ],
+   "color": [
+    0.6,
+    0.9,
+    1.0
+   ],
+   "radius": 16,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    20,
+    6.0,
+    -16
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.4
+   ],
+   "radius": 14,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -60,
+    11.34,
+    50
+   ],
+   "color": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "radius": 16,
+   "strength": 1,
+   "flicker": true
+  },
+  {
+   "pos": [
+    58,
+    7.25,
+    -46
+   ],
+   "color": [
+    0.6,
+    0.7,
+    1.0
+   ],
+   "radius": 14,
+   "strength": 1,
+   "flicker": false
+  }
+ ],
+ "scatter": [
+  {
+   "models": [
+    "kaykit/space-base-bits-rock-a",
+    "kaykit/space-base-bits-rock-b"
+   ],
+   "count": 650,
+   "scale": [
+    3,
+    12
+   ],
+   "slope": 1.6
+  },
+  {
+   "models": [
+    "kaykit/space-base-bits-rocks-a",
+    "kaykit/space-base-bits-rocks-b"
+   ],
+   "count": 220,
+   "scale": [
+    2.5,
+    6
+   ]
+  }
+ ],
+ "look": {
+  "fog_color": [
+   0.02,
+   0.02,
+   0.05
+  ],
+  "fog_range": [
+   110,
+   390
+  ],
+  "ambient": [
+   0.2,
+   0.22,
+   0.34
+  ],
+  "sun_color": [
+   0.95,
+   0.9,
+   0.8
+  ],
+  "sun_height": 24,
+  "sun_angle": 120,
+  "flicker": 0.4,
+  "zenith": [
+   0,
+   0,
+   0.015
+  ],
+  "stars": 1
+ },
+ "camera": {
+  "path": [
+   [
+    0.0,
+    15.6,
+    120.0,
+    38.2,
+    7.0,
+    38.2
+   ],
+   [
+    45.9,
+    14.9,
+    110.9,
+    49.9,
+    6.7,
+    20.7
+   ],
+   [
+    84.9,
+    17.6,
+    84.9,
+    54.0,
+    7.9,
+    0.0
+   ],
+   [
+    110.9,
+    17.6,
+    45.9,
+    49.9,
+    7.9,
+    -20.7
+   ],
+   [
+    120.0,
+    17.8,
+    0.0,
+    38.2,
+    8.0,
+    -38.2
+   ],
+   [
+    110.9,
+    17.8,
+    -45.9,
+    20.7,
+    8.0,
+    -49.9
+   ],
+   [
+    84.9,
+    15.4,
+    -84.9,
+    0.0,
+    6.9,
+    -54.0
+   ],
+   [
+    45.9,
+    16.5,
+    -110.9,
+    -20.7,
+    7.4,
+    -49.9
+   ],
+   [
+    0.0,
+    18.0,
+    -120.0,
+    -38.2,
+    8.1,
+    -38.2
+   ],
+   [
+    -45.9,
+    18.0,
+    -110.9,
+    -49.9,
+    8.1,
+    -20.7
+   ],
+   [
+    -84.9,
+    14.5,
+    -84.9,
+    -54.0,
+    6.5,
+    -0.0
+   ],
+   [
+    -110.9,
+    16.8,
+    -45.9,
+    -49.9,
+    7.6,
+    20.7
+   ],
+   [
+    -120.0,
+    16.8,
+    -0.0,
+    -38.2,
+    7.6,
+    38.2
+   ],
+   [
+    -110.9,
+    18.5,
+    45.9,
+    -20.7,
+    8.3,
+    49.9
+   ],
+   [
+    -84.9,
+    18.5,
+    84.9,
+    0.0,
+    8.3,
+    54.0
+   ],
+   [
+    -45.9,
+    17.9,
+    110.9,
+    20.7,
+    8.1,
+    49.9
+   ]
+  ],
+  "seconds": 150,
+  "orbit": {
+   "center": [
+    0,
+    4,
+    0
+   ],
+   "radius": 120,
+   "height": 25
+  }
+ },
+ "walk": {
+  "spawn": [
+   6,
+   58,
+   5
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 5.0,
+   "sprintmult": 3.5,
+   "jumpheight": 4.5,
+   "gravity": 5.0,
+   "maxslope": 1.1
+  }
+ }
+}

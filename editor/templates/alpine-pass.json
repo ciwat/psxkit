@@ -1,0 +1,457 @@
+{
+ "version": 1,
+ "name": "alpine-pass",
+ "max_edge": 3,
+ "ground": {
+  "kind": "plain",
+  "bounds": [
+   -200,
+   -200,
+   200,
+   200
+  ],
+  "tile": 3.2,
+  "feature": 75,
+  "seed": 4,
+  "pads": [
+   [
+    -54.8,
+    -20,
+    16
+   ],
+   [
+    -15.899999999999999,
+    60,
+    11
+   ]
+  ],
+  "paths": [
+   {
+    "points": [
+     [
+      5.3,
+      185
+     ],
+     [
+      -15.5,
+      148
+     ],
+     [
+      -32.8,
+      111
+     ],
+     [
+      -42.6,
+      74
+     ],
+     [
+      -42.8,
+      37
+     ],
+     [
+      -33.3,
+      0
+     ],
+     [
+      -16.2,
+      -37
+     ],
+     [
+      4.5,
+      -74
+     ],
+     [
+      24.3,
+      -111
+     ],
+     [
+      38.5,
+      -148
+     ],
+     [
+      44.0,
+      -185
+     ]
+    ],
+    "width": 6
+   }
+  ],
+  "shape": "valley",
+  "height": 46,
+  "color": [
+   0.3,
+   0.44,
+   0.2
+  ],
+  "colors": {
+   "steep": [
+    0.42,
+    0.38,
+    0.36
+   ],
+   "high": [
+    0.9,
+    0.92,
+    0.97
+   ],
+   "path": [
+    0.5,
+    0.38,
+    0.25
+   ]
+  },
+  "high": 24,
+  "steep": 0.8
+ },
+ "items": [
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-castle-blue",
+   "pos": [
+    -54.8,
+    0.95,
+    -20
+   ],
+   "turn": [
+    0,
+    60,
+    0
+   ],
+   "scale": 11
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-tower-a-red",
+   "pos": [
+    -15.899999999999999,
+    0.28,
+    60
+   ],
+   "turn": [
+    0,
+    -40,
+    0
+   ],
+   "scale": 8
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-home-a-blue",
+   "pos": [
+    -45.4,
+    -1.96,
+    112
+   ],
+   "turn": [
+    0,
+    80,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-windmill-red",
+   "pos": [
+    -20.700000000000003,
+    -0.24,
+    10
+   ],
+   "turn": [
+    0,
+    -70,
+    0
+   ],
+   "scale": 7
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-well-blue",
+   "pos": [
+    -41.5,
+    0.13,
+    -2
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-flag-red",
+   "pos": [
+    -37.6,
+    -0.37,
+    44
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 6
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -54.1,
+    5.95,
+    -8
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 16,
+   "strength": 1,
+   "flicker": true
+  },
+  {
+   "pos": [
+    -46.6,
+    1.74,
+    106
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 12,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -20.0,
+    6.28,
+    52
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 14,
+   "strength": 1,
+   "flicker": true
+  }
+ ],
+ "scatter": [
+  {
+   "models": [
+    "kaykit/medieval-hexagon-pack-tree-single-a",
+    "kaykit/medieval-hexagon-pack-tree-single-b"
+   ],
+   "count": 2200,
+   "scale": [
+    4.5,
+    8
+   ],
+   "height": [
+    -20,
+    19
+   ],
+   "slope": 0.85,
+   "spacing": 3
+  },
+  {
+   "models": [
+    "kaykit/medieval-hexagon-pack-rock-single-a",
+    "kaykit/medieval-hexagon-pack-rock-single-b"
+   ],
+   "count": 500,
+   "scale": [
+    6,
+    18
+   ],
+   "slope": 1.6
+  }
+ ],
+ "look": {
+  "fog_color": [
+   0.66,
+   0.74,
+   0.86
+  ],
+  "fog_range": [
+   70,
+   360
+  ],
+  "ambient": [
+   0.42,
+   0.46,
+   0.58
+  ],
+  "sun_color": [
+   0.75,
+   0.66,
+   0.5
+  ],
+  "sun_height": 38,
+  "sun_angle": 55,
+  "flicker": 0.4,
+  "zenith": [
+   0.2,
+   0.38,
+   0.72
+  ],
+  "stars": 0
+ },
+ "camera": {
+  "path": [
+   [
+    0.0,
+    32.1,
+    105.0,
+    33.4,
+    14.4,
+    33.4
+   ],
+   [
+    40.2,
+    44.6,
+    97.0,
+    43.7,
+    20.1,
+    18.1
+   ],
+   [
+    74.2,
+    50.9,
+    74.2,
+    47.2,
+    22.9,
+    0.0
+   ],
+   [
+    97.0,
+    50.9,
+    40.2,
+    43.7,
+    22.9,
+    -18.1
+   ],
+   [
+    105.0,
+    50.4,
+    0.0,
+    33.4,
+    22.7,
+    -33.4
+   ],
+   [
+    97.0,
+    52.3,
+    -40.2,
+    18.1,
+    23.6,
+    -43.7
+   ],
+   [
+    74.2,
+    52.3,
+    -74.2,
+    0.0,
+    23.6,
+    -47.2
+   ],
+   [
+    40.2,
+    36.9,
+    -97.0,
+    -18.1,
+    16.6,
+    -43.7
+   ],
+   [
+    0.0,
+    29.8,
+    -105.0,
+    -33.4,
+    13.4,
+    -33.4
+   ],
+   [
+    -40.2,
+    32.8,
+    -97.0,
+    -43.7,
+    14.8,
+    -18.1
+   ],
+   [
+    -74.2,
+    33.6,
+    -74.2,
+    -47.2,
+    15.1,
+    -0.0
+   ],
+   [
+    -97.0,
+    37.8,
+    -40.2,
+    -43.7,
+    17.0,
+    18.1
+   ],
+   [
+    -105.0,
+    37.8,
+    -0.0,
+    -33.4,
+    17.0,
+    33.4
+   ],
+   [
+    -97.0,
+    37.8,
+    40.2,
+    -18.1,
+    17.0,
+    43.7
+   ],
+   [
+    -74.2,
+    24.5,
+    74.2,
+    0.0,
+    11.0,
+    47.2
+   ],
+   [
+    -40.2,
+    14.9,
+    97.0,
+    18.1,
+    6.7,
+    43.7
+   ]
+  ],
+  "seconds": 150,
+  "orbit": {
+   "center": [
+    0,
+    4,
+    0
+   ],
+   "radius": 105,
+   "height": 26
+  }
+ },
+ "walk": {
+  "spawn": [
+   -14.4,
+   150,
+   0
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 5.0,
+   "sprintmult": 3.5,
+   "jumpheight": 1.6,
+   "gravity": 15.0,
+   "maxslope": 1.1
+  }
+ }
+}

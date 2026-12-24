@@ -55,7 +55,7 @@ class Page:
 class Bake:
     """Triangle soup: P positions, T texcoords (image space, v down), N normals, E emission, H flicker phase."""
     def __init__(self, slot=128, size=256, block=None):
-        self.page = Page(slot, size, block); self.parts = []; self.cache = {}; self.lights = []; self.ground = None; self.groundparts = []
+        self.page = Page(slot, size, block); self.parts = []; self.cache = {}; self.lights = []; self.ground = None; self.groundparts = []; self.softparts = []
     def load(self, path):
         if path in self.cache: return self.cache[path]
         out = []
@@ -197,23 +197,28 @@ class Bake:
     def light(self, pos, color, radius, phase=0., core=0.):
         """Static light. phase in (0,1) flickers. Vertices within `core` glow fully."""
         self.lights.append((np.asarray(pos, float), np.asarray(color, float), radius, phase, core))
-    def walkdata(self, name, bounds, spawn, params=None, loop=None, radius=None, cell=.25, ceiling=7.):
+    def walkdata(self, name, bounds, spawn, params=None, loop=None, radius=None, cell=.25, ceiling=7., spacing=.08, step=.5, wade=None, quick=False):
         """Collision data for psx.walk.js: a ground height grid, and for each cell the solid spans
         above it, found by sampling every triangle. bounds = min x, min z, max x, max z;
         spawn = x, z, yaw (0 looks along -z)."""
         x0, z0, x1, z1 = bounds; x0 -= 1; z0 -= 1; x1 += 1; z1 += 1; nx, nz = int(np.ceil((x1 - x0)/cell)), int(np.ceil((z1 - z0)/cell))
-        A = np.concatenate([p[:, :, :3] for i, p in enumerate(self.parts) if i not in self.groundparts])
+        A = np.concatenate([p[:, :, :3] for i, p in enumerate(self.parts) if i not in self.groundparts and i not in self.softparts] or [np.zeros((0, 3, 3))])
         lo, hi = A.min(1), A.max(1); A = A[(hi[:, 0] > x0) & (lo[:, 0] < x1) & (hi[:, 2] > z0) & (lo[:, 2] < z1) & (lo[:, 1] < ceiling)]
         L = np.linalg.norm(A[:, [1, 2, 0]] - A, axis=-1).max(1); pts = []
         for n in range(1, 400):                                 # points no more than .08 apart
-            k = A[np.ceil(L/.08).astype(int).clip(1, 399) == n]
+            k = A[np.ceil(L/spacing).astype(int).clip(1, 399) == n]
             if not len(k): continue
             i, j = np.meshgrid(np.arange(n + 1), np.arange(n + 1)); m = i + j <= n; w = np.stack([n - i[m] - j[m], i[m], j[m]], 1)/n
-            for part in np.array_split(k, max(1, len(k)*len(w)//2000000)): pts.append(np.einsum('sk,nkc->nsc', w, part).reshape(-1, 3).astype('f4'))
-        P = np.concatenate(pts); c = np.floor((P[:, 0] - x0)/cell).astype(int); r = np.floor((P[:, 2] - z0)/cell).astype(int)
+            for part in np.array_split(k, max(1, len(k)*len(w)//2000000)):
+                q = np.einsum('sk,nkc->nsc', w, part).reshape(-1, 3).astype('f4')
+                if quick:                                       # large maps: drop repeats as we go, to save memory
+                    q = np.unique(np.stack([np.floor((q[:, 0] - x0)/cell), np.round(q[:, 1]*50), np.floor((q[:, 2] - z0)/cell)], 1).astype('i4'), axis=0)
+                    q = np.stack([(q[:, 0] + .5)*cell + x0, q[:, 1]/50, (q[:, 2] + .5)*cell + z0], 1).astype('f4')
+                pts.append(q)
+        P = np.concatenate(pts) if pts else np.zeros((0, 3), 'f4'); c = np.floor((P[:, 0] - x0)/cell).astype(int); r = np.floor((P[:, 2] - z0)/cell).astype(int)
         m = (c >= 0) & (c < nx) & (r >= 0) & (r < nz) & (P[:, 1] < ceiling); key = r[m]*nx + c[m]; y = P[m, 1]
         o = np.lexsort((y, key)); key, y = key[o], y[o]
-        cut = np.r_[True, (np.diff(key) != 0) | (np.diff(y) > .3)]; s = np.where(cut)[0]; e = np.r_[s[1:], len(y)] - 1
+        cut = np.r_[True, (np.diff(key) != 0) | (np.diff(y) > .3)][:len(y)]; s = np.where(cut)[0]; e = np.r_[s[1:], len(y)] - 1
         spans = np.stack([key[s], np.floor(y[s]*100), np.round(y[e]*100)], 1).astype(int)
         d = dict(x=x0, z=z0, cell=cell, nx=nx, nz=nz, bounds=list(bounds), spawn=list(spawn), params=params or {})
         if loop: d['loop'] = list(loop)
@@ -221,10 +226,11 @@ class Bake:
         if self.ground:
             xs, zs, h = self.ground; X, Z = np.meshgrid(xs, zs); H = h(X, Z)
             if np.ptp(H) > 0:                                   # sample the triangles that are drawn, not the formula
-                step = .5; gx = np.arange(x0, x1 + step, step); gz = np.arange(z0, z1 + step, step); U, W = np.meshgrid(gx, gz)
+                gx = np.arange(x0, x1 + step, step); gz = np.arange(z0, z1 + step, step); U, W = np.meshgrid(gx, gz)
                 i = np.clip(np.searchsorted(xs, U, 'right') - 1, 0, len(xs) - 2); j = np.clip(np.searchsorted(zs, W, 'right') - 1, 0, len(zs) - 2)
                 a = (U - xs[i])/(xs[i + 1] - xs[i]); b = (W - zs[j])/(zs[j + 1] - zs[j]); p, q, s_, t = H[j, i], H[j + 1, i], H[j + 1, i + 1], H[j, i + 1]
                 Y = np.where(b >= a, p + b*(q - p) + a*(s_ - q), p + a*(t - p) + b*(s_ - t))
+                if wade is not None: Y = np.maximum(Y, wade)             # deep water is waded across, not sunk into
                 d['terrain'] = dict(x=x0, z=z0, step=step, nx=len(gx), nz=len(gz), heights=np.round(Y*100).astype(int).ravel().tolist())
         d['spans'] = spans.ravel().tolist()
         with open(name + '_walk.json', 'w') as f: json.dump(d, f, separators=(',', ':'))

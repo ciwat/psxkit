@@ -34,3 +34,4 @@ nav button[aria-selected=true]{color:var(--text);border-color:var(--accent)}
 #meter{padding:10px 12px;border-top:1px solid var(--line);display:grid;gap:5px}
 #meter div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}#meter meter{width:100%;height:8px}
 @media(max-width:1000px){body{grid-template-columns:190px 1fr 250px}#models{grid-template-columns:1fr}}
+#panel h3 { font-size: 12px; margin: 10px 0 4px; }

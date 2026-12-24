@@ -56,7 +56,8 @@ const blank = () => ({ version: 1, name: 'my-scene', max_edge: 3,
   look: { fog_color: [.16, .15, .26], fog_range: [10, 40], ambient: [.42, .4, .5], sun_color: [.45, .38, .32], sun_height: 50, sun_angle: 35, flicker: .45, zenith: [.04, .05, .14], stars: .4 },
   camera: { path: [], seconds: 40, orbit: { center: [0, 1.5, 0], radius: 11, height: 4 } }, walk: { spawn: [0, 7, 0], params: { eyeheight: 1.65, movespeed: 2.8, sprintmult: 2.4, jumpheight: 1.25, gravity: 15 } } });
 let scene = blank(), sel = null, placing = null, mode = 'edit', tab = 'Object', dirty = false, built = '', library = new Map(), shapes = {};
-let past = [], future = [], now = JSON.stringify(scene);
+let past = [], future = [], now = JSON.stringify(scene), landforms = {};
+const LAND = { flat: [0, 60], hills: [16, 80], mountains: [45, 90], valley: [40, 75], canyon: [32, 80], craters: [16, 70], island: [24, 70], dunes: [12, 45], marsh: [4, 34] };
 const cam = { target: [0, 1, 0], yaw: 25, pitch: 28, dist: 17 }, FOV = 50;
 const isScan = m => !m.startsWith('kaykit/') && !m.startsWith('shape/');
 const title = m => m.startsWith('shape/') ? shapes[m.slice(6)] || m : (library.get(m) || {}).title || m;
@@ -67,7 +68,7 @@ function commit() {                     // one undo step
   past.push(now); if (past.length > 200) past.shift(); future = []; now = s; changed();
 }
 function changed() { dirty = true; try { localStorage.setItem('psxkit-draft', now); } catch {} status(); }
-function step(from, to) { if (!from.length) return; to.push(now); now = from.pop(); scene = JSON.parse(now); if (sel && !chosen()) sel = null; changed(); refresh(); }
+function step(from, to) { if (!from.length) return; lifted = null; to.push(now); now = from.pop(); scene = JSON.parse(now); if (sel && !chosen()) sel = null; changed(); refresh(); }
 function status() { $('state').textContent = dirty ? 'Not saved' : 'Saved'; $('undo').disabled = !past.length; $('redo').disabled = !future.length; }
 function toast(text, seconds = 7) { const t = $('toast'); t.textContent = text; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, seconds * 1000); }
 const chosen = () => sel && { item: scene.items[sel.i], light: scene.lights[sel.i], spawn: scene.walk.spawn, stop: scene.camera.path[sel.i] }[sel.kind];
@@ -76,14 +77,15 @@ function refresh() { $('name').value = scene.name; panel(); status(); }
 
 // ---------- geometry from the converter ----------
 const pieces = new Map();
-const spec = t => t.ground ? { ground: t.ground } : { model: t.model, ...(t.model.startsWith('shape/') ? { color: t.color } : isScan(t.model) ? { detail: t.detail || 'high', ...(t.shell && { shell: true }), ...(t.tint && { tint: t.tint }) } : {}) };
+const spec = t => t.ground ? { ground: t.ground, scatter: t.scatter } : { model: t.model, ...(t.model.startsWith('shape/') ? { color: t.color } : isScan(t.model) ? { detail: t.detail || 'high', ...(t.shell && { shell: true }), ...(t.tint && { tint: t.tint }) } : {}) };
 function piece(s) {
   const key = JSON.stringify(s); if (pieces.has(key)) return pieces.get(key);
   const p = { ready: false, failed: false }; pieces.set(key, p);
+  if (s.ground) { const old = [...pieces.keys()].filter(k => k.startsWith('{"ground"')); for (const k of old.slice(0, -3)) pieces.delete(k); }    // each one is large
   (async () => {
     const r = await fetch('api/piece?spec=' + encodeURIComponent(key)); if (!r.ok) throw Error((await r.json()).error);
-    const b = await r.arrayBuffer(), [n, png] = new Uint32Array(b, 0, 2); p.tex = await texture(new Blob([new Uint8Array(b, 8 + n * 32, png)], { type: 'image/png' })); p.v = new Float32Array(b, 8, n * 8); p.ready = true; meter();
-  })().catch(e => { p.failed = true; if (!s.ground) toast(title(s.model) + ': ' + e.message); });
+    const b = await r.arrayBuffer(), [n, png, hit] = new Uint32Array(b, 0, 3); p.tex = await texture(new Blob([new Uint8Array(b, 12 + n * 32, png)], { type: 'image/png' })); p.v = new Float32Array(b, 12, n * 8); p.hit = hit; p.ready = true; meter();
+  })().catch(e => { p.failed = true; toast((s.ground ? 'The ground' : title(s.model)) + ': ' + e.message); });
   return p;
 }
 function rotation([x, y, z]) {          // y, then z, then x: as arrange() in build_scene.py
@@ -128,17 +130,18 @@ function lightup(a, glow, lights) {     // Bake.finish without the shadows
 }
 const drawn = new Map();                // slot -> what is on the graphics card
 function instance(slot, item) {
-  const p = piece(spec(item)); if (!p.ready) return null;
-  let d = drawn.get(slot); const shapekey = JSON.stringify(item) + '|' + scene.max_edge, lightkey = JSON.stringify(scene.lights);
+  const p = piece(spec(item)); let d = drawn.get(slot); if (!p.ready) return item.ground && d || null;   // keep the old ground while the new one is made
+  if (d && item.ground && drag && d.p === p) return d;                                                  // too big to relight while dragging
+  const shapekey = JSON.stringify(item) + '|' + scene.max_edge, lightkey = JSON.stringify(scene.lights);
   if (d && d.p === p && d.shapekey === shapekey && d.lightkey === lightkey) return d;
   const fresh = !d || d.p !== p || d.shapekey !== shapekey;
   const g = fresh ? arrange(item, p.v) : d, a = fresh ? divide(g.a, item.ground || isScan(item.model) ? 0 : item.max_edge ?? scene.max_edge) : d.a;
   lightup(a, item.glow || 0, scene.lights); if (d) d.m.free();
-  d = { p, shapekey, lightkey, a, lo: g.lo, hi: g.hi, m: mesh(a) }; drawn.set(slot, d); return d;
+  d = { p, tex: p.tex, shapekey, lightkey, a, lo: g.lo, hi: g.hi, m: mesh(a), hit: item.ground ? p.hit * 12 : a.length }; drawn.set(slot, d); if (item.ground && fresh) setTimeout(settle); return d;
 }
 function visible() {                    // every object to draw, with the one being placed
   const r = []; const push = (slot, item, i) => { const d = instance(slot, item); if (d) r.push({ d, i }); };
-  if (scene.ground.kind !== 'none') push('ground', { ground: scene.ground }, -1);
+  if (scene.ground.kind !== 'none') push('ground', { ground: scene.ground, scatter: scene.scatter || [] }, -1);
   scene.items.forEach((t, i) => push(i, t, i)); if (placing && placing.on) push('ghost', placing.item, -2);
   for (const [k, d] of drawn) if (k === 'ghost' ? !(placing && placing.on) : k === 'ground' ? scene.ground.kind === 'none' : k >= scene.items.length) { d.m.free(); drawn.delete(k); }
   return r;
@@ -192,7 +195,7 @@ function hit(o, dir, skip) {            // nearest triangle: { t, i, n }
     if (i === skip || i === -2) continue; let t0 = 0, t1 = best ? best.t : 1e9;
     if (i >= 0) { for (let k = 0; k < 3; k++) { const q = 1 / (dir[k] || 1e-12), a = (d.lo[k] - o[k]) * q, b = (d.hi[k] - o[k]) * q; t0 = Math.max(t0, Math.min(a, b) - 1e-4); t1 = Math.min(t1, Math.max(a, b) + 1e-4); } if (t0 > t1) continue; }
     const a = d.a;
-    for (let j = 0; j < a.length; j += 36) {
+    for (let j = 0; j < d.hit; j += 36) {
       const e = [a[j + 12] - a[j], a[j + 13] - a[j + 1], a[j + 14] - a[j + 2]], f = [a[j + 24] - a[j], a[j + 25] - a[j + 1], a[j + 26] - a[j + 2]], p = cross(dir, f), det = dot(e, p); if (Math.abs(det) < 1e-9) continue;
       const s = [o[0] - a[j], o[1] - a[j + 1], o[2] - a[j + 2]], u = dot(s, p) / det; if (u < 0 || u > 1) continue; const q = cross(s, e), v = dot(dir, q) / det; if (v < 0 || u + v > 1) continue;
       const t = dot(f, q) / det; if (t > 1e-4 && (!best || t < best.t)) best = { t, i, n: norm(cross(e, f)) };
@@ -205,9 +208,21 @@ function under(o, dir) {                // the object pointed at; a click throug
   for (const { d, i } of things) if (i >= 0) { let t0 = 0, t1 = h ? h.t : 1e9; for (let k = 0; k < 3; k++) { const q = 1 / (dir[k] || 1e-12), a = (d.lo[k] - o[k]) * q, b = (d.hi[k] - o[k]) * q; t0 = Math.max(t0, Math.min(a, b)); t1 = Math.min(t1, Math.max(a, b)); } const size = Math.hypot(...sub(d.hi, d.lo)); if (t0 <= t1 && size < near) { near = size; best = i; } }
   return best;
 }
-const plane = (o, d, y) => { const t = (y - o[1]) / d[1]; return t > 0 && t < 400 ? add(o, d, t) : null; };
+const plane = (o, d, y) => { const t = (y - o[1]) / d[1]; return t > 0 && t < 3000 ? add(o, d, t) : null; };
 const snap = v => { const s = +$('snap').value; return s ? Math.round(v / s) * s : Math.round(v * 100) / 100; };
-function groundat(x, z) { const g = things.filter(t => t.i === -1); if (!g.length || !scene.ground.hills) return 0; const all = things; things = g; const h = hit([x, 100, z], [0, -1, 0]); things = all; return h ? 100 - h.t : 0; }
+function groundat(x, z) { const g = things.filter(t => t.i === -1); if (!g.length || !(scene.ground.hills || scene.ground.shape)) return 0; const all = things; things = g; const h = hit([x, 1000, z], [0, -1, 0]); things = all; return h ? 1000 - h.t : 0; }
+// Changing the land moves what stands on it: remember how far above the ground everything was.
+let lifted = null;
+function reshape(change) {
+  const on = [...scene.items.map(t => [t.pos, 0, 2, 1]), ...scene.lights.map(l => [l.pos, 0, 2, 1]), ...scene.camera.path.map(q => [q, 0, 2, 1]), ...scene.camera.path.map(q => [q, 3, 5, 4])];
+  if (!lifted) lifted = on.map(([p, x, z, y]) => ({ p, x, z, y, up: p[y] - groundat(p[x], p[z]) }));
+  change(); commit(); panel();
+}
+function settle() {
+  if (!lifted) return; const all = things; things = [{ d: drawn.get('ground'), i: -1 }];
+  for (const l of lifted) l.p[l.y] = Math.round((groundat(l.p[l.x], l.p[l.z]) + l.up) * 100) / 100;
+  things = all; lifted = null; now = JSON.stringify(scene); changed(); panel();
+}
 function surface(x, z, from, skip) { const h = hit([x, from, z], [0, -1, 0], skip); return h ? Math.round((from - h.t) * 1000) / 1000 : 0; }
 function aim(x, y) {                    // where a new object would stand
   const [o, d] = ray(x, y), h = hit(o, d); let p = h ? add(o, d, h.t) : plane(o, d, 0); if (!p) return null;
@@ -254,7 +269,7 @@ over.addEventListener('pointermove', e => {
 const letgo = () => { if (mode === 'walk' && drag) test.walk('mouse')(0, 0, 0, 0, 0, 0, 0); if (drag && drag.moved) commit(); drag = null; };
 over.addEventListener('pointerup', letgo); over.addEventListener('pointercancel', letgo);
 over.addEventListener('pointerleave', () => { if (placing && !drag) placing.on = false; });
-over.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'edit') cam.dist = Math.max(.8, Math.min(120, cam.dist * Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .002))); }, { passive: false });
+over.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'edit') cam.dist = Math.max(.8, Math.min(900, cam.dist * Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .002))); }, { passive: false });
 function stopplacing() { placing = null; for (const b of $('models').querySelectorAll('.on')) b.classList.remove('on'); hint(); }
 
 // ---------- keys ----------
@@ -318,25 +333,50 @@ const TABS = {
     if (shape) r.push(row('Colour', color(() => c.color, v => c.color = v)));
     r.push(row('Glow', ...slider(() => c.glow || 0, v => c.glow = v, 0, 2)), row('Moves', check(() => m, v => { if (v) scene.mover = { item: sel.i, motion: 'spin', speed: 45, radius: 4, bob: 0, light: { color: [1, .8, .5], radius: 0 } }; else delete scene.mover; }), el('span', { textContent: 'one object per scene' })));
     if (m) { m.light ||= { color: [1, .8, .5], radius: 0 }; r.push(row('Motion', pick([['spin', 'Turn on the spot'], ['orbit', 'Circle around']], () => m.motion, v => m.motion = v)), row('Speed', number(() => m.speed, v => m.speed = v, 5), el('span', { textContent: '° / s' })), ...(m.motion === 'orbit' ? [row('Circle', number(() => m.radius || 0, v => m.radius = v, .5, 0, 100))] : []), row('Bob', ...slider(() => m.bob || 0, v => m.bob = v, 0, 1)), row('Carries light', number(() => m.light.radius, v => m.light.radius = v, .5, 0, 40, 'Reach'), color(() => m.light.color, v => m.light.color = v))); }
-    r.push(el('div', { className: 'bar' }, press('Copy', duplicate), press('Drop to floor', drop), press('Delete', remove))); if (info) r.push(el('p', { textContent: `${info.license}${info.review ? '. This model may be damaged.' : ''}` })); return r;
+    r.push(el('div', { className: 'bar' }, press('Copy', duplicate), press('Drop to floor', drop), press('Delete', remove))); if (scene.ground.kind !== 'none') r.push(el('div', { className: 'bar' }, press('Scatter copies', () => { let s = Array.isArray(c.scale) ? Math.max(...c.scale) : c.scale; if (scene.ground.shape && c.model.startsWith('kaykit/') && s <= 1.5) s *= 5;    // kit pieces are toy sized
+      (scene.scatter ||= []).push({ model: c.model, count: 100, scale: [+(s * .8).toFixed(2), +(s * 1.2).toFixed(2)], slope: .8, ...(isScan(c.model) && { detail: 'low' }), ...(c.color && { color: c.color }), ...(c.glow && { glow: c.glow }) }); commit(); tab = 'Ground'; panel(); }))); if (info) r.push(el('p', { textContent: `${info.license}${info.review ? '. This model may be damaged.' : ''}` })); return r;
   },
   Look() {
     const k = scene.look, set = n => v => k[n] = v, presets = el('select'); presets.add(new Option('Copy from a demo scene…', '')); for (const n of Object.keys(LOOKS)) presets.add(new Option(n[0].toUpperCase() + n.slice(1), n)); presets.setAttribute('aria-label', 'Copy a look'); presets.onchange = () => { if (presets.value) { scene.look = clone(LOOKS[presets.value]); commit(); panel(); } };
-    return [presets, el('h2', { textContent: 'Sky and fog' }), row('Fog colour', color(() => k.fog_color, set('fog_color'))), row('Fog starts', number(() => k.fog_range[0], v => k.fog_range[0] = v, 1, 0, 200)), row('Fog is total', number(() => k.fog_range[1], v => k.fog_range[1] = v, 1, 1, 300)), row('Sky colour', color(() => k.zenith, set('zenith'))), row('Stars', ...slider(() => k.stars || 0, set('stars'), 0, 1)),
+    return [presets, el('h2', { textContent: 'Sky and fog' }), row('Fog colour', color(() => k.fog_color, set('fog_color'))), row('Fog starts', number(() => k.fog_range[0], v => k.fog_range[0] = v, 1, 0, 900)), row('Fog is total', number(() => k.fog_range[1], v => k.fog_range[1] = v, 1, 1, 1500)), row('Sky colour', color(() => k.zenith, set('zenith'))), row('Stars', ...slider(() => k.stars || 0, set('stars'), 0, 1)),
       el('h2', { textContent: 'Light' }), row('Everywhere', color(() => k.ambient, set('ambient'))), row('Sun colour', color(() => k.sun_color, set('sun_color'))), row('Sun height', ...slider(() => k.sun_height, set('sun_height'), 0, 90, 1)), row('Sun from', ...slider(() => (k.sun_angle % 360 + 360) % 360, set('sun_angle'), 0, 360, 5)), row('Flicker', ...slider(() => k.flicker || 0, set('flicker'), 0, 1)), el('div', { className: 'bar' }, press('Add a light', addlight))];
   },
   Ground() {
-    const g = scene.ground, r = [row('Pattern', pick([['slabs', 'Stone slabs'], ['plain', 'Plain'], ['checks', 'Checks'], ['none', 'No ground']], () => g.kind, v => g.kind = v))]; if (g.kind === 'none') return r;
-    const size = (a, b) => number(() => g.bounds[b] - g.bounds[a], v => { const m = (g.bounds[a] + g.bounds[b]) / 2; g.bounds[a] = m - v / 2; g.bounds[b] = m + v / 2; }, 2, 2, 160, a ? 'depth' : 'width');
-    r.push(row('Colour', color(() => g.color, v => g.color = v), ...(g.kind === 'checks' ? [color(() => g.color2 || g.color, v => g.color2 = v)] : [])), row('Size', size(0, 2), size(1, 3)), row('Tile size', number(() => g.tile, v => g.tile = v, .5, .5, 20)), row('Hills', ...slider(() => g.hills || 0, v => g.hills = v, 0, 6, .1))); return r;
+    const g = scene.ground, land = g.shape || '';
+    const form = pick([['', 'Flat or gentle'], ...Object.entries(landforms)], () => land, () => {});
+    form.onchange = () => reshape(() => {
+      const v = form.value; if (!v) { delete g.shape; return; }
+      if (!g.shape) { Object.assign(g, { kind: 'plain', bounds: [-200, -200, 200, 200], tile: 3.2, hills: 0, color: [.32, .44, .22], colors: { steep: [.45, .4, .36] }, seed: 1 }); Object.assign(scene.look, { fog_range: [60, 330] }); Object.assign(scene.walk.params, { movespeed: 5, sprintmult: 3.5, maxslope: 1.1 }); cam.dist = 360; }
+      g.shape = v; [g.height, g.feature] = LAND[v];
+      if (!scene.camera.path.length) { scene.camera.orbit = { center: [0, 4, 0], radius: 140, height: g.height + 25 }; scene.camera.seconds = 150; } if (v === 'island' || v === 'marsh') g.water ??= v === 'marsh' ? -.4 : 0; else delete g.water;
+    });
+    const r = [row('Landform', form), row('Pattern', pick([['slabs', 'Stone slabs'], ['plain', 'Plain'], ['checks', 'Checks'], ['none', 'No ground']], () => g.kind, v => g.kind = v))]; if (g.kind === 'none') return r;
+    // land settings take effect when you finish typing, since each change remakes the whole map
+    const set = (name, get, put, step_, min, max) => { const e = el('input', { type: 'number', step: step_, value: +(+get()).toFixed(2) }); e.setAttribute('aria-label', name); e.onchange = () => { const v = parseFloat(e.value); if (isFinite(v)) reshape(() => put(Math.max(min, Math.min(max, v)))); }; return e; };
+    const size = (a, b) => set(a ? 'depth' : 'width', () => g.bounds[b] - g.bounds[a], v => { const m = (g.bounds[a] + g.bounds[b]) / 2; g.bounds[a] = m - v / 2; g.bounds[b] = m + v / 2; }, 2, 2, 800);
+    const tint = (label, key) => { const c = g.colors ||= {}; return row(label, check(() => c[key], v => v ? c[key] = [.5, .46, .4] : delete c[key]), ...(c[key] ? [color(() => c[key], v => c[key] = v)] : [])); };
+    r.push(row('Colour', color(() => g.color, v => g.color = v), ...(g.kind === 'checks' ? [color(() => g.color2 || g.color, v => g.color2 = v)] : [])), row('Size', size(0, 2), size(1, 3)), row('Tile size', set('tile', () => g.tile, v => g.tile = v, .2, .5, 20)));
+    if (!g.shape) r.push(row('Hills', ...slider(() => g.hills || 0, v => g.hills = v, 0, 6, .1)));
+    else r.push(row('Height', set('height', () => g.height ?? 10, v => g.height = v, 1, 0, 150)), row('Feature size', set('feature size', () => g.feature ?? 60, v => g.feature = v, 5, 4, 400)),
+      row('Variation', set('variation', () => g.seed ?? 1, v => g.seed = Math.round(v), 1, 0, 99999), press('Another', () => reshape(() => g.seed = (g.seed ?? 1) + 1))),
+      row('Water', check(() => g.water !== undefined && g.water !== null, v => v ? g.water = 0 : delete g.water), ...(g.water !== undefined && g.water !== null ? [set('water level', () => g.water, v => g.water = v, .5, -20, 100), color(() => g.water_color || [.12, .3, .42], v => g.water_color = v)] : [])),
+      tint('Steep slopes', 'steep'), tint('High ground', 'high'), ...(g.colors?.high ? [row('High starts at', set('high', () => g.high ?? 12, v => g.high = v, 1, -50, 200))] : []), tint('Shore', 'shore'), ...(g.paths?.length ? [tint('Paths', 'path')] : []));
+    const rules = scene.scatter || []; r.push(el('h2', { textContent: 'Scattered across the map' }));
+    if (!rules.length) r.push(el('p', { textContent: 'Select an object and press "Scatter copies" to cover the land with trees, rocks and the like.' }));
+    rules.forEach((s, i) => {
+      s.scale ||= [1, 1]; const names = (s.models || [s.model]).map(title).join(', ');
+      r.push(el('h3', { textContent: names }), row('Copies', set(names + ' copies', () => s.count, v => s.count = Math.round(v), 50, 0, 4000)), row('Size from, to', set(names + ' smallest', () => s.scale[0], v => s.scale[0] = v, .5, .05, 100), set(names + ' largest', () => s.scale[1], v => s.scale[1] = v, .5, .05, 100)),
+        row('Up to slope', set(names + ' slope', () => s.slope ?? 1, v => s.slope = v, .1, 0, 5)), el('div', { className: 'bar' }, press('Rearrange', () => reshape(() => s.seed = (s.seed || 0) + 1)), press('Remove', () => reshape(() => rules.splice(i, 1)))));
+    });
+    return r;
   },
   Camera() {
     const c = scene.camera, w = scene.walk, o = c.orbit ||= { center: [0, 1.5, 0], radius: 10, height: 3 }, p = w.params, r = [el('h2', { textContent: 'Guided camera' })];
     r.push(el('p', { textContent: c.path.length ? 'The camera glides through these stops in a loop. Drag the numbered markers, or pick one to change it.' : 'With no stops, the camera circles the middle. Look around, then add your view as a stop to make a path.' }), el('div', { className: 'bar' }, press('Add this view as a stop', () => { const v = eyeview(); c.path.push([...v.pos, ...add(v.pos, v.fwd, Math.min(cam.dist, 8))].map(x => Math.round(x * 100) / 100)); commit(); panel(); })));
     if (c.path.length) r.push(el('div', { className: 'bar' }, ...c.path.map((q, i) => press('Stop ' + (i + 1), () => select('stop', i)))));
     if (sel && sel.kind === 'stop') { const q = chosen(); r.push(row('Stands at', ...[0, 1, 2].map(i => number(() => q[i], v => q[i] = v, .1, -1e4, 1e4, 'xyz'[i]))), row('Looks at', ...[3, 4, 5].map(i => number(() => q[i], v => q[i] = v, .1, -1e4, 1e4, 'xyz'[i - 3]))), el('div', { className: 'bar' }, press('Replace with this view', () => { const v = eyeview(); q.splice(0, 6, ...[...v.pos, ...add(v.pos, v.fwd, Math.min(cam.dist, 8))].map(x => Math.round(x * 100) / 100)); commit(); panel(); }), press('Delete stop', remove))); }
-    if (!c.path.length) r.push(row('Distance', number(() => o.radius, v => o.radius = v, .5, 0, 120)), row('Height', number(() => o.height, v => o.height = v, .5)), row('Looks at', ...vec(o.center))); r.push(row('One lap', number(() => c.seconds, v => c.seconds = v, 5, 1, 600), el('span', { textContent: 'seconds' })));
-    r.push(el('h2', { textContent: 'Walking' }), row('Start (S)', number(() => w.spawn[0], v => w.spawn[0] = v, .5, -1e4, 1e4, 'x'), number(() => w.spawn[1], v => w.spawn[1] = v, .5, -1e4, 1e4, 'z')), row('Facing', ...slider(() => (w.spawn[2] % 360 + 360) % 360, v => w.spawn[2] = v, 0, 360, 5)), row('Speed', ...slider(() => p.movespeed ?? 2.8, v => p.movespeed = v, .5, 8, .1)), row('Jump height', ...slider(() => p.jumpheight ?? 1.25, v => p.jumpheight = v, 0, 5, .05)), row('Gravity', ...slider(() => p.gravity ?? 15, v => p.gravity = v, 1, 30, .5)), row('Eye height', ...slider(() => p.eyeheight ?? 1.65, v => p.eyeheight = v, .3, 5, .05))); return r;
+    if (!c.path.length) r.push(row('Distance', number(() => o.radius, v => o.radius = v, .5, 0, 600)), row('Height', number(() => o.height, v => o.height = v, .5)), row('Looks at', ...vec(o.center))); r.push(row('One lap', number(() => c.seconds, v => c.seconds = v, 5, 1, 600), el('span', { textContent: 'seconds' })));
+    r.push(el('h2', { textContent: 'Walking' }), row('Start (S)', number(() => w.spawn[0], v => w.spawn[0] = v, .5, -1e4, 1e4, 'x'), number(() => w.spawn[1], v => w.spawn[1] = v, .5, -1e4, 1e4, 'z')), row('Facing', ...slider(() => (w.spawn[2] % 360 + 360) % 360, v => w.spawn[2] = v, 0, 360, 5)), row('Speed', ...slider(() => p.movespeed ?? 2.8, v => p.movespeed = v, .5, 20, .1)), row('Steepest climb', ...slider(() => p.maxslope || 0, v => p.maxslope = v, 0, 3, .1)), row('Jump height', ...slider(() => p.jumpheight ?? 1.25, v => p.jumpheight = v, 0, 5, .05)), row('Gravity', ...slider(() => p.gravity ?? 15, v => p.gravity = v, 1, 30, .5)), row('Eye height', ...slider(() => p.eyeheight ?? 1.65, v => p.eyeheight = v, .3, 5, .05))); return r;
   }
 };
 function panel() { const nav = document.querySelector('nav'); nav.replaceChildren(...Object.keys(TABS).map(n => { const b = press(n, () => { tab = n; panel(); }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', n === tab); return b; })); $('panel').replaceChildren(...TABS[tab]()); meter(); }
@@ -345,8 +385,9 @@ function meter() {
   let tris = 0, wait = 0; for (const { d } of things) tris += d.a.length / 36; const used = new Map(); if (scene.ground.kind !== 'none') used.set('ground', 1);
   for (const t of scene.items) { const s = spec(t), p = pieces.get(JSON.stringify(s)); if (p && !p.ready && !p.failed) wait++; if (t.model.startsWith('kaykit/')) used.set(library.get(t.model)?.group || t.model, 4); else used.set(JSON.stringify(s), t.model.startsWith('shape/') ? 1 : { low: 1, high: 4, max: 16 }[t.detail || 'high']); }
   const tex = Math.round([...used.values()].reduce((a, b) => a + b, 0) / 64 * 100), bar = (v, max) => el('meter', { min: 0, max, low: max * .6, high: max * .85, optimum: 0, value: v });
+  const max = scene.ground.shape || (scene.scatter || []).length ? 600000 : 60000, g = pieces.get(JSON.stringify(spec({ ground: scene.ground, scatter: scene.scatter || [] }))); if (g && !g.ready && !g.failed) wait++;
   const text = [Math.round(tris).toLocaleString() + (wait ? ' (loading ' + wait + ')' : ''), tex + '%'].join(); if (text === meter.last && $('meter').children.length) return; meter.last = text;
-  $('meter').replaceChildren(el('div', {}, el('span', { textContent: 'Triangles' }), el('span', { textContent: text.slice(0, text.lastIndexOf(',')) + ' of 60,000' })), bar(tris, 60000), el('div', {}, el('span', { textContent: 'Texture page' }), el('span', { textContent: 'about ' + tex + '%' })), bar(tex, 100));
+  $('meter').replaceChildren(el('div', {}, el('span', { textContent: 'Triangles' }), el('span', { textContent: text.slice(0, text.lastIndexOf(',')) + ' of ' + max.toLocaleString() })), bar(tris, max), el('div', {}, el('span', { textContent: 'Texture page' }), el('span', { textContent: 'about ' + tex + '%' })), bar(tex, 100));
 }
 
 // ---------- files ----------
@@ -355,7 +396,7 @@ async function save() { const s = JSON.stringify(scene); if (!(await mayreplace(
 let home = null, known = [];            // the name this scene was opened or saved under
 async function mayreplace() { await scenes(); return scene.name === home || !known.includes(scene.name) || confirm(`There is already a scene called "${scene.name}". Replace it?`); }
 async function scenes() { const j = await (await fetch('api/scenes')).json(); known = j.scenes; const o = $('open'); o.replaceChildren(new Option('Open…', '')); const g = (label, a, pre) => { if (a.length) { const e = el('optgroup', { label }); for (const n of a) e.append(new Option(n, pre + n)); o.append(e); } }; g('Your scenes', j.scenes, 's:'); g('Start from a copy', j.templates, 't:'); }
-function load(s, name) { const b = blank(); scene = { ...b, ...s, look: { ...b.look, ...s.look }, camera: { ...b.camera, ...s.camera }, walk: { ...b.walk, ...s.walk }, ground: { ...b.ground, ...(s.ground || { kind: 'none' }) } }; home = name; past = []; future = []; now = JSON.stringify(scene); sel = null; stopplacing(); const g = scene.ground.kind !== 'none' ? scene.ground.bounds : [-8, -8, 8, 8]; cam.target = [(g[0] + g[2]) / 2, 1, (g[1] + g[3]) / 2]; cam.dist = Math.max(8, Math.min(60, Math.hypot(g[2] - g[0], g[3] - g[1]) * .65)); cam.pitch = 32; cam.yaw = 25; dirty = !name; refresh(); }
+function load(s, name) { const b = blank(); lifted = null; scene = { ...b, ...s, look: { ...b.look, ...s.look }, camera: { ...b.camera, ...s.camera }, walk: { ...b.walk, ...s.walk }, ground: { ...b.ground, ...(s.ground || { kind: 'none' }) } }; home = name; past = []; future = []; now = JSON.stringify(scene); sel = null; stopplacing(); const g = scene.ground.kind !== 'none' ? scene.ground.bounds : [-8, -8, 8, 8]; cam.target = [(g[0] + g[2]) / 2, scene.ground.shape ? (scene.ground.height || 10) * .3 : 1, (g[1] + g[3]) / 2]; cam.dist = Math.max(8, Math.min(380, Math.hypot(g[2] - g[0], g[3] - g[1]) * .65)); cam.pitch = 32; cam.yaw = 25; dirty = !name; refresh(); }
 const maylose = () => !dirty || !scene.items.length || confirm('This scene has changes that are not saved. Leave them?');
 $('open').onchange = async e => { const v = e.target.value; e.target.value = ''; if (!v || !maylose()) return; const mine = v[0] === 's', n = v.slice(2), r = await fetch(mine ? 'api/scene?name=' + n : 'template/' + n + '.json'), j = await r.json(); if (!r.ok) return toast(j.error); load(j, mine ? n : null); };
 $('new').onclick = () => { if (maylose()) load(blank(), null); }; $('save').onclick = save; $('undo').onclick = () => step(past, future); $('redo').onclick = () => step(future, past);
@@ -393,11 +434,11 @@ $('play').onclick = () => trial(false); $('walk').onclick = () => trial(true); $
 function frame() {
   if (mode === 'edit') {
     const k = scene.look; things = visible();
-    draw(eyeview(), FOV, things.map(t => ({ m: t.d.m, tex: t.d.p.tex })), { ...k, sun_dir: sundir(k.sun_angle, k.sun_height), flicker: [k.flicker || 0], time: [performance.now() / 1000 % 1000], fog_radial: [1], ...far(k) }, { fog_color: k.fog_color, zenith: k.zenith, stars: [k.stars || 0] }); meter();
+    draw(eyeview(), FOV, things.map(t => ({ m: t.d.m, tex: t.d.tex })), { ...k, sun_dir: sundir(k.sun_angle, k.sun_height), flicker: [k.flicker || 0], time: [performance.now() / 1000 % 1000], fog_radial: [1], ...far(k) }, { fog_color: k.fog_color, zenith: k.zenith, stars: [k.stars || 0] }, Math.max(.1, cam.dist * .008), 3000); meter();
   } else {
     if (mode === 'walk') test.walk('bang')(); test.scenes('bang')(); const p = test.mover.position || [0, 0, 0], a = (test.mover.rotatexyz || [0, 0, 0])[1] * RAD, c = Math.cos(a), s = Math.sin(a), W = new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, ...p, 1]);
     const v = mode === 'walk' ? test.scenes('view') : looking(test.cam.position, test.cam.lookat), out = [{ m: test.still, tex: test.tex }, { m: test.moving, tex: test.tex, world: W }];
-    draw({ pos: v.pos, right: v.right, up: v.up, fwd: v.fwd }, 50, out, test.mat, test.sky);
+    draw({ pos: v.pos, right: v.right, up: v.up, fwd: v.fwd }, 50, out, test.mat, test.sky, (test.cam.near_clip || [.1])[0], (test.cam.far_clip || [300])[0]);
   }
   overlay(); requestAnimationFrame(frame);
 }
@@ -408,7 +449,7 @@ const far = k => { const d = Math.max(0, cam.dist - 6); return { fog_range: [k.f
   const text = u => fetch(u).then(r => r.text()); [MAT, SKY] = await Promise.all([material('psx.material.jxs'), material('psx.sky.jxs')]); quad = mesh(new Float32Array([[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]].flatMap(p => [...p, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])));
   sources = { scenes: await text('max/psx.scenes.js'), walk: await text('max/psx.walk.js') }; const demo = script(sources.scenes, () => {}, {}); along = demo('loop'); const S = demo('SCENES');
   for (const n in S) { const m = S[n].material, d = norm(m.sun_dir); LOOKS[n] = { fog_color: m.fog_color, fog_range: m.fog_range, ambient: m.ambient, sun_color: m.sun_color, sun_height: Math.round(Math.asin(d[1]) / RAD), sun_angle: Math.round(Math.atan2(d[0], d[2]) / RAD), flicker: m.flicker[0], zenith: S[n].sky.zenith, stars: S[n].sky.stars[0] }; }
-  const j = await (await fetch('api/library')).json(); shapes = j.shapes; for (const k in shapes) library.set('shape/' + k, { key: 'shape/' + k, title: shapes[k], group: 'Shapes and crystals', find: 'shape ' + shapes[k].toLowerCase() });
+  const j = await (await fetch('api/library')).json(); shapes = j.shapes; landforms = j.landforms; for (const k in shapes) library.set('shape/' + k, { key: 'shape/' + k, title: shapes[k], group: 'Shapes and crystals', find: 'shape ' + shapes[k].toLowerCase() });
   const rows = j.models.map(([key, t, tris, license, review]) => { const kit = Object.keys(GROUPS).find(g => key.startsWith('kaykit/' + g)), group = kit ? 'Kit: ' + GROUPS[kit] : { smithsonian: 'Smithsonian', nasa: 'NASA', khronos: 'Khronos', polyhaven: 'Poly Haven' }[key.split('/')[0]] || 'Other'; return { key, title: t, tris, license, review, group, find: (t + ' ' + key).toLowerCase() }; });
   rows.sort((a, b) => a.key.startsWith('kaykit') === b.key.startsWith('kaykit') ? 0 : a.key.startsWith('kaykit') ? -1 : 1); for (const m of rows) library.set(m.key, m);
   $('src').add(new Option('Everything', '')); for (const g of new Set([...library.values()].map(m => m.group))) $('src').add(new Option(g, g)); $('src').onchange = list; $('q').oninput = list; list(); await scenes();

@@ -1,0 +1,681 @@
+{
+ "version": 1,
+ "name": "sunken-ruins",
+ "max_edge": 3,
+ "ground": {
+  "kind": "plain",
+  "bounds": [
+   -200,
+   -200,
+   200,
+   200
+  ],
+  "tile": 3.2,
+  "feature": 34,
+  "seed": 9,
+  "pads": [
+   [
+    0,
+    -6,
+    24,
+    0.5
+   ],
+   [
+    0,
+    -38,
+    16,
+    0.9
+   ]
+  ],
+  "paths": [
+   {
+    "points": [
+     [
+      0,
+      120
+     ],
+     [
+      6,
+      70
+     ],
+     [
+      0,
+      40
+     ],
+     [
+      0,
+      -30
+     ]
+    ],
+    "width": 5
+   }
+  ],
+  "shape": "marsh",
+  "height": 4.5,
+  "water": -0.4,
+  "water_color": [
+   0.13,
+   0.24,
+   0.17
+  ],
+  "color": [
+   0.27,
+   0.34,
+   0.17
+  ],
+  "colors": {
+   "shore": [
+    0.3,
+    0.25,
+    0.16
+   ],
+   "steep": [
+    0.3,
+    0.27,
+    0.2
+   ],
+   "path": [
+    0.45,
+    0.42,
+    0.36
+   ]
+  }
+ },
+ "items": [
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    -9,
+    1.67,
+    40
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.2
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    9,
+    2.23,
+    40
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.6
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    -9,
+    1.05,
+    26
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.6
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    9,
+    1.2,
+    26
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.6
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    -9,
+    0.53,
+    12
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.6
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    9,
+    0.53,
+    12
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    -9,
+    0.52,
+    -2
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.2
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    9,
+    0.52,
+    -2
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.6
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    -9,
+    0.65,
+    -16
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.6
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    9,
+    0.65,
+    -16
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.6
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    -9,
+    0.9,
+    -30
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.6
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    9,
+    0.9,
+    -30
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.0
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-arched",
+   "pos": [
+    0,
+    0.9,
+    -44
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 2.2
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-broken",
+   "pos": [
+    -9,
+    0.9,
+    -44
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 2.2
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-doorway",
+   "pos": [
+    9,
+    0.9,
+    -44
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 2.2
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-cracked",
+   "pos": [
+    -18,
+    0.8,
+    -34
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 2.0
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-broken",
+   "pos": [
+    18,
+    0.8,
+    -30
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 2.0
+  },
+  {
+   "model": "kaykit/dungeon-remastered-stairs-wide",
+   "pos": [
+    0,
+    0.9,
+    -34
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.6
+  },
+  {
+   "model": "kaykit/dungeon-remastered-rubble-large",
+   "pos": [
+    14,
+    0.63,
+    18
+   ],
+   "turn": [
+    0,
+    60,
+    0
+   ],
+   "scale": 1.2
+  },
+  {
+   "model": "kaykit/dungeon-remastered-rubble-half",
+   "pos": [
+    -16,
+    0.5,
+    6
+   ],
+   "turn": [
+    0,
+    20,
+    0
+   ],
+   "scale": 1.5
+  },
+  {
+   "model": "shape/cluster",
+   "pos": [
+    0,
+    0.9,
+    -40
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 5,
+   "color": [
+    0.4,
+    0.95,
+    0.55
+   ],
+   "glow": 0.7
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    0,
+    6.9,
+    -36
+   ],
+   "color": [
+    0.4,
+    1.0,
+    0.55
+   ],
+   "radius": 24,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -9,
+    7.53,
+    12
+   ],
+   "color": [
+    0.35,
+    0.9,
+    0.7
+   ],
+   "radius": 14,
+   "strength": 1,
+   "flicker": true
+  },
+  {
+   "pos": [
+    9,
+    7.65,
+    -16
+   ],
+   "color": [
+    0.35,
+    0.9,
+    0.7
+   ],
+   "radius": 14,
+   "strength": 1,
+   "flicker": true
+  },
+  {
+   "pos": [
+    4,
+    4.32,
+    66
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 12,
+   "strength": 1,
+   "flicker": true
+  }
+ ],
+ "scatter": [
+  {
+   "models": [
+    "kaykit/medieval-hexagon-pack-tree-single-a",
+    "kaykit/medieval-hexagon-pack-tree-single-b"
+   ],
+   "count": 1500,
+   "scale": [
+    5,
+    10
+   ],
+   "height": [
+    0.3,
+    9
+   ],
+   "spacing": 3.5
+  },
+  {
+   "models": [
+    "kaykit/medieval-hexagon-pack-waterplant-a",
+    "kaykit/medieval-hexagon-pack-waterplant-b",
+    "kaykit/medieval-hexagon-pack-waterplant-c"
+   ],
+   "count": 700,
+   "scale": [
+    4,
+    7
+   ],
+   "height": [
+    -1.4,
+    -0.2
+   ],
+   "solid": false
+  },
+  {
+   "models": [
+    "kaykit/medieval-hexagon-pack-rock-single-a",
+    "kaykit/medieval-hexagon-pack-rock-single-b"
+   ],
+   "count": 300,
+   "scale": [
+    5,
+    13
+   ]
+  }
+ ],
+ "look": {
+  "fog_color": [
+   0.24,
+   0.36,
+   0.28
+  ],
+  "fog_range": [
+   25,
+   210
+  ],
+  "ambient": [
+   0.34,
+   0.44,
+   0.36
+  ],
+  "sun_color": [
+   0.3,
+   0.36,
+   0.22
+  ],
+  "sun_height": 28,
+  "sun_angle": -100,
+  "flicker": 0.4,
+  "zenith": [
+   0.05,
+   0.12,
+   0.16
+  ],
+  "stars": 0.3
+ },
+ "camera": {
+  "path": [
+   [
+    0.0,
+    14.9,
+    110.0,
+    35.0,
+    6.7,
+    35.0
+   ],
+   [
+    42.1,
+    15.2,
+    101.6,
+    45.7,
+    6.8,
+    18.9
+   ],
+   [
+    77.8,
+    15.3,
+    77.8,
+    49.5,
+    6.9,
+    0.0
+   ],
+   [
+    101.6,
+    15.3,
+    42.1,
+    45.7,
+    6.9,
+    -18.9
+   ],
+   [
+    110.0,
+    15.3,
+    0.0,
+    35.0,
+    6.9,
+    -35.0
+   ],
+   [
+    101.6,
+    15.5,
+    -42.1,
+    18.9,
+    7.0,
+    -45.7
+   ],
+   [
+    77.8,
+    15.5,
+    -77.8,
+    0.0,
+    7.0,
+    -49.5
+   ],
+   [
+    42.1,
+    14.5,
+    -101.6,
+    -18.9,
+    6.5,
+    -45.7
+   ],
+   [
+    0.0,
+    15.5,
+    -110.0,
+    -35.0,
+    7.0,
+    -35.0
+   ],
+   [
+    -42.1,
+    16.0,
+    -101.6,
+    -45.7,
+    7.2,
+    -18.9
+   ],
+   [
+    -77.8,
+    16.9,
+    -77.8,
+    -49.5,
+    7.6,
+    -0.0
+   ],
+   [
+    -101.6,
+    17.0,
+    -42.1,
+    -45.7,
+    7.7,
+    18.9
+   ],
+   [
+    -110.0,
+    17.0,
+    -0.0,
+    -35.0,
+    7.7,
+    35.0
+   ],
+   [
+    -101.6,
+    14.9,
+    42.1,
+    -18.9,
+    6.7,
+    45.7
+   ],
+   [
+    -77.8,
+    17.0,
+    77.8,
+    0.0,
+    7.7,
+    49.5
+   ],
+   [
+    -42.1,
+    17.0,
+    101.6,
+    18.9,
+    7.7,
+    45.7
+   ]
+  ],
+  "seconds": 150,
+  "orbit": {
+   "center": [
+    0,
+    4,
+    0
+   ],
+   "radius": 110,
+   "height": 24
+  }
+ },
+ "walk": {
+  "spawn": [
+   3,
+   58,
+   0
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 4.0,
+   "sprintmult": 3.5,
+   "jumpheight": 1.6,
+   "gravity": 15.0,
+   "maxslope": 1.1
+  }
+ }
+}

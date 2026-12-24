@@ -1,0 +1,702 @@
+{
+ "version": 1,
+ "name": "winter-village",
+ "max_edge": 3,
+ "ground": {
+  "kind": "plain",
+  "bounds": [
+   -200,
+   -200,
+   200,
+   200
+  ],
+  "tile": 3.2,
+  "feature": 85,
+  "seed": 21,
+  "pads": [
+   [
+    0,
+    0,
+    56
+   ]
+  ],
+  "paths": [
+   {
+    "points": [
+     [
+      -185,
+      60
+     ],
+     [
+      -90,
+      30
+     ],
+     [
+      -30,
+      10
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      40,
+      14
+     ],
+     [
+      110,
+      -20
+     ],
+     [
+      185,
+      -15
+     ]
+    ],
+    "width": 5
+   }
+  ],
+  "shape": "hills",
+  "height": 20,
+  "color": [
+   0.86,
+   0.89,
+   0.97
+  ],
+  "colors": {
+   "steep": [
+    0.5,
+    0.48,
+    0.52
+   ],
+   "path": [
+    0.55,
+    0.5,
+    0.48
+   ]
+  },
+  "steep": 0.8
+ },
+ "items": [
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-church-blue",
+   "pos": [
+    0,
+    16.1,
+    -26
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 9
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-windmill-blue",
+   "pos": [
+    46,
+    16.1,
+    -30
+   ],
+   "turn": [
+    0,
+    -50,
+    0
+   ],
+   "scale": 8
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-tavern-blue",
+   "pos": [
+    -24,
+    16.1,
+    -4
+   ],
+   "turn": [
+    0,
+    80,
+    0
+   ],
+   "scale": 7
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-market-blue",
+   "pos": [
+    3,
+    16.1,
+    18
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-blacksmith-blue",
+   "pos": [
+    25,
+    16.1,
+    0
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 7
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-well-blue",
+   "pos": [
+    -5,
+    16.1,
+    -4
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 5
+  },
+  {
+   "model": "smithsonian/woolly-mammoth-150k-56d31f12",
+   "pos": [
+    -62,
+    12.98,
+    48
+   ],
+   "turn": [
+    -90,
+    40,
+    0
+   ],
+   "scale": 9,
+   "detail": "high"
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-home-a-blue",
+   "pos": [
+    -22,
+    16.1,
+    20
+   ],
+   "turn": [
+    0,
+    100,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-home-b-blue",
+   "pos": [
+    -4,
+    16.1,
+    30
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-home-a-blue",
+   "pos": [
+    16,
+    16.1,
+    24
+   ],
+   "turn": [
+    0,
+    210,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-home-b-blue",
+   "pos": [
+    30,
+    16.09,
+    17
+   ],
+   "turn": [
+    0,
+    250,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-home-a-blue",
+   "pos": [
+    -30,
+    16.1,
+    -24
+   ],
+   "turn": [
+    0,
+    60,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-home-b-blue",
+   "pos": [
+    20,
+    16.1,
+    -26
+   ],
+   "turn": [
+    0,
+    -60,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-home-a-blue",
+   "pos": [
+    -16,
+    16.1,
+    42
+   ],
+   "turn": [
+    0,
+    150,
+    0
+   ],
+   "scale": 6
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-home-b-blue",
+   "pos": [
+    26,
+    16.1,
+    44
+   ],
+   "turn": [
+    0,
+    -140,
+    0
+   ],
+   "scale": 6
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    0,
+    20.1,
+    -12
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 14,
+   "strength": 1,
+   "flicker": true
+  },
+  {
+   "pos": [
+    -17,
+    19.6,
+    -2
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 11,
+   "strength": 1,
+   "flicker": true
+  },
+  {
+   "pos": [
+    18,
+    19.6,
+    1
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 11,
+   "strength": 1,
+   "flicker": true
+  },
+  {
+   "pos": [
+    2,
+    19.6,
+    12
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 10,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -62,
+    18.33,
+    52
+   ],
+   "color": [
+    0.45,
+    0.65,
+    1.0
+   ],
+   "radius": 14,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -19.8,
+    19.1,
+    18.0
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 8,
+   "strength": 1,
+   "flicker": true
+  },
+  {
+   "pos": [
+    -3.6,
+    19.1,
+    27.0
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 8,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    14.4,
+    19.1,
+    21.6
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 8,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    27.0,
+    19.09,
+    15.3
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 8,
+   "strength": 1,
+   "flicker": true
+  },
+  {
+   "pos": [
+    -27.0,
+    19.1,
+    -21.6
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 8,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    18.0,
+    19.1,
+    -23.400000000000002
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 8,
+   "strength": 1,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -14.4,
+    19.1,
+    37.800000000000004
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 8,
+   "strength": 1,
+   "flicker": true
+  },
+  {
+   "pos": [
+    23.400000000000002,
+    19.1,
+    39.6
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 8,
+   "strength": 1,
+   "flicker": false
+  }
+ ],
+ "scatter": [
+  {
+   "models": [
+    "kaykit/medieval-hexagon-pack-tree-single-a",
+    "kaykit/medieval-hexagon-pack-tree-single-b"
+   ],
+   "count": 1900,
+   "scale": [
+    4,
+    8
+   ],
+   "slope": 0.9,
+   "spacing": 3.2
+  },
+  {
+   "models": [
+    "kaykit/medieval-hexagon-pack-rock-single-a",
+    "kaykit/medieval-hexagon-pack-rock-single-b"
+   ],
+   "count": 250,
+   "scale": [
+    5,
+    14
+   ]
+  }
+ ],
+ "look": {
+  "fog_color": [
+   0.22,
+   0.25,
+   0.42
+  ],
+  "fog_range": [
+   45,
+   300
+  ],
+  "ambient": [
+   0.34,
+   0.38,
+   0.58
+  ],
+  "sun_color": [
+   0.18,
+   0.22,
+   0.38
+  ],
+  "sun_height": 35,
+  "sun_angle": 210,
+  "flicker": 0.4,
+  "zenith": [
+   0.03,
+   0.05,
+   0.16
+  ],
+  "stars": 1
+ },
+ "camera": {
+  "path": [
+   [
+    0.0,
+    26.7,
+    120.0,
+    38.2,
+    12.0,
+    38.2
+   ],
+   [
+    45.9,
+    30.6,
+    110.9,
+    49.9,
+    13.8,
+    20.7
+   ],
+   [
+    84.9,
+    30.6,
+    84.9,
+    54.0,
+    13.8,
+    0.0
+   ],
+   [
+    110.9,
+    30.6,
+    45.9,
+    49.9,
+    13.8,
+    -20.7
+   ],
+   [
+    120.0,
+    26.4,
+    0.0,
+    38.2,
+    11.9,
+    -38.2
+   ],
+   [
+    110.9,
+    24.3,
+    -45.9,
+    20.7,
+    10.9,
+    -49.9
+   ],
+   [
+    84.9,
+    20.2,
+    -84.9,
+    0.0,
+    9.1,
+    -54.0
+   ],
+   [
+    45.9,
+    24.9,
+    -110.9,
+    -20.7,
+    11.2,
+    -49.9
+   ],
+   [
+    0.0,
+    25.3,
+    -120.0,
+    -38.2,
+    11.4,
+    -38.2
+   ],
+   [
+    -45.9,
+    25.3,
+    -110.9,
+    -49.9,
+    11.4,
+    -20.7
+   ],
+   [
+    -84.9,
+    23.2,
+    -84.9,
+    -54.0,
+    10.4,
+    -0.0
+   ],
+   [
+    -110.9,
+    23.2,
+    -45.9,
+    -49.9,
+    10.5,
+    20.7
+   ],
+   [
+    -120.0,
+    24.1,
+    -0.0,
+    -38.2,
+    10.9,
+    38.2
+   ],
+   [
+    -110.9,
+    24.1,
+    45.9,
+    -20.7,
+    10.9,
+    49.9
+   ],
+   [
+    -84.9,
+    24.3,
+    84.9,
+    0.0,
+    10.9,
+    54.0
+   ],
+   [
+    -45.9,
+    24.7,
+    110.9,
+    20.7,
+    11.1,
+    49.9
+   ]
+  ],
+  "seconds": 150,
+  "orbit": {
+   "center": [
+    0,
+    4,
+    0
+   ],
+   "radius": 120,
+   "height": 24
+  }
+ },
+ "walk": {
+  "spawn": [
+   8,
+   46,
+   10
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 4.5,
+   "sprintmult": 3.5,
+   "jumpheight": 1.6,
+   "gravity": 15.0,
+   "maxslope": 1.1
+  }
+ }
+}

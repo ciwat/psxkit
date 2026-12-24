@@ -126,8 +126,9 @@
      "id": "js",
      "maxclass": "newobj",
      "numinlets": 1,
-     "numoutlets": 9,
+     "numoutlets": 10,
      "outlettype": [
+      "",
       "",
       "",
       "",
@@ -1964,6 +1965,76 @@
      ],
      "text": "sendwindow idlemouse 1, sendwindow mousewheel 1"
     }
+   },
+   {
+    "box": {
+     "id": "ed-t",
+     "maxclass": "comment",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      745.0,
+      105.0,
+      160.0,
+      22.0
+     ],
+     "text": "All scenes, with your own"
+    }
+   },
+   {
+    "box": {
+     "id": "ed-m",
+     "maxclass": "umenu",
+     "numinlets": 1,
+     "numoutlets": 3,
+     "patching_rect": [
+      905.0,
+      105.0,
+      160.0,
+      22.0
+     ],
+     "outlettype": [
+      "int",
+      "",
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "ed-p",
+     "maxclass": "newobj",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1075.0,
+      105.0,
+      90.0,
+      22.0
+     ],
+     "text": "prepend scene",
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "ed-r",
+     "maxclass": "message",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "patching_rect": [
+      1175.0,
+      105.0,
+      50.0,
+      22.0
+     ],
+     "text": "scenes",
+     "outlettype": [
+      ""
+     ]
+    }
    }
   ],
   "lines": [
@@ -3139,6 +3210,66 @@
      ],
      "destination": [
       "w",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "lb",
+      0
+     ],
+     "destination": [
+      "ed-r",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "ed-r",
+      0
+     ],
+     "destination": [
+      "js",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "js",
+      9
+     ],
+     "destination": [
+      "ed-m",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "ed-m",
+      1
+     ],
+     "destination": [
+      "ed-p",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "ed-p",
+      0
+     ],
+     "destination": [
+      "js",
       0
      ]
     }

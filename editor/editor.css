@@ -1,0 +1,36 @@
+:root{--bg:#1d1f24;--pane:#262930;--line:#383c46;--text:#e6e4dd;--dim:#a2a3a8;--accent:#e2b33c;--field:#16181c;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;display:grid;grid:auto 1fr/248px 1fr 296px;background:var(--bg);color:var(--text);font:13px/1.45 system-ui,sans-serif;overflow:hidden}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;background:var(--pane);border-bottom:1px solid var(--line)}
+header i{width:1px;height:20px;background:var(--line);margin:0 4px}
+label{display:inline-flex;align-items:center;gap:5px}
+button,select,input{font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:4px 8px;min-width:0}
+button{background:#30343d;cursor:pointer}button:hover{background:#3b404b}button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--accent);border-color:var(--accent);color:#1b1708;font-weight:600}button.main:hover{background:#efc454}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}#over:focus-visible{outline-offset:-2px}
+input[type=checkbox]{accent-color:var(--accent);margin:0}input[type=range]{accent-color:var(--accent);padding:0;border:0;background:none;flex:1}
+input[type=color]{padding:1px;width:38px;height:26px}
+#name{width:150px;font-weight:600}#state{color:var(--dim);min-width:74px}
+aside{background:var(--pane);display:flex;flex-direction:column;min-height:0}
+#library{border-right:1px solid var(--line);padding:10px;gap:8px}#side{border-left:1px solid var(--line)}
+#count{margin:0;color:var(--dim)}
+#models{overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start;grid-auto-rows:max-content;flex:1;min-height:0}
+#models button{display:flex;flex-direction:column;gap:3px;padding:4px;text-align:left;background:var(--field);line-height:1.25;font-size:12px;overflow:hidden}
+#models button.on{border-color:var(--accent)}#models img,#models b{width:100%;aspect-ratio:1;object-fit:contain;border-radius:2px;background:#dcdbd6}
+#models b{display:grid;place-items:center;background:#3a3f4a;font-size:24px;font-weight:400}
+#models span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#stage{position:relative;min-width:0;min-height:0;background:#000;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#gl.pixel{image-rendering:pixelated}#stage.wide canvas{inset:0;margin:auto;width:min(100%,(100vh - 46px)*16/9);height:auto;aspect-ratio:16/9;max-height:100%}#over{touch-action:none;outline:none}
+#hint{position:absolute;left:10px;bottom:10px;padding:4px 8px;background:#16181ccc;border-radius:4px;color:var(--text);pointer-events:none;white-space:pre-wrap;max-width:calc(100% - 20px)}
+#leave{position:absolute;right:10px;top:10px}
+#toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:80%;padding:8px 14px;background:#16181c;border:1px solid var(--accent);border-radius:4px;white-space:pre-line}
+nav{display:flex;border-bottom:1px solid var(--line)}nav button{flex:1;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 2px;color:var(--dim)}
+nav button[aria-selected=true]{color:var(--text);border-color:var(--accent)}
+#panel{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:0}
+#panel h2{font-size:14px;margin:6px 0 0;overflow-wrap:anywhere}#panel p{margin:0;color:var(--dim)}
+.row{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:8px}.row>div{display:flex;gap:4px;align-items:center;min-width:0}
+.row input[type=number]{width:100%;flex:1;padding:4px;font-variant-numeric:tabular-nums}.row output{width:36px;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:6px}
+#meter{padding:10px 12px;border-top:1px solid var(--line);display:grid;gap:5px}
+#meter div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}#meter meter{width:100%;height:8px}
+@media(max-width:1000px){body{grid-template-columns:190px 1fr 250px}#models{grid-template-columns:1fr}}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>psxkit scene editor</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="editor.css">
+<header>
+  <input id="name" aria-label="Scene name" spellcheck="false" maxlength="40">
+  <span id="state" role="status"></span>
+  <button id="new">New</button>
+  <select id="open" aria-label="Open a scene"><option value="">Open…</option></select>
+  <button id="save">Save</button>
+  <i></i>
+  <button id="undo" title="Ctrl+Z">Undo</button><button id="redo" title="Ctrl+Shift+Z">Redo</button>
+  <label>Snap <select id="snap"><option value="0">off</option><option>0.25</option><option selected>0.5</option><option>1</option><option>2</option><option>4</option></select></label>
+  <label><input type="checkbox" id="psx" checked> PSX look</label>
+  <i></i>
+  <button id="play">Play camera</button><button id="walk">Walk around</button>
+  <button id="build" class="main">Build for Max</button>
+</header>
+<aside id="library">
+  <input id="q" type="search" placeholder="Search models" aria-label="Search models">
+  <select id="src" aria-label="Collection"></select>
+  <p id="count"></p>
+  <div id="models"></div>
+</aside>
+<main id="stage">
+  <canvas id="gl"></canvas><canvas id="over" tabindex="0" aria-label="Scene view"></canvas>
+  <div id="hint"></div><button id="leave" hidden>Back to editing</button>
+  <div id="toast" role="alert" hidden></div>
+</main>
+<aside id="side">
+  <nav role="tablist"></nav>
+  <div id="panel"></div>
+  <footer id="meter"></footer>
+</aside>
+<script type="module" src="editor.js"></script>
+</html>

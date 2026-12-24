@@ -14,6 +14,26 @@ The scenes render at 320 x 180 and scale up 4x to a 1280 x 720 window.
 
 ![Sculpture garden, anatomy theatre and desert](docs/sculpture-anatomy.png)
 
+## Make your own scenes
+
+```sh
+pip install -r tools/requirements.txt
+python tools/scene_editor.py --library path/to/open-models
+```
+
+![The scene editor](docs/editor.png)
+
+The editor opens in your browser and runs only on your computer. Without `--library` it looks for an `open-models` folder next to this one, then falls back to downloading each model as you use it.
+
+1. Pick a model on the left and click in the view to place it. It stands on whatever is under the pointer.
+2. Add lights, and set the look, ground and camera on the right.
+3. **Play camera** and **Walk around** build the scene and test it with the same scripts and shaders Max uses.
+4. **Build for Max** writes the files into `max/`. In the patch, click `scenes`, then pick yours from the menu.
+
+After changing a scene, build it and pick it again in Max. To start from something finished, open `crystal-room` or `dungeon` under **Start from a copy**.
+
+Scenes are plain JSON files: see [docs/scene-file.md](docs/scene-file.md). `python tools/build_scene.py max/psx_<name>_scene.json` builds one without the editor. Each build also writes `psx_<name>_credits.txt`. Most models are CC0; NASA's follow its media guidelines.
+
 ## Walk around
 
 Turn on `walk` in the patch, then click the render window.

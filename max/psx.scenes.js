@@ -1,11 +1,12 @@
 // Drives the PSX demo scenes.
 // in:  bang = next frame | scene dungeon|city|mars|hangar|fossils|reef|statues|anatomy|colossus | reload | reset | speed 1.
+//      scene <name> also plays scenes made in the scene editor (psx_<name>_scene.json) | scenes = fill the menu
 //      step = new texture scramble | tempo <bpm> = step by itself on every beat, 0 = off
 //      walk 1|0 = walk around with [v8 psx.walk.js], or follow the guided camera
 //      set <param> <values> = override any psx.material param until "clear"
-// out: 0 material  1 sky  2 jit.gl.camera  3 world matrix  4 mover matrix  5 mover mesh  6 texture  7 sky mesh  8 psx.walk.js
+// out: 0 material  1 sky  2 jit.gl.camera  3 world matrix  4 mover matrix  5 mover mesh  6 texture  7 sky mesh  8 psx.walk.js  9 scene menu
 autowatch = 1;
-outlets = 9;
+outlets = 10;
 
 var walking = 0, view = { pos: [0, 0, 0], right: [1, 0, 0], up: [0, 1, 0], fwd: [0, 0, -1], tanfov: [0.829, 0.466], lap: 0 };
 var seed = 0, bpm = 0, beat = 0;
@@ -154,6 +155,57 @@ var SCENES = {
     }
 };
 
+// ---- scenes from the scene editor -------------------------------------------
+var BUILTIN = ["dungeon", "city", "mars", "hangar", "fossils", "reef", "statues", "anatomy", "colossus"];
+
+function readjson(name) {
+    var f = new File(name, "read"), text = "", part;
+    if (!f.isopen) return null;
+    while (f.position < f.eof) {
+        part = f.readstring(16384);
+        if (!part) break;
+        text += part;
+    }
+    f.close();
+    try { return JSON.parse(text); } catch (e) { post("psx.scenes: " + name + " is damaged: " + e + "\n"); return null; }
+}
+function scenes() {                     // fill a umenu
+    var list = readjson("psx_scene_list.json") || [], i;
+    outlet(9, "clear");
+    for (i = 0; i < BUILTIN.length; i++) outlet(9, "append", BUILTIN[i]);
+    for (i = 0; i < list.length; i++) outlet(9, "append", list[i]);
+}
+function sundir(angle, height) {        // degrees: angle 0 = towards +z, 90 = towards +x
+    var a = angle * Math.PI / 180, h = height * Math.PI / 180;
+    return [Math.cos(h) * Math.sin(a), Math.sin(h), Math.cos(h) * Math.cos(a)];
+}
+function custom(s) {                    // scene file -> an entry like those in SCENES
+    var k = s.look, m = s.mover, home = m ? s.items[m.item].pos : [0, -999, 0], c = s.camera || {}, path = c.path || [];
+    var seconds = c.seconds || 40, o = c.orbit || { center: [0, 1.5, 0], radius: 10, height: 3 };
+    return {
+        material: { fog_color: k.fog_color, fog_range: k.fog_range, ambient: k.ambient, sun_dir: sundir(k.sun_angle, k.sun_height),
+                    sun_color: k.sun_color, flicker: [k.flicker || 0] },
+        sky: { zenith: k.zenith, stars: [k.stars || 0] },
+        frame: function (t) {
+            var a = t / seconds * 2 * Math.PI, eye, p = home.slice(), turn = 0, lights = [], l;
+            if (path.length > 1) eye = loop(path, t / seconds);
+            else if (path.length) eye = path[0];
+            else eye = [o.center[0] + o.radius * Math.sin(a), o.height, o.center[2] + o.radius * Math.cos(a)].concat(o.center);
+            if (m) {
+                a = t * (m.speed || 0) * Math.PI / 180;
+                if (m.motion == "orbit") {              // laps a point, facing the way it goes
+                    p[0] += (m.radius || 0) * Math.sin(a); p[2] += (m.radius || 0) * Math.cos(a);
+                    turn = a * 180 / Math.PI + 90;
+                } else turn = t * (m.speed || 0);
+                p[1] += (m.bob || 0) * Math.sin(t * 2);
+                l = m.light;
+                if (l && l.radius > 0) lights.push([p[0], p[1] + 0.5, p[2], l.radius].concat(l.color));
+            }
+            return { eye: eye, position: p, rotate: [0, turn, 0], lights: lights };
+        }
+    };
+}
+
 var current = "dungeon", clock = 0, last = 0, rate = 1, overrides = {};
 var quad = new JitterMatrix(3, "float32", 6);
 
@@ -186,7 +238,11 @@ function camera() {
     if (!walking) { outlet(2, "lens_angle", FOV); outlet(2, "near_clip", 0.2); outlet(2, "far_clip", 150); }
 }
 function scene(name) {
-    if (!SCENES[name]) { post("psx.scenes: no scene called " + name + "\n"); return; }
+    if (BUILTIN.indexOf(name) < 0) {    // read again every time, so a rebuilt scene shows its changes
+        var file = readjson("psx_" + name + "_scene.json");
+        if (!file) { post("psx.scenes: no scene called " + name + "\n"); return; }
+        SCENES[name] = custom(file);
+    }
     current = name; reload(); reset(); bang();
 }
 function reload() {

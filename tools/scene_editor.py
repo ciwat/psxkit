@@ -8,8 +8,9 @@ Without --library it looks for an open-models folder next to this one, then fall
 import argparse, hashlib, io, json, os, struct, sys, threading, urllib.parse, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import numpy as np
+from PIL import Image, ImageDraw
 from psx_bake import Bake
-from build_scene import CACHE, LANDFORMS, SHAPES, TEXTURES, textures, Library, SceneError, add_ground, add_scatter, build, check_name, names, piece, tidy, write_list, DETAIL
+from build_scene import CACHE, KINDS, LANDFORMS, MODELS, SHAPES, TEXTURES, textures, Library, SceneError, add_ground, add_scatter, build, check_name, names, piece, slug, tidy, write_list, DETAIL
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json',
@@ -23,10 +24,23 @@ def version():
         for f in sorted(os.listdir(TEXTURES)): h.update(('%s %d' % (f, os.stat(os.path.join(TEXTURES, f)).st_mtime_ns)).encode())
     return h.hexdigest()[:12]
 
+def portrait(lib, key):
+    """A small picture of one of your own models, made from its low-poly version."""
+    r = lib.row(key); path = os.path.join(CACHE, 'pieces', hashlib.sha256(('portrait %s %d' % (r['local'], r['changed'])).encode()).hexdigest() + '.png')
+    if not os.path.isfile(path):
+        with baking: b = Bake(128, 256); P, T, N = piece(b, lib, dict(model=key, detail='high'))
+        P = np.asarray(P, float); c = (P.reshape(-1, 3).min(0) + P.reshape(-1, 3).max(0))/2; a, e = .6, .35; R = np.array([[np.cos(a), 0, -np.sin(a)], [-np.sin(a)*np.sin(e), np.cos(e), -np.cos(a)*np.sin(e)], [np.sin(a)*np.cos(e), np.sin(e), np.cos(a)*np.cos(e)]])
+        Q = (P - c) @ R.T; page = np.asarray(b.page.img.convert('RGB'), float); u = np.clip((T.mean(1)*b.page.size).astype(int), 0, b.page.size - 1); n = np.cross(Q[:, 1] - Q[:, 0], Q[:, 2] - Q[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+        shade = .45 + .6*np.abs(n @ np.array([.35, .6, .72])); col = np.clip(page[u[:, 1], u[:, 0]]*shade[:, None], 0, 255).astype(int); im = Image.new('RGB', (360, 360), (238, 238, 236)); d = ImageDraw.Draw(im); s = 165/max(np.abs(Q[..., :2]).max(), 1e-9)
+        for i in np.argsort(Q[..., 2].mean(1)): d.polygon([(180 + x*s, 180 - y*s) for x, y, _ in Q[i]], fill=tuple(col[i]))
+        os.makedirs(os.path.dirname(path), exist_ok=True); im.resize((180, 180), Image.LANCZOS).save(path + '.part', 'PNG'); os.replace(path + '.part', path)
+    with open(path, 'rb') as f: return f.read()
+
 def geometry(lib, spec, stamp):
     """What the converter makes of one model, or the ground with its scattered copies: vertex count, png size,
     how many of the vertices can be clicked on, 8 floats per vertex, texture page."""
-    key = hashlib.sha256((stamp + json.dumps(spec, sort_keys=True)).encode()).hexdigest(); path = os.path.join(CACHE, 'pieces', key)
+    mine = [m for m in [spec.get('model')] + [m for r in spec.get('scatter') or [] if isinstance(r, dict) for m in (r.get('models') or [r.get('model')])] if isinstance(m, str) and m.startswith('mine/')]
+    stamp += ''.join(str(lib.row(m)['changed']) for m in mine); key = hashlib.sha256((stamp + json.dumps(spec, sort_keys=True)).encode()).hexdigest(); path = os.path.join(CACHE, 'pieces', key)
     if os.path.isfile(path): return open(path, 'rb').read()
     with baking:
         if 'ground' in spec:
@@ -74,8 +88,10 @@ class Handler(BaseHTTPRequestHandler):
         if first == 'max': return self.disk(self.out if rest.startswith('psx_') else os.path.join(ROOT, 'max'), rest)
         if first == 'template': return self.disk(os.path.join(ROOT, 'editor', 'templates'), rest)
         if first == 'thumb':
+            if rest.startswith('mine/'): return self.reply(portrait(self.lib, rest), 'image/png')
             with open(self.lib.thumb(rest), 'rb') as f: return self.reply(f.read(), 'image/webp', cache=True)
         if path == '/api/library':
+            self.lib.rescan()
             rows = [[k, r['title'], r['triangles']['after'], r['license'], bool(r.get('review'))] for k, r in self.lib.rows.items()]
             return self.reply(dict(models=rows, shapes=SHAPES, landforms=LANDFORMS, textures=textures(), local=bool(self.lib.root)))
         if path == '/api/scenes': return self.reply(dict(scenes=names(self.out), templates=sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'editor', 'templates')) if f.endswith('.json'))))
@@ -84,7 +100,24 @@ class Handler(BaseHTTPRequestHandler):
         if first in ('editor.js', 'editor.css', 'icon.svg'): return self.disk(os.path.join(ROOT, 'editor'), path[1:])
         self.reply({'error': 'Not found'}, code=404)
     def post(self):
-        size = int(self.headers.get('Content-Length') or 0)
+        size = int(self.headers.get('Content-Length') or 0); u = urllib.parse.urlsplit(self.path)
+        if u.path == '/api/model':                                  # a file dropped on the window
+            self.close_connection = True; stem, ext = os.path.splitext(dict(urllib.parse.parse_qsl(u.query)).get('name', '')); ext = ext.lower()
+            if self.headers.get('Content-Type') != 'application/octet-stream' or not 0 < size <= 1_000_000_000: raise SceneError('That file is empty or larger than 1 GB.')
+            if ext not in KINDS: raise SceneError('Use a .glb, .stl, .obj or .ply file.')
+            os.makedirs(MODELS, exist_ok=True); name = slug(stem); k = 2;
+            while any(os.path.exists(os.path.join(MODELS, name + e)) for e in KINDS): name = '%s-%d' % (slug(stem), k); k += 1
+            path = os.path.join(MODELS, name + ext)
+            try:
+                with open(path + '.part', 'wb') as f:
+                    while size:
+                        d = self.rfile.read(min(size, 1 << 20))
+                        if not d: raise SceneError('The file did not arrive whole.')
+                        f.write(d); size -= len(d)
+                os.replace(path + '.part', path)
+            finally:
+                if os.path.exists(path + '.part'): os.remove(path + '.part')
+            self.lib.rescan(); return self.reply({'added': 'mine/' + name})
         if self.headers.get('Content-Type') != 'application/json' or size > 4_000_000: self.close_connection = True; return self.reply({'error': 'Bad request'}, code=400)
         try: s = tidy(json.loads(self.rfile.read(size)))
         except ValueError as e: raise e if isinstance(e, SceneError) else SceneError('Not a scene file.')

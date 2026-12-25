@@ -1,4 +1,5 @@
 """Simple shapes and painted tiles, added to a psx_bake.Bake."""
+import functools
 import numpy as np
 from PIL import Image
 
@@ -107,6 +108,7 @@ def fit(V):
     """Scale to one unit at the longest side, standing on the floor, centred."""
     V = np.asarray(V, float); lo, hi = V.reshape(-1, 3).min(0), V.reshape(-1, 3).max(0); c = (lo + hi)/2; c[1] = lo[1]; return (V - c)/(hi - lo).max()
 
+@functools.lru_cache(None)
 def maths_quads(kind):
     """knot, mobius, helix, attractor, sponge or spiral."""
     t = np.linspace(0, 2*np.pi, 90, endpoint=False); c, s = np.cos, np.sin
@@ -146,6 +148,51 @@ def maths_quads(kind):
             V.append([p(.5, a, y0), p(.5, b, y0), p(.5, b, y1), p(.5, a, y1)])
         for i in range(8): V.append([p(.1, i*np.pi/4, 0), p(.1, (i + 1)*np.pi/4, 0), p(.1, (i + 1)*np.pi/4, 1.), p(.1, i*np.pi/4, 1.)])
         return V
+    if kind == 'lattice':                                       # a hollow cage of struts, like the skeleton of a radiolarian
+        import trimesh
+        m = trimesh.creation.icosphere(1, 1.); C = m.triangles.mean(1); C /= np.linalg.norm(C, axis=1, keepdims=True); V = []
+        for a, b in m.face_adjacency: V += around([C[a]*1.02, C[b]*1.02], .05, 5, False)
+        for p in C: V += [[p*1.02 + .075*np.array(q) for q in f] for f in ([(1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, 1)], [(0, 1, 0), (-1, 0, 0), (0, 0, 1), (0, 0, 1)], [(-1, 0, 0), (0, -1, 0), (0, 0, 1), (0, 0, 1)], [(0, -1, 0), (1, 0, 0), (0, 0, 1), (0, 0, 1)],
+                                                              [(0, 1, 0), (1, 0, 0), (0, 0, -1), (0, 0, -1)], [(-1, 0, 0), (0, 1, 0), (0, 0, -1), (0, 0, -1)], [(0, -1, 0), (-1, 0, 0), (0, 0, -1), (0, 0, -1)], [(1, 0, 0), (0, -1, 0), (0, 0, -1), (0, 0, -1)])]
+        return fit(V)
+    if kind == 'buckyball':                                     # sixty atoms and their bonds
+        g = (1 + 5**.5)/2; A = []
+        for q in ((0, 1, 3*g), (1, 2 + g, 2*g), (g, 2, 2*g + 1)):
+            for sg in np.ndindex(2, 2, 2):
+                p = np.array(q)*(1 - 2*np.array(sg)); A += [p, np.roll(p, 1), np.roll(p, 2)]
+        A = np.unique(np.round(A, 6), axis=0); D = np.linalg.norm(A[:, None] - A[None], axis=-1); V = []
+        for i, j in np.argwhere((D > 1.9) & (D < 2.1)):
+            if i < j: V += around([A[i], A[j]], .14, 4, False)
+        ball = np.array(grid(lambda u, v: (.5*s(v*np.pi)*s(u*2*np.pi), -.5*c(v*np.pi), .5*s(v*np.pi)*c(u*2*np.pi)), 6, 4))
+        for p in A: V += list(ball + p)
+        return fit(V)
+    if kind == 'dendrite':                                      # a bare branching thing: nerve cell, lung or winter tree
+        r = np.random.default_rng(8); V = []
+        def grow(p, d, length, thick, depth):
+            side = r.normal(size=3); mid = p + d*length*.5 + side*length*.05; q = p + d*length + r.normal(size=3)*length*.05; V.extend(around([p, mid, q], thick, 5 if depth > 3 else 4 if depth > 1 else 3, False))
+            if depth == 0: return
+            n = 3 if depth > 4 or r.random() < .25 else 2; a0 = r.uniform(0, 6.3); u = np.cross(d, (0, 1, .01) if abs(d[1]) < .9 else (1, 0, 0)); u /= np.linalg.norm(u); w = np.cross(d, u)
+            for i in range(n):
+                a = a0 + i*2*np.pi/n + r.normal()*.25; k = r.uniform(.42, .8); e = d*c(k) + (u*c(a) + w*s(a))*s(k); e[1] += .12; e /= np.linalg.norm(e); grow(q, e, length*r.uniform(.66, .84), thick*.64, depth - 1)
+        grow(np.zeros(3), np.array([0, 1., 0]), 1.5, .16, 5); return fit(V)
+    if kind == 'gyroid':                                        # one repeat of the minimal surface, seen from both sides; copies join up
+        n = 11; x = np.arange(n + 1)/n; X, Y, Z = np.meshgrid(x, x, x, indexing='ij'); T = 2*np.pi; G = s(X*T)*c(Y*T) + s(Y*T)*c(Z*T) + s(Z*T)*c(X*T); F = G + 1e-4; P = np.stack([X, Y, Z], -1); V = []
+        tets = ((0, 5, 1, 6), (0, 1, 2, 6), (0, 2, 3, 6), (0, 3, 7, 6), (0, 7, 4, 6), (0, 4, 5, 6)); off = ((0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1))
+        for i in np.ndindex(n, n, n):
+            k = [tuple(np.add(i, o)) for o in off]; f = [F[q] for q in k]
+            if min(f) > 0 or max(f) <= 0: continue
+            for t in tets:
+                ins = [k[q] for q in t if f[q] <= 0]; out = [k[q] for q in t if f[q] > 0]
+                if not ins or not out: continue
+                cut = lambda a, b: P[a] + (P[b] - P[a])*(F[a]/(F[a] - F[b]))
+                if len(ins) == 1: q = [cut(ins[0], b) for b in out]; q.append(q[-1])
+                elif len(out) == 1: q = [cut(a, out[0]) for a in ins]; q.append(q[-1])
+                else: q = [cut(ins[0], out[0]), cut(ins[0], out[1]), cut(ins[1], out[1]), cut(ins[1], out[0])]
+                V.append(q)
+        V = np.array(V); a, b, d = np.moveaxis(V*T, -1, 0); up = np.stack([c(a)*c(b) - s(d)*s(a), c(b)*c(d) - s(a)*s(b), c(d)*c(a) - s(b)*s(d)], -1); up /= np.maximum(np.linalg.norm(up, axis=-1, keepdims=True), 1e-9)
+        n = np.cross(V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]); flip = (n*up.mean(1)).sum(-1) < 0; V[flip] = V[flip][:, ::-1]; up[flip] = up[flip][:, ::-1]
+        V = np.concatenate([V + up*.014, (V - up*.014)[:, ::-1]])                 # two skins a little apart, or they would flicker
+        return np.array(V) - [.5, 0, .5]
     raise ValueError(kind)
 
 def picture_quads(kind, rep):

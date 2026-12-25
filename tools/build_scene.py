@@ -19,8 +19,9 @@ CACHE = os.path.join(os.path.expanduser('~'), '.cache', 'psxkit')
 PAGE = 512
 SHAPES = {'box': 'Box', 'column': 'Column', 'steps': 'Steps', 'crystal': 'Crystal', 'cluster': 'Crystal cluster',
           'arch': 'Arch', 'dome': 'Dome', 'sphere': 'Sphere', 'ring': 'Ring', 'ramp': 'Ramp', 'tube': 'Tube',
-          'knot': 'Knot', 'mobius': 'Moebius strip', 'helix': 'Double helix', 'attractor': 'Lorenz attractor', 'sponge': 'Menger sponge', 'spiral': 'Spiral stair'}
-MATHS = ('knot', 'mobius', 'helix', 'attractor', 'sponge', 'spiral')
+          'knot': 'Knot', 'mobius': 'Moebius strip', 'helix': 'Double helix', 'attractor': 'Lorenz attractor', 'sponge': 'Menger sponge', 'spiral': 'Spiral stair',
+          'lattice': 'Lattice cage', 'buckyball': 'Buckyball', 'dendrite': 'Dendrite', 'gyroid': 'Gyroid'}
+MATHS = ('knot', 'mobius', 'helix', 'attractor', 'sponge', 'spiral', 'lattice', 'buckyball', 'dendrite', 'gyroid')
 TEXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'textures')
 DETAIL = {'low': (500, 64), 'high': (2000, 128), 'max': (4500, 256)}        # triangles, texture size
 
@@ -32,12 +33,44 @@ def check_name(name):
     if name in DEMOS: raise SceneError('"%s" is one of the demo scenes. Pick another name.' % name)
     return name
 
+MODELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'models')
+KINDS = ('.glb', '.stl', '.obj', '.ply')
+
+def slug(name): return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')[:60] or 'model'
+
+def asset_info(path):
+    """What a GLB says about itself: Sketchfab writes the author, licence and address there. Also counts triangles."""
+    try:
+        with open(path, 'rb') as f:
+            if path[-4:].lower() != '.glb' or f.read(4) != b'glTF': return {}, 0
+            f.read(8); n, _ = struct.unpack('<II', f.read(8)); g = json.loads(f.read(min(n, 50_000_000)))
+        acc = g.get('accessors', []); t = sum(acc[p.get('indices', p['attributes']['POSITION'])]['count']//3 for m in g.get('meshes', []) for p in m['primitives'] if p.get('mode', 4) == 4)
+        x = g.get('asset', {}).get('extras'); return x if isinstance(x, dict) else {}, t
+    except (OSError, ValueError, KeyError, IndexError, TypeError, struct.error, AttributeError): return {}, 0
+
+def my_models(folder=None):
+    """Rows for the files in models/, keyed "mine/<name>"."""
+    folder = folder or MODELS; rows = {}
+    for f in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        stem, ext = os.path.splitext(f); p = os.path.join(folder, f)
+        if ext.lower() not in KINDS or not os.path.isfile(p): continue
+        key = 'mine/' + slug(stem); k = 2
+        while key in rows: key = 'mine/%s-%d' % (slug(stem), k); k += 1
+        x, tris = asset_info(p); note = os.path.join(folder, stem + '.txt'); text = lambda n: ' '.join(str(x.get(n) or '').split())[:200]; credit = ''
+        if os.path.isfile(note):
+            with open(note, encoding='utf-8', errors='replace') as h: credit = ' '.join(h.read(400).split())
+        rows[key] = dict(source='mine', id=key[5:], kind='model', title=text('title') or stem, triangles=dict(after=tris), local=p, changed=os.stat(p).st_mtime_ns,
+                         license=credit or text('license') or 'licence not recorded', creator='' if credit else text('author'), sourceUrl='' if credit else text('source'))
+    return rows
+
 class Library:
     """Models by "source/id", from a clone of open-models or downloaded on demand."""
     def __init__(self, root=None):
         self.root = os.path.abspath(root) if root else None
         with open(self.file('manifest.jsonl'), encoding='utf-8') as f: rows = [json.loads(l) for l in f if l.strip()]
-        self.rows = {r['source'] + '/' + r['id']: r for r in rows if r.get('kind') == 'model'}
+        self.rows = {r['source'] + '/' + r['id']: r for r in rows if r.get('kind') == 'model'}; self.rescan()
+    def rescan(self):
+        self.rows = {**{k: r for k, r in self.rows.items() if not k.startswith('mine/')}, **my_models()}
     def file(self, rel):
         if self.root:
             p = os.path.join(self.root, *rel.split('/'))
@@ -53,9 +86,10 @@ class Library:
             os.replace(p + '.part', p)
         return p
     def row(self, model):
-        if model not in self.rows: raise SceneError('No model called "%s" in the library.' % model)     # only listed ids ever become paths
+        if model.startswith('mine/') and (model not in self.rows or not os.path.isfile(self.rows[model]['local'])): self.rescan()
+        if model not in self.rows: raise SceneError(('Your model "%s" is not in the models folder.' % model[5:]) if model.startswith('mine/') else 'No model called "%s" in the library.' % model)     # only listed ids ever become paths
         return self.rows[model]
-    def glb(self, model): return self.file(self.row(model)['path'] + '/model.glb')
+    def glb(self, model): r = self.row(model); return r['local'] if 'local' in r else self.file(r['path'] + '/model.glb')
     def thumb(self, model): return self.file(self.row(model)['path'] + '/thumb.webp')
 
 def is_scan(model):
@@ -123,7 +157,10 @@ def piece(b, lib, item):
     path = lib.glb(m)
     if not is_scan(m): return b.load(path)[:3]
     tris, slot = DETAIL[item.get('detail', 'high')]; tint = item.get('tint')
-    return b.rebuild(path, tris, slot, tuple(tint) if tint else None, bool(item.get('shell')))[:3]
+    try: return b.rebuild(path, tris, slot, tuple(tint) if tint else None, bool(item.get('shell')))[:3]
+    except Exception as e:
+        if not m.startswith('mine/') or 'page is full' in str(e): raise
+        raise SceneError('Could not read your model "%s": %s' % (m[5:], str(e)[:160] or type(e).__name__))
 
 def arrange(item, P, N, pos=None):
     """Turn, size and position. editor.js has the same function: keep them alike."""
@@ -247,7 +284,9 @@ def build(scene, lib, out):
     with open(base + '_scene.json', 'w') as f: json.dump(s, f, indent=1)
     used = sorted({m for m in [i['model'] for i in s['items']] + [m for r in s['scatter'] for m in (r.get('models') or [r.get('model')])] if not m.startswith('shape/')})
     with open(base + '_credits.txt', 'w', encoding='utf-8') as f:
-        for u in used: r = lib.row(u); f.write('%s: %s, %s, %s\n' % (r['title'], r.get('creator') or r['source'], r['license'], r['sourceUrl']))
+        for u in used: r = lib.row(u); f.write('%s: %s\n' % (r['title'], ', '.join(v for v in (r.get('creator') or ('' if r['source'] == 'mine' else r['source']), r['license'], r['sourceUrl']) if v)))
+    for u in used:
+        if u.startswith('mine/'): warn.append('%s is your own model (%s): check that before sharing the built files' % (lib.row(u)['title'], lib.row(u)['license']))
     write_list(out)
     free = sum(f[2]**2 for f in b.page.free)
     return dict(name=name, triangles=tris + (tm if mover else 0), texture=round(100*(1 - free/PAGE**2)), solid=spans, seconds=round(time.time() - t0, 1),

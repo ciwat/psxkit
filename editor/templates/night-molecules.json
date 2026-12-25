@@ -1,0 +1,707 @@
+{
+ "version": 1,
+ "name": "night-molecules",
+ "max_edge": 3,
+ "ground": {
+  "kind": "checks",
+  "color": [
+   0.2,
+   0.17,
+   0.22
+  ],
+  "color2": [
+   0.16,
+   0.14,
+   0.19
+  ],
+  "bounds": [
+   -26,
+   -26,
+   26,
+   26
+  ],
+  "tile": 2,
+  "hills": 0
+ },
+ "items": [
+  {
+   "model": "kaykit/furniture-bits-bed-single-a",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.2
+  },
+  {
+   "model": "kaykit/furniture-bits-rug-oval-a",
+   "pos": [
+    0.0,
+    0.01,
+    2.2
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.6
+  },
+  {
+   "model": "kaykit/furniture-bits-cabinet-small",
+   "pos": [
+    2.1,
+    0.0,
+    -1.2
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.2
+  },
+  {
+   "model": "kaykit/furniture-bits-lamp-table",
+   "pos": [
+    2.1,
+    0.62,
+    -1.2
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.9
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-a-wood",
+   "pos": [
+    -3.0,
+    0.0,
+    1.4
+   ],
+   "turn": [
+    0,
+    60,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "shape/buckyball",
+   "pos": [
+    -3.6,
+    5.2,
+    -2.6
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.4,
+    2.4,
+    2.4
+   ],
+   "color": [
+    0.62,
+    0.72,
+    0.95
+   ],
+   "glow": 0.14
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -3.6,
+    7.6,
+    -2.6
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.035,
+    24,
+    0.035
+   ],
+   "color": [
+    0.4,
+    0.4,
+    0.48
+   ]
+  },
+  {
+   "model": "shape/buckyball",
+   "pos": [
+    3.7,
+    6.6,
+    -0.6
+   ],
+   "turn": [
+    0,
+    37,
+    0
+   ],
+   "scale": [
+    3.2,
+    3.2,
+    3.2
+   ],
+   "color": [
+    0.95,
+    0.72,
+    0.62
+   ],
+   "glow": 0.14
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    3.7,
+    9.8,
+    -0.6
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.035,
+    24,
+    0.035
+   ],
+   "color": [
+    0.4,
+    0.4,
+    0.48
+   ]
+  },
+  {
+   "model": "shape/buckyball",
+   "pos": [
+    -6.6,
+    7.6,
+    3.4
+   ],
+   "turn": [
+    0,
+    74,
+    0
+   ],
+   "scale": [
+    3,
+    3,
+    3
+   ],
+   "color": [
+    0.75,
+    0.9,
+    0.7
+   ],
+   "glow": 0.14
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -6.6,
+    10.6,
+    3.4
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.035,
+    24,
+    0.035
+   ],
+   "color": [
+    0.4,
+    0.4,
+    0.48
+   ]
+  },
+  {
+   "model": "shape/buckyball",
+   "pos": [
+    6.4,
+    4.6,
+    4.8
+   ],
+   "turn": [
+    0,
+    111,
+    0
+   ],
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "color": [
+    0.62,
+    0.72,
+    0.95
+   ],
+   "glow": 0.14
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    6.4,
+    6.4,
+    4.8
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.035,
+    24,
+    0.035
+   ],
+   "color": [
+    0.4,
+    0.4,
+    0.48
+   ]
+  },
+  {
+   "model": "shape/buckyball",
+   "pos": [
+    -1.5,
+    9.0,
+    -7.5
+   ],
+   "turn": [
+    0,
+    148,
+    0
+   ],
+   "scale": [
+    4.4,
+    4.4,
+    4.4
+   ],
+   "color": [
+    0.95,
+    0.72,
+    0.62
+   ],
+   "glow": 0.14
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -1.5,
+    13.4,
+    -7.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.035,
+    24,
+    0.035
+   ],
+   "color": [
+    0.4,
+    0.4,
+    0.48
+   ]
+  },
+  {
+   "model": "shape/buckyball",
+   "pos": [
+    9.2,
+    9.2,
+    -6.4
+   ],
+   "turn": [
+    0,
+    185,
+    0
+   ],
+   "scale": [
+    5,
+    5,
+    5
+   ],
+   "color": [
+    0.75,
+    0.9,
+    0.7
+   ],
+   "glow": 0.14
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    9.2,
+    14.2,
+    -6.4
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.035,
+    24,
+    0.035
+   ],
+   "color": [
+    0.4,
+    0.4,
+    0.48
+   ]
+  },
+  {
+   "model": "shape/buckyball",
+   "pos": [
+    -10.5,
+    6.0,
+    -5.5
+   ],
+   "turn": [
+    0,
+    222,
+    0
+   ],
+   "scale": [
+    2.6,
+    2.6,
+    2.6
+   ],
+   "color": [
+    0.62,
+    0.72,
+    0.95
+   ],
+   "glow": 0.14
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -10.5,
+    8.6,
+    -5.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.035,
+    24,
+    0.035
+   ],
+   "color": [
+    0.4,
+    0.4,
+    0.48
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    0.0,
+    0.0,
+    -15.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    15,
+    7,
+    0.3
+   ],
+   "color": [
+    0.62,
+    0.66,
+    0.86
+   ],
+   "texture": "wallpaper",
+   "repeat": [
+    6,
+    3,
+    1
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -3.4,
+    2.3,
+    -14.8
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    3.4,
+    3.4,
+    0.1
+   ],
+   "color": [
+    0.9,
+    0.95,
+    1.0
+   ],
+   "texture": "moon",
+   "repeat": [
+    1,
+    1,
+    1
+   ],
+   "glow": 0.55
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -3.4,
+    2.3,
+    -14.7
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.12,
+    3.4,
+    0.1
+   ],
+   "color": [
+    0.72,
+    0.72,
+    0.78
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -3.4,
+    3.94,
+    -14.7
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    3.4,
+    0.12,
+    0.1
+   ],
+   "color": [
+    0.72,
+    0.72,
+    0.78
+   ]
+  },
+  {
+   "model": "shape/buckyball",
+   "pos": [
+    0.0,
+    3.7,
+    0.2
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.7,
+    1.7,
+    1.7
+   ],
+   "color": [
+    0.98,
+    0.92,
+    0.75
+   ],
+   "glow": 0.4
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    2.1,
+    1.9,
+    -1
+   ],
+   "color": [
+    1.0,
+    0.72,
+    0.42
+   ],
+   "radius": 8,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -2.5,
+    4,
+    -12.5
+   ],
+   "color": [
+    0.5,
+    0.62,
+    0.95
+   ],
+   "radius": 9,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    3.7,
+    5.3999999999999995,
+    -0.6
+   ],
+   "color": [
+    0.45,
+    0.55,
+    0.95
+   ],
+   "radius": 9,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -1.5,
+    7.8,
+    -7.5
+   ],
+   "color": [
+    0.45,
+    0.55,
+    0.95
+   ],
+   "radius": 9,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    9.2,
+    7.999999999999999,
+    -6.4
+   ],
+   "color": [
+    0.45,
+    0.55,
+    0.95
+   ],
+   "radius": 9,
+   "strength": 1.0,
+   "flicker": false
+  }
+ ],
+ "scatter": [],
+ "look": {
+  "fog_color": [
+   0.02,
+   0.02,
+   0.045
+  ],
+  "fog_range": [
+   14,
+   60
+  ],
+  "ambient": [
+   0.27,
+   0.27,
+   0.37
+  ],
+  "sun_color": [
+   0.08,
+   0.09,
+   0.15
+  ],
+  "sun_height": 45,
+  "sun_angle": 35,
+  "flicker": 0.4,
+  "zenith": [
+   0,
+   0,
+   0.01
+  ],
+  "stars": 0.5,
+  "effects": {}
+ },
+ "camera": {
+  "path": [],
+  "seconds": 90,
+  "orbit": {
+   "center": [
+    0,
+    3,
+    0
+   ],
+   "radius": 11,
+   "height": 5
+  }
+ },
+ "walk": {
+  "spawn": [
+   3.4,
+   13,
+   14
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 2.8,
+   "sprintmult": 2.4,
+   "jumpheight": 1.25,
+   "gravity": 15
+  }
+ },
+ "mover": {
+  "item": 23,
+  "motion": "spin",
+  "speed": 14,
+  "radius": 0,
+  "bob": 0.1,
+  "light": {
+   "color": [
+    1.0,
+    0.86,
+    0.6
+   ],
+   "radius": 8
+  }
+ }
+}

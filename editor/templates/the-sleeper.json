@@ -1,0 +1,257 @@
+{
+ "version": 1,
+ "name": "the-sleeper",
+ "max_edge": 3,
+ "ground": {
+  "kind": "plain",
+  "color": [
+   0.35,
+   0.4,
+   0.26
+  ],
+  "color2": [
+   0.35,
+   0.4,
+   0.26
+  ],
+  "bounds": [
+   -130,
+   -130,
+   130,
+   130
+  ],
+  "tile": 3.2,
+  "hills": 0,
+  "shape": "hills",
+  "height": 13,
+  "feature": 60,
+  "seed": 31,
+  "colors": {
+   "path": [
+    0.44,
+    0.38,
+    0.28
+   ]
+  },
+  "pads": [
+   [
+    0,
+    0,
+    30,
+    3
+   ],
+   [
+    34,
+    25,
+    7,
+    4
+   ]
+  ],
+  "paths": [
+   {
+    "points": [
+     [
+      58,
+      96
+     ],
+     [
+      44,
+      58
+     ],
+     [
+      35,
+      27
+     ]
+    ],
+    "width": 3
+   }
+  ]
+ },
+ "items": [
+  {
+   "model": "smithsonian/abraham-lincoln-mills-life-mask-150k-8bbf4b31",
+   "pos": [
+    0.0,
+    -6.0,
+    0.0
+   ],
+   "turn": [
+    90,
+    130,
+    0
+   ],
+   "scale": 54,
+   "detail": "max",
+   "tint": [
+    0.92,
+    0.9,
+    0.84
+   ]
+  },
+  {
+   "model": "kaykit/medieval-hexagon-pack-building-home-a-blue",
+   "pos": [
+    34.0,
+    4.0,
+    23.0
+   ],
+   "turn": [
+    0,
+    215,
+    0
+   ],
+   "scale": 5.5
+  },
+  {
+   "model": "kaykit/city-builder-bits-streetlight",
+   "pos": [
+    38.5,
+    4.0,
+    27.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 4.4
+  },
+  {
+   "model": "kaykit/city-builder-bits-bench",
+   "pos": [
+    30.0,
+    4.0,
+    28.0
+   ],
+   "turn": [
+    0,
+    40,
+    0
+   ],
+   "scale": 5
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    37,
+    7.5,
+    27
+   ],
+   "color": [
+    1.0,
+    0.78,
+    0.5
+   ],
+   "radius": 11,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    33.4,
+    6,
+    27
+   ],
+   "color": [
+    1.0,
+    0.7,
+    0.4
+   ],
+   "radius": 9,
+   "strength": 1.0,
+   "flicker": true
+  },
+  {
+   "pos": [
+    -14,
+    12,
+    22
+   ],
+   "color": [
+    0.6,
+    0.68,
+    0.9
+   ],
+   "radius": 24,
+   "strength": 0.5,
+   "flicker": false
+  }
+ ],
+ "scatter": [
+  {
+   "models": [
+    "kaykit/medieval-hexagon-pack-tree-single-a",
+    "kaykit/medieval-hexagon-pack-tree-single-b"
+   ],
+   "count": 190,
+   "scale": [
+    2.2,
+    4
+   ],
+   "slope": 0.8,
+   "spacing": 4
+  }
+ ],
+ "look": {
+  "fog_color": [
+   0.6,
+   0.62,
+   0.66
+  ],
+  "fog_range": [
+   26,
+   150
+  ],
+  "ambient": [
+   0.42,
+   0.43,
+   0.47
+  ],
+  "sun_color": [
+   0.46,
+   0.4,
+   0.34
+  ],
+  "sun_height": 16,
+  "sun_angle": 60,
+  "flicker": 0.4,
+  "zenith": [
+   0.36,
+   0.42,
+   0.54
+  ],
+  "stars": 0.1,
+  "effects": {
+   "dither": 1.2
+  }
+ },
+ "camera": {
+  "path": [],
+  "seconds": 140,
+  "orbit": {
+   "center": [
+    0,
+    9,
+    0
+   ],
+   "radius": 66,
+   "height": 24
+  }
+ },
+ "walk": {
+  "spawn": [
+   41,
+   44,
+   38
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 3.6,
+   "sprintmult": 2.4,
+   "jumpheight": 1.25,
+   "gravity": 15,
+   "maxslope": 1.3
+  }
+ }
+}

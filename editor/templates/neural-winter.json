@@ -1,0 +1,329 @@
+{
+ "version": 1,
+ "name": "neural-winter",
+ "max_edge": 3,
+ "ground": {
+  "kind": "plain",
+  "color": [
+   0.8,
+   0.82,
+   0.9
+  ],
+  "color2": [
+   0.8,
+   0.82,
+   0.9
+  ],
+  "bounds": [
+   -75,
+   -75,
+   75,
+   75
+  ],
+  "tile": 3,
+  "hills": 0,
+  "shape": "hills",
+  "height": 5,
+  "feature": 40,
+  "seed": 12,
+  "pads": [
+   [
+    0,
+    24,
+    4
+   ]
+  ],
+  "paths": []
+ },
+ "items": [
+  {
+   "model": "shape/sphere",
+   "pos": [
+    -9.0,
+    4.4,
+    -4.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.5
+   ],
+   "glow": 1.1
+  },
+  {
+   "model": "shape/sphere",
+   "pos": [
+    12.0,
+    4.4,
+    6.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.5
+   ],
+   "glow": 1.1
+  },
+  {
+   "model": "shape/sphere",
+   "pos": [
+    -17.0,
+    4.4,
+    -22.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.5
+   ],
+   "glow": 1.1
+  },
+  {
+   "model": "shape/sphere",
+   "pos": [
+    7.0,
+    4.4,
+    -26.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.5
+   ],
+   "glow": 1.1
+  },
+  {
+   "model": "shape/sphere",
+   "pos": [
+    0.0,
+    6.5,
+    -6.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "color": [
+    0.65,
+    0.85,
+    1.0
+   ],
+   "glow": 1.5
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -9,
+    4.6,
+    -4
+   ],
+   "color": [
+    1.0,
+    0.66,
+    0.42
+   ],
+   "radius": 11,
+   "strength": 1.0,
+   "flicker": true
+  },
+  {
+   "pos": [
+    12,
+    4.6,
+    6
+   ],
+   "color": [
+    1.0,
+    0.66,
+    0.42
+   ],
+   "radius": 11,
+   "strength": 1.0,
+   "flicker": true
+  },
+  {
+   "pos": [
+    -17,
+    4.6,
+    -22
+   ],
+   "color": [
+    1.0,
+    0.66,
+    0.42
+   ],
+   "radius": 11,
+   "strength": 1.0,
+   "flicker": true
+  },
+  {
+   "pos": [
+    7,
+    4.6,
+    -26
+   ],
+   "color": [
+    1.0,
+    0.66,
+    0.42
+   ],
+   "radius": 11,
+   "strength": 1.0,
+   "flicker": true
+  }
+ ],
+ "scatter": [
+  {
+   "model": "shape/dendrite",
+   "count": 66,
+   "scale": [
+    7,
+    15
+   ],
+   "slope": 2,
+   "spacing": 6.5,
+   "color": [
+    0.27,
+    0.2,
+    0.26
+   ],
+   "sink": 0.02
+  },
+  {
+   "model": "shape/dendrite",
+   "count": 26,
+   "scale": [
+    2,
+    4
+   ],
+   "slope": 2,
+   "spacing": 4,
+   "color": [
+    0.36,
+    0.28,
+    0.33
+   ],
+   "seed": 4
+  }
+ ],
+ "look": {
+  "fog_color": [
+   0.55,
+   0.55,
+   0.66
+  ],
+  "fog_range": [
+   10,
+   74
+  ],
+  "ambient": [
+   0.44,
+   0.44,
+   0.52
+  ],
+  "sun_color": [
+   0.24,
+   0.24,
+   0.3
+  ],
+  "sun_height": 30,
+  "sun_angle": 140,
+  "flicker": 0.8,
+  "zenith": [
+   0.3,
+   0.32,
+   0.46
+  ],
+  "stars": 0,
+  "effects": {}
+ },
+ "camera": {
+  "path": [],
+  "seconds": 120,
+  "orbit": {
+   "center": [
+    0,
+    5,
+    0
+   ],
+   "radius": 30,
+   "height": 17
+  }
+ },
+ "walk": {
+  "spawn": [
+   0,
+   24,
+   0
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 2.8,
+   "sprintmult": 2.4,
+   "jumpheight": 1.25,
+   "gravity": 15
+  }
+ },
+ "mover": {
+  "item": 4,
+  "motion": "orbit",
+  "speed": 16,
+  "radius": 17,
+  "bob": 0.8,
+  "light": {
+   "color": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "radius": 22
+  }
+ }
+}

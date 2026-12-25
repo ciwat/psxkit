@@ -1,0 +1,2389 @@
+{
+ "version": 1,
+ "name": "golden-angle",
+ "max_edge": 3,
+ "ground": {
+  "kind": "plain",
+  "color": [
+   0.24,
+   0.21,
+   0.21
+  ],
+  "color2": [
+   0.24,
+   0.21,
+   0.21
+  ],
+  "bounds": [
+   -28,
+   -28,
+   28,
+   28
+  ],
+  "tile": 2,
+  "hills": 0
+ },
+ "items": [
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -3.1,
+    0.0,
+    -1.61
+   ],
+   "turn": [
+    0,
+    1142.554348350265,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    1.28,
+    0.0,
+    3.51
+   ],
+   "turn": [
+    0,
+    1280.0621124003028,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    1.51,
+    0.0,
+    -3.66
+   ],
+   "turn": [
+    0,
+    1417.5698764503404,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -3.78,
+    0.0,
+    1.77
+   ],
+   "turn": [
+    0,
+    1555.0776405003785,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    4.18,
+    0.0,
+    1.31
+   ],
+   "turn": [
+    0,
+    1692.5854045504163,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -2.29,
+    0.0,
+    -3.96
+   ],
+   "turn": [
+    0,
+    1830.093168600454,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    4.04,
+    0.0,
+    -2.84
+   ],
+   "turn": [
+    0,
+    2105.10869670053,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -5.07,
+    0.0,
+    -0.66
+   ],
+   "turn": [
+    0,
+    2242.6164607505675,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    3.4,
+    0.0,
+    4.04
+   ],
+   "turn": [
+    0,
+    2380.1242248006056,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    0.22,
+    0.0,
+    -5.44
+   ],
+   "turn": [
+    0,
+    2517.6319888506437,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -3.95,
+    0.0,
+    3.97
+   ],
+   "turn": [
+    0,
+    2655.139752900681,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    5.75,
+    0.0,
+    -0.27
+   ],
+   "turn": [
+    0,
+    2792.647516950719,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -4.53,
+    0.0,
+    -3.78
+   ],
+   "turn": [
+    0,
+    2930.155281000757,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    3.54,
+    0.0,
+    -5.08
+   ],
+   "turn": [
+    0,
+    3205.1708091008327,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -6.18,
+    0.0,
+    1.39
+   ],
+   "turn": [
+    0,
+    3342.6785731508703,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    5.61,
+    0.0,
+    3.22
+   ],
+   "turn": [
+    0,
+    3480.186337200908,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -2.01,
+    0.0,
+    -6.29
+   ],
+   "turn": [
+    0,
+    3617.694101250946,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -2.82,
+    0.0,
+    6.11
+   ],
+   "turn": [
+    0,
+    3755.201865300984,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    6.33,
+    0.0,
+    -2.65
+   ],
+   "turn": [
+    0,
+    3892.709629351022,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -6.57,
+    0.0,
+    -2.36
+   ],
+   "turn": [
+    0,
+    4030.21739340106,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    3.31,
+    0.0,
+    6.29
+   ],
+   "turn": [
+    0,
+    4167.725157451097,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    1.84,
+    0.0,
+    -6.99
+   ],
+   "turn": [
+    0,
+    4305.232921501135,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -6.18,
+    0.0,
+    3.97
+   ],
+   "turn": [
+    0,
+    4442.740685551173,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    7.36,
+    0.0,
+    1.26
+   ],
+   "turn": [
+    0,
+    4580.248449601211,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -4.64,
+    0.0,
+    -6.0
+   ],
+   "turn": [
+    0,
+    4717.756213651249,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    5.73,
+    0.0,
+    -5.3
+   ],
+   "turn": [
+    0,
+    4992.771741751325,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -7.92,
+    0.0,
+    0.04
+   ],
+   "turn": [
+    0,
+    5130.279505801362,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    5.95,
+    0.0,
+    5.39
+   ],
+   "turn": [
+    0,
+    5267.7872698514,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -0.75,
+    0.0,
+    -8.1
+   ],
+   "turn": [
+    0,
+    5405.295033901438,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -4.98,
+    0.0,
+    6.57
+   ],
+   "turn": [
+    0,
+    5542.802797951476,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    8.21,
+    0.0,
+    -1.49
+   ],
+   "turn": [
+    0,
+    5680.310562001514,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -7.15,
+    0.0,
+    -4.5
+   ],
+   "turn": [
+    0,
+    5817.818326051552,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    2.26,
+    0.0,
+    8.25
+   ],
+   "turn": [
+    0,
+    5955.326090101589,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    3.95,
+    0.0,
+    -7.7
+   ],
+   "turn": [
+    0,
+    6092.833854151627,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -8.21,
+    0.0,
+    3.04
+   ],
+   "turn": [
+    0,
+    6230.341618201665,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    8.2,
+    0.0,
+    3.34
+   ],
+   "turn": [
+    0,
+    6367.849382251703,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -3.83,
+    0.0,
+    -8.09
+   ],
+   "turn": [
+    0,
+    6505.357146301741,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -2.67,
+    0.0,
+    8.65
+   ],
+   "turn": [
+    0,
+    6642.864910351779,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    7.89,
+    0.0,
+    -4.62
+   ],
+   "turn": [
+    0,
+    6780.372674401816,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -9.03,
+    0.0,
+    -1.94
+   ],
+   "turn": [
+    0,
+    6917.880438451854,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    5.41,
+    0.0,
+    7.61
+   ],
+   "turn": [
+    0,
+    7055.388202501892,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    1.17,
+    0.0,
+    -9.35
+   ],
+   "turn": [
+    0,
+    7192.89596655193,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -7.25,
+    0.0,
+    6.17
+   ],
+   "turn": [
+    0,
+    7330.403730601968,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    9.6,
+    0.0,
+    0.35
+   ],
+   "turn": [
+    0,
+    7467.911494652006,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -6.91,
+    0.0,
+    -6.81
+   ],
+   "turn": [
+    0,
+    7605.419258702044,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    6.29,
+    0.0,
+    -7.61
+   ],
+   "turn": [
+    0,
+    7880.43478680212,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -9.87,
+    0.0,
+    1.38
+   ],
+   "turn": [
+    0,
+    8017.942550852158,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    8.28,
+    0.0,
+    5.7
+   ],
+   "turn": [
+    0,
+    8155.450314902194,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -2.27,
+    0.0,
+    -9.88
+   ],
+   "turn": [
+    0,
+    8292.958078952233,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -5.04,
+    0.0,
+    8.9
+   ],
+   "turn": [
+    0,
+    8430.46584300227,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -9.46,
+    0.0,
+    -4.31
+   ],
+   "turn": [
+    0,
+    8705.481371102345,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    4.09,
+    0.0,
+    9.65
+   ],
+   "turn": [
+    0,
+    8842.989135152384,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    3.53,
+    0.0,
+    -9.95
+   ],
+   "turn": [
+    0,
+    8980.496899202422,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -9.4,
+    0.0,
+    5.0
+   ],
+   "turn": [
+    0,
+    9118.00466325246,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    10.38,
+    0.0,
+    2.68
+   ],
+   "turn": [
+    0,
+    9255.512427302498,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -5.89,
+    0.0,
+    -9.06
+   ],
+   "turn": [
+    0,
+    9393.020191352536,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -1.79,
+    0.0,
+    10.74
+   ],
+   "turn": [
+    0,
+    9530.527955402575,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    8.64,
+    0.0,
+    -6.76
+   ],
+   "turn": [
+    0,
+    9668.035719452611,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -11.01,
+    0.0,
+    -0.86
+   ],
+   "turn": [
+    0,
+    9805.54348350265,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    7.59,
+    0.0,
+    8.13
+   ],
+   "turn": [
+    0,
+    9943.051247552687,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -0.11,
+    0.0,
+    -11.2
+   ],
+   "turn": [
+    0,
+    10080.559011602723,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -7.54,
+    0.0,
+    8.39
+   ],
+   "turn": [
+    0,
+    10218.066775652762,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    11.3,
+    0.0,
+    -1.1
+   ],
+   "turn": [
+    0,
+    10355.5745397028,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -9.14,
+    0.0,
+    -6.87
+   ],
+   "turn": [
+    0,
+    10493.082303752839,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    2.11,
+    0.0,
+    11.31
+   ],
+   "turn": [
+    0,
+    10630.590067802876,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    6.12,
+    0.0,
+    -9.83
+   ],
+   "turn": [
+    0,
+    10768.097831852914,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -11.23,
+    0.0,
+    3.14
+   ],
+   "turn": [
+    0,
+    10905.605595902953,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    10.46,
+    0.0,
+    5.31
+   ],
+   "turn": [
+    0,
+    11043.11335995299,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -4.16,
+    0.0,
+    -11.05
+   ],
+   "turn": [
+    0,
+    11180.621124003028,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -4.43,
+    0.0,
+    11.02
+   ],
+   "turn": [
+    0,
+    11318.128888053066,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    10.78,
+    0.0,
+    -5.17
+   ],
+   "turn": [
+    0,
+    11455.636652103103,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -11.51,
+    0.0,
+    -3.49
+   ],
+   "turn": [
+    0,
+    11593.144416153142,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    6.17,
+    0.0,
+    10.41
+   ],
+   "turn": [
+    0,
+    11730.652180203178,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    2.5,
+    0.0,
+    -11.91
+   ],
+   "turn": [
+    0,
+    11868.159944253217,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -9.94,
+    0.0,
+    7.14
+   ],
+   "turn": [
+    0,
+    12005.667708303254,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    12.22,
+    0.0,
+    1.46
+   ],
+   "turn": [
+    0,
+    12143.175472353292,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -8.07,
+    0.0,
+    -9.39
+   ],
+   "turn": [
+    0,
+    12280.68323640333,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    8.75,
+    0.0,
+    -8.96
+   ],
+   "turn": [
+    0,
+    12555.698764503406,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -12.57,
+    0.0,
+    0.7
+   ],
+   "turn": [
+    0,
+    12693.206528553445,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    9.8,
+    0.0,
+    8.02
+   ],
+   "turn": [
+    0,
+    12830.714292603481,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -1.82,
+    0.0,
+    -12.6
+   ],
+   "turn": [
+    0,
+    12968.22205665352,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -7.21,
+    0.0,
+    10.58
+   ],
+   "turn": [
+    0,
+    13105.729820703558,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    12.52,
+    0.0,
+    -2.95
+   ],
+   "turn": [
+    0,
+    13243.237584753595,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -11.28,
+    0.0,
+    -6.32
+   ],
+   "turn": [
+    0,
+    13380.745348803632,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    4.07,
+    0.0,
+    12.35
+   ],
+   "turn": [
+    0,
+    13518.25311285367,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    5.36,
+    0.0,
+    -11.92
+   ],
+   "turn": [
+    0,
+    13655.760876903709,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -12.07,
+    0.0,
+    5.19
+   ],
+   "turn": [
+    0,
+    13793.268640953745,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    12.46,
+    0.0,
+    4.35
+   ],
+   "turn": [
+    0,
+    13930.776405003784,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -6.29,
+    0.0,
+    -11.68
+   ],
+   "turn": [
+    0,
+    14068.284169053823,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -3.27,
+    0.0,
+    12.92
+   ],
+   "turn": [
+    0,
+    14205.79193310386,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    11.2,
+    0.0,
+    -7.35
+   ],
+   "turn": [
+    0,
+    14343.299697153898,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -13.29,
+    0.0,
+    -2.15
+   ],
+   "turn": [
+    0,
+    14480.807461203936,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    8.39,
+    0.0,
+    10.61
+   ],
+   "turn": [
+    0,
+    14618.315225253975,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    0.99,
+    0.0,
+    -13.55
+   ],
+   "turn": [
+    0,
+    14755.822989304012,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -9.93,
+    0.0,
+    9.37
+   ],
+   "turn": [
+    0,
+    14893.33075335405,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    13.72,
+    0.0,
+    -0.2
+   ],
+   "turn": [
+    0,
+    15030.838517404089,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -10.3,
+    0.0,
+    -9.16
+   ],
+   "turn": [
+    0,
+    15168.346281454125,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    1.41,
+    0.0,
+    13.77
+   ],
+   "turn": [
+    0,
+    15305.854045504164,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    8.3,
+    0.0,
+    -11.16
+   ],
+   "turn": [
+    0,
+    15443.361809554202,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -13.72,
+    0.0,
+    2.63
+   ],
+   "turn": [
+    0,
+    15580.86957360424,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    11.95,
+    0.0,
+    7.36
+   ],
+   "turn": [
+    0,
+    15718.377337654278,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -3.86,
+    0.0,
+    -13.56
+   ],
+   "turn": [
+    0,
+    15855.885101704316,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -6.34,
+    0.0,
+    12.66
+   ],
+   "turn": [
+    0,
+    15993.392865754353,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    13.28,
+    0.0,
+    -5.07
+   ],
+   "turn": [
+    0,
+    16130.900629804388,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -13.28,
+    0.0,
+    -5.25
+   ],
+   "turn": [
+    0,
+    16268.408393854426,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    4.11,
+    0.0,
+    -13.8
+   ],
+   "turn": [
+    0,
+    16543.4239219545,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -12.4,
+    0.0,
+    7.43
+   ],
+   "turn": [
+    0,
+    16680.93168600454,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    14.23,
+    0.0,
+    2.91
+   ],
+   "turn": [
+    0,
+    16818.43945005458,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -8.56,
+    0.0,
+    -11.8
+   ],
+   "turn": [
+    0,
+    16955.947214104617,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -1.67,
+    0.0,
+    14.54
+   ],
+   "turn": [
+    0,
+    17093.454978154656,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    11.1,
+    0.0,
+    -9.64
+   ],
+   "turn": [
+    0,
+    17230.96274220469,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -14.75,
+    0.0,
+    -0.39
+   ],
+   "turn": [
+    0,
+    17368.47050625473,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    10.65,
+    0.0,
+    10.3
+   ],
+   "turn": [
+    0,
+    17505.978270304768,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -0.9,
+    0.0,
+    -14.85
+   ],
+   "turn": [
+    0,
+    17643.486034354806,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -9.4,
+    0.0,
+    11.6
+   ],
+   "turn": [
+    0,
+    17780.993798404845,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    14.83,
+    0.0,
+    -2.22
+   ],
+   "turn": [
+    0,
+    17918.501562454883,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -12.48,
+    0.0,
+    -8.41
+   ],
+   "turn": [
+    0,
+    18056.00932650492,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    3.53,
+    0.0,
+    14.69
+   ],
+   "turn": [
+    0,
+    18193.517090554957,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    7.35,
+    0.0,
+    -13.27
+   ],
+   "turn": [
+    0,
+    18331.024854604995,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -14.43,
+    0.0,
+    4.84
+   ],
+   "turn": [
+    0,
+    18468.532618655034,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    13.96,
+    0.0,
+    6.21
+   ],
+   "turn": [
+    0,
+    18606.040382705072,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -6.13,
+    0.0,
+    -14.06
+   ],
+   "turn": [
+    0,
+    18743.54814675511,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -5.0,
+    0.0,
+    14.56
+   ],
+   "turn": [
+    0,
+    18881.05591080515,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    13.57,
+    0.0,
+    -7.39
+   ],
+   "turn": [
+    0,
+    19018.563674855184,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -15.05,
+    0.0,
+    -3.73
+   ],
+   "turn": [
+    0,
+    19156.071438905223,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    8.61,
+    0.0,
+    12.97
+   ],
+   "turn": [
+    0,
+    19293.57920295526,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    2.42,
+    0.0,
+    -15.43
+   ],
+   "turn": [
+    0,
+    19431.0869670053,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -12.25,
+    0.0,
+    9.78
+   ],
+   "turn": [
+    0,
+    19568.594731055335,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    15.69,
+    0.0,
+    1.07
+   ],
+   "turn": [
+    0,
+    19706.102495105373,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -10.89,
+    0.0,
+    -11.43
+   ],
+   "turn": [
+    0,
+    19843.61025915541,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    10.51,
+    0.0,
+    -11.93
+   ],
+   "turn": [
+    0,
+    20118.625787255485,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -15.86,
+    0.0,
+    1.7
+   ],
+   "turn": [
+    0,
+    20256.133551305524,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    12.89,
+    0.0,
+    9.49
+   ],
+   "turn": [
+    0,
+    20393.641315355562,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -3.11,
+    0.0,
+    -15.76
+   ],
+   "turn": [
+    0,
+    20531.1490794056,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -8.38,
+    0.0,
+    13.76
+   ],
+   "turn": [
+    0,
+    20668.65684345564,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    15.53,
+    0.0,
+    -4.5
+   ],
+   "turn": [
+    0,
+    20806.164607505678,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -14.54,
+    0.0,
+    -7.19
+   ],
+   "turn": [
+    0,
+    20943.672371555713,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    5.88,
+    0.0,
+    15.17
+   ],
+   "turn": [
+    0,
+    21081.18013560575,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    5.93,
+    0.0,
+    -15.21
+   ],
+   "turn": [
+    0,
+    21218.68789965579,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -14.7,
+    0.0,
+    7.23
+   ],
+   "turn": [
+    0,
+    21356.19566370583,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    15.77,
+    0.0,
+    4.61
+   ],
+   "turn": [
+    0,
+    21493.703427755867,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -8.54,
+    0.0,
+    -14.1
+   ],
+   "turn": [
+    0,
+    21631.211191805905,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -3.24,
+    0.0,
+    16.22
+   ],
+   "turn": [
+    0,
+    21768.71895585594,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    13.38,
+    0.0,
+    -9.81
+   ],
+   "turn": [
+    0,
+    21906.22671990598,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -16.55,
+    0.0,
+    -1.82
+   ],
+   "turn": [
+    0,
+    22043.734483956017,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    11.01,
+    0.0,
+    12.55
+   ],
+   "turn": [
+    0,
+    22181.242248006056,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    0.37,
+    0.0,
+    -16.74
+   ],
+   "turn": [
+    0,
+    22318.750012056094,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -11.62,
+    0.0,
+    12.14
+   ],
+   "turn": [
+    0,
+    22456.257776106133,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    16.82,
+    0.0,
+    -1.11
+   ],
+   "turn": [
+    0,
+    22593.76554015617,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -13.19,
+    0.0,
+    -10.58
+   ],
+   "turn": [
+    0,
+    22731.273304206206,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    2.59,
+    0.0,
+    16.76
+   ],
+   "turn": [
+    0,
+    22868.781068256245,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    9.44,
+    0.0,
+    -14.15
+   ],
+   "turn": [
+    0,
+    23006.288832306283,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -16.57,
+    0.0,
+    4.07
+   ],
+   "turn": [
+    0,
+    23143.79659635632,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    15.01,
+    0.0,
+    8.22
+   ],
+   "turn": [
+    0,
+    23281.304360406357,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    -5.53,
+    0.0,
+    -16.24
+   ],
+   "turn": [
+    0,
+    23418.812124456395,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -6.91,
+    0.0,
+    15.76
+   ],
+   "turn": [
+    0,
+    23556.319888506434,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-stool",
+   "pos": [
+    15.79,
+    0.0,
+    -6.97
+   ],
+   "turn": [
+    0,
+    23693.82765255647,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "shape/column",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.2,
+    0.3,
+    2.2
+   ],
+   "color": [
+    0.3,
+    0.27,
+    0.27
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    0.0,
+    4.1,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.04,
+    20,
+    0.04
+   ],
+   "color": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "model": "shape/sphere",
+   "pos": [
+    0.0,
+    3.2,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.9,
+    0.8
+   ],
+   "color": [
+    1.0,
+    0.88,
+    0.62
+   ],
+   "glow": 1.5
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    0,
+    3.4,
+    0
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.55
+   ],
+   "radius": 25,
+   "strength": 1.0,
+   "flicker": false
+  }
+ ],
+ "scatter": [],
+ "look": {
+  "fog_color": [
+   0.012,
+   0.01,
+   0.014
+  ],
+  "fog_range": [
+   12,
+   44
+  ],
+  "ambient": [
+   0.24,
+   0.22,
+   0.25
+  ],
+  "sun_color": [
+   0.05,
+   0.05,
+   0.06
+  ],
+  "sun_height": 45,
+  "sun_angle": 35,
+  "flicker": 0.4,
+  "zenith": [
+   0,
+   0,
+   0
+  ],
+  "stars": 0,
+  "effects": {
+   "dither": 1.3
+  }
+ },
+ "camera": {
+  "path": [],
+  "seconds": 80,
+  "orbit": {
+   "center": [
+    0,
+    1,
+    0
+   ],
+   "radius": 13,
+   "height": 8
+  }
+ },
+ "walk": {
+  "spawn": [
+   0,
+   20.5,
+   0
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 2.8,
+   "sprintmult": 2.4,
+   "jumpheight": 1.25,
+   "gravity": 15
+  }
+ },
+ "mover": {
+  "item": 159,
+  "motion": "spin",
+  "speed": 0,
+  "radius": 0,
+  "bob": 0.12,
+  "light": {
+   "color": [
+    1.0,
+    0.8,
+    0.52
+   ],
+   "radius": 17
+  }
+ }
+}

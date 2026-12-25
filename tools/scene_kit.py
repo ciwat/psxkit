@@ -25,3 +25,24 @@ def scene(name, ground, look_, items, lights=(), mover=None, spawn=(0, 8, 0), bo
 
 def carried(items, item, motion='spin', speed=20, radius=0, bob=0, light=white, reach=0):
     items.append(item); return dict(item=len(items) - 1, motion=motion, speed=speed, radius=radius, bob=bob, light=dict(color=list(light), radius=reach))
+
+# --- pictures, rooms and corridors ---
+C = 'kaykit/city-builder-bits-'; one = (1., 1., 1.)
+def pic(kind, x, y, z, size, texture, repeat=(1, 1, 1), color=one, turn=0, **more): return sh(kind, x, y, z, size, color, turn, texture=texture, repeat=[max(1, int(round(r))) for r in repeat], **more)
+def slab(x, y, z, w, h, d, texture, unit=2., color=one, **more):
+    """A block whose picture repeats every `unit` along each side."""
+    return pic('box', x, y, z, (w, h, d), texture, (w/unit, h/unit, d/unit), color, **more)
+def room(w, d, h, wall, ceiling, unit=2., color=one, ceiling_unit=2., open_side=False, y=0.):
+    """Four walls and a ceiling round the origin. open_side leaves out the wall at -z."""
+    r = [slab(-w/2 - .2, y, 0, .4, h, d + .8, wall, unit, color), slab(w/2 + .2, y, 0, .4, h, d + .8, wall, unit, color), slab(0, y, d/2 + .2, w, h, .4, wall, unit, color)]
+    if not open_side: r.append(slab(0, y, -d/2 - .2, w, h, .4, wall, unit, color))
+    if ceiling: r.append(slab(0, y + h, 0, w, .3, d, ceiling, ceiling_unit))
+    return r
+def aisle(x, near, far, y, look_y, side=1):
+    """Camera stops: down one side of a long space and back along the other."""
+    z = np.linspace(near, far, 5); return [[x*side, y, a, -x*side*.4, look_y, a - 9] for a in z] + [[-x*side, y, a, x*side*.4, look_y, a - 9] for a in z[::-1]]
+
+def lit(kind, x, y, z, size, color, turn=0, **more):
+    """A shape whose glowing boxes, such as lamps, have no stone joints."""
+    if kind == 'box' and more.get('glow', 0) > .3 and 'texture' not in more: more['texture'] = 'blank'
+    return sh(kind, x, y, z, size, color, turn, **more)

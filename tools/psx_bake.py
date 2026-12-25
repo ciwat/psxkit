@@ -111,7 +111,11 @@ class Bake:
             if tex is not None and uv is not None:
                 im = np.asarray(tex.convert('RGB')); u = (uv[f[k]]*w).sum(1) % 1
                 col = im[np.minimum(((1 - u[:, 1])*im.shape[0]).astype(int), im.shape[0] - 1), np.minimum((u[:, 0]*im.shape[1]).astype(int), im.shape[1] - 1)]*fac
-            else: col = np.broadcast_to(fac*255, (n, 3))
+            else:
+                paint = g.visual.vertex_colors if getattr(g.visual, 'kind', None) == 'vertex' else getattr(g.visual, 'vertex_attributes', {}).get('color')
+                if paint is not None and len(paint) == len(g.vertices):         # molecules are often coloured this way
+                    paint = np.asarray(paint, float)[:, :3]; col = (paint[f[k]]*w).sum(1)*(1 if paint.max() > 1 else 255)
+                else: col = np.broadcast_to(fac*255, (n, 3))
             src.append(np.c_[(A[k]*w).sum(1), col, (c/np.maximum(area[:, None], 1e-12))[k]])
             VV.append(V); FF.append(f + off); off += len(V)
         src = np.concatenate(src); V = np.concatenate(VV); F = np.concatenate(FF)

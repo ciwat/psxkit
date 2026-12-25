@@ -3,25 +3,7 @@
 Open them in the scene editor under "Start from a copy"."""
 import numpy as np
 from scene_kit import *
-
-C = 'kaykit/city-builder-bits-'; one = (1., 1., 1.)
-def pic(kind, x, y, z, size, texture, repeat=(1, 1, 1), color=one, turn=0, **more): return sh(kind, x, y, z, size, color, turn, texture=texture, repeat=[max(1, int(round(r))) for r in repeat], **more)
-_sh = sh
-def sh(kind, x, y, z, size, color, turn=0, **more):
-    if kind == 'box' and more.get('glow', 0) > .3 and 'texture' not in more: more['texture'] = 'blank'     # lamps and lit panels have no joints
-    return _sh(kind, x, y, z, size, color, turn, **more)
-def slab(x, y, z, w, h, d, texture, unit=2., color=one, **more):
-    """A block whose picture repeats every `unit` along each side."""
-    return pic('box', x, y, z, (w, h, d), texture, (w/unit, h/unit, d/unit), color, **more)
-def room(w, d, h, wall, ceiling, unit=2., color=one, ceiling_unit=2., open_side=False, y=0.):
-    """Four walls and a ceiling round the origin. open_side leaves out the wall at -z."""
-    r = [slab(-w/2 - .2, y, 0, .4, h, d + .8, wall, unit, color), slab(w/2 + .2, y, 0, .4, h, d + .8, wall, unit, color), slab(0, y, d/2 + .2, w, h, .4, wall, unit, color)]
-    if not open_side: r.append(slab(0, y, -d/2 - .2, w, h, .4, wall, unit, color))
-    if ceiling: r.append(slab(0, y + h, 0, w, .3, d, ceiling, ceiling_unit))
-    return r
-def aisle(x, near, far, y, look_y, side=1):
-    """Camera stops: down one side of a long space and back along the other."""
-    z = np.linspace(near, far, 5); return [[x*side, y, a, -x*side*.4, look_y, a - 9] for a in z] + [[-x*side, y, a, x*side*.4, look_y, a - 9] for a in z[::-1]]
+from scene_kit import lit as sh
 
 # 1 --- a drained indoor pool; light still ripples on the ceiling
 I, L = room(30, 46, 9.4, 'pool-tile', 'caustics', 2.2, (.95, .95, .92), 5), []

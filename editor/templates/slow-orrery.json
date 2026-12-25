@@ -1,0 +1,1621 @@
+{
+ "version": 1,
+ "name": "slow-orrery",
+ "max_edge": 3,
+ "ground": {
+  "kind": "checks",
+  "color": [
+   0.36,
+   0.27,
+   0.22
+  ],
+  "color2": [
+   0.2,
+   0.15,
+   0.14
+  ],
+  "bounds": [
+   -22,
+   -17,
+   22,
+   17
+  ],
+  "tile": 2,
+  "hills": 0
+ },
+ "items": [
+  {
+   "model": "shape/box",
+   "pos": [
+    -22.2,
+    0.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    17,
+    34.8
+   ],
+   "color": [
+    0.62,
+    0.56,
+    0.52
+   ],
+   "texture": "wallpaper",
+   "repeat": [
+    1,
+    4,
+    9
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    22.2,
+    0.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    17,
+    34.8
+   ],
+   "color": [
+    0.62,
+    0.56,
+    0.52
+   ],
+   "texture": "wallpaper",
+   "repeat": [
+    1,
+    4,
+    9
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    0.0,
+    0.0,
+    17.2
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    44,
+    17,
+    0.4
+   ],
+   "color": [
+    0.62,
+    0.56,
+    0.52
+   ],
+   "texture": "wallpaper",
+   "repeat": [
+    11,
+    4,
+    1
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    0.0,
+    0.0,
+    -17.2
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    44,
+    17,
+    0.4
+   ],
+   "color": [
+    0.62,
+    0.56,
+    0.52
+   ],
+   "texture": "wallpaper",
+   "repeat": [
+    11,
+    4,
+    1
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    0.0,
+    17.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    44,
+    0.3,
+    34
+   ],
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "texture": "concrete",
+   "repeat": [
+    9,
+    1,
+    7
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -18.3,
+    2.0,
+    -16.9
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.7,
+    11,
+    0.2
+   ],
+   "color": [
+    0.52,
+    0.6,
+    0.78
+   ],
+   "glow": 0.65,
+   "texture": "blank"
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -18.3,
+    2.0,
+    -16.75
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.14,
+    11,
+    0.1
+   ],
+   "color": [
+    0.3,
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -18.3,
+    7.5,
+    -16.75
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.7,
+    0.16,
+    0.1
+   ],
+   "color": [
+    0.3,
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -11.0,
+    2.0,
+    -16.9
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.7,
+    11,
+    0.2
+   ],
+   "color": [
+    0.52,
+    0.6,
+    0.78
+   ],
+   "glow": 0.65,
+   "texture": "blank"
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -11.0,
+    2.0,
+    -16.75
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.14,
+    11,
+    0.1
+   ],
+   "color": [
+    0.3,
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -11.0,
+    7.5,
+    -16.75
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.7,
+    0.16,
+    0.1
+   ],
+   "color": [
+    0.3,
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -3.7,
+    2.0,
+    -16.9
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.7,
+    11,
+    0.2
+   ],
+   "color": [
+    0.52,
+    0.6,
+    0.78
+   ],
+   "glow": 0.65,
+   "texture": "blank"
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -3.7,
+    2.0,
+    -16.75
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.14,
+    11,
+    0.1
+   ],
+   "color": [
+    0.3,
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -3.7,
+    7.5,
+    -16.75
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.7,
+    0.16,
+    0.1
+   ],
+   "color": [
+    0.3,
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    3.6,
+    2.0,
+    -16.9
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.7,
+    11,
+    0.2
+   ],
+   "color": [
+    0.52,
+    0.6,
+    0.78
+   ],
+   "glow": 0.65,
+   "texture": "blank"
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    3.6,
+    2.0,
+    -16.75
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.14,
+    11,
+    0.1
+   ],
+   "color": [
+    0.3,
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    3.6,
+    7.5,
+    -16.75
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.7,
+    0.16,
+    0.1
+   ],
+   "color": [
+    0.3,
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    10.9,
+    2.0,
+    -16.9
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.7,
+    11,
+    0.2
+   ],
+   "color": [
+    0.52,
+    0.6,
+    0.78
+   ],
+   "glow": 0.65,
+   "texture": "blank"
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    10.9,
+    2.0,
+    -16.75
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.14,
+    11,
+    0.1
+   ],
+   "color": [
+    0.3,
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    10.9,
+    7.5,
+    -16.75
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.7,
+    0.16,
+    0.1
+   ],
+   "color": [
+    0.3,
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    18.2,
+    2.0,
+    -16.9
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.7,
+    11,
+    0.2
+   ],
+   "color": [
+    0.52,
+    0.6,
+    0.78
+   ],
+   "glow": 0.65,
+   "texture": "blank"
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    18.2,
+    2.0,
+    -16.75
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.14,
+    11,
+    0.1
+   ],
+   "color": [
+    0.3,
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    18.2,
+    7.5,
+    -16.75
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.7,
+    0.16,
+    0.1
+   ],
+   "color": [
+    0.3,
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "model": "shape/column",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    5,
+    0.6,
+    5
+   ],
+   "color": [
+    0.32,
+    0.24,
+    0.2
+   ]
+  },
+  {
+   "model": "shape/column",
+   "pos": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.7,
+    7,
+    0.7
+   ],
+   "color": [
+    0.74,
+    0.56,
+    0.26
+   ]
+  },
+  {
+   "model": "shape/sphere",
+   "pos": [
+    0.0,
+    6.6,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    3.4,
+    3.4,
+    3.4
+   ],
+   "color": [
+    1.0,
+    0.82,
+    0.5
+   ],
+   "texture": "blank",
+   "repeat": [
+    1,
+    1,
+    1
+   ],
+   "glow": 0.7
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    1.67,
+    8.16,
+    1.99
+   ],
+   "turn": [
+    0,
+    40,
+    0
+   ],
+   "scale": [
+    0.16,
+    0.16,
+    5.2
+   ],
+   "color": [
+    0.74,
+    0.56,
+    0.26
+   ]
+  },
+  {
+   "model": "shape/sphere",
+   "pos": [
+    3.34,
+    7.65,
+    3.98
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "texture": "moon",
+   "repeat": [
+    1,
+    1,
+    1
+   ],
+   "glow": 0.12
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    1.04,
+    8.3,
+    -3.86
+   ],
+   "turn": [
+    0,
+    165,
+    0
+   ],
+   "scale": [
+    0.16,
+    0.16,
+    8
+   ],
+   "color": [
+    0.74,
+    0.56,
+    0.26
+   ]
+  },
+  {
+   "model": "shape/sphere",
+   "pos": [
+    2.07,
+    6.9,
+    -7.73
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2,
+    2,
+    2
+   ],
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "texture": "background-radiation",
+   "repeat": [
+    1,
+    1,
+    1
+   ],
+   "glow": 0.12
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -5.46,
+    8.46,
+    1.46
+   ],
+   "turn": [
+    0,
+    285,
+    0
+   ],
+   "scale": [
+    0.16,
+    0.16,
+    11.3
+   ],
+   "color": [
+    0.74,
+    0.56,
+    0.26
+   ]
+  },
+  {
+   "model": "shape/sphere",
+   "pos": [
+    -10.91,
+    5.3,
+    2.92
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    3.6,
+    3.6,
+    3.6
+   ],
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "texture": "gas-giant",
+   "repeat": [
+    1,
+    1,
+    1
+   ],
+   "glow": 0.12
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -4.07,
+    8.61,
+    -5.82
+   ],
+   "turn": [
+    0,
+    215,
+    0
+   ],
+   "scale": [
+    0.16,
+    0.16,
+    14.2
+   ],
+   "color": [
+    0.74,
+    0.56,
+    0.26
+   ]
+  },
+  {
+   "model": "shape/sphere",
+   "pos": [
+    -8.14,
+    7.35,
+    -11.63
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.7,
+    1.7,
+    1.7
+   ],
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "texture": "cells",
+   "repeat": [
+    1,
+    1,
+    1
+   ],
+   "glow": 0.12
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    -10.0
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    -8.85
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    -7.7
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    -6.55
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    -5.4
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    -4.25
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    -3.1
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    -1.95
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    -0.8
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    0.35
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    1.5
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    2.65
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    3.8
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    4.95
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    6.1
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    7.25
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    8.4
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    -20.4,
+    0.0,
+    9.55
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    -10.0
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    -8.85
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    -7.7
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    -6.55
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    -5.4
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    -4.25
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    -3.1
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    -1.95
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    -0.8
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    0.35
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    1.5
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    3.8
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    4.95
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    6.1
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    7.25
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    8.4
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    20.4,
+    0.0,
+    9.55
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/furniture-bits-chair-b",
+   "pos": [
+    7.0,
+    0.0,
+    9.0
+   ],
+   "turn": [
+    0,
+    215,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "shape/sphere",
+   "pos": [
+    0.0,
+    5.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "texture": "moon",
+   "repeat": [
+    1,
+    1,
+    1
+   ],
+   "glow": 0.3
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -18.3,
+    6,
+    -12.5
+   ],
+   "color": [
+    0.5,
+    0.6,
+    0.9
+   ],
+   "radius": 17,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -3.700000000000001,
+    6,
+    -12.5
+   ],
+   "color": [
+    0.5,
+    0.6,
+    0.9
+   ],
+   "radius": 17,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    10.899999999999999,
+    6,
+    -12.5
+   ],
+   "color": [
+    0.5,
+    0.6,
+    0.9
+   ],
+   "radius": 17,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    0,
+    8,
+    2.6
+   ],
+   "color": [
+    1.0,
+    0.78,
+    0.46
+   ],
+   "radius": 17,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    0,
+    3,
+    6
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "radius": 9,
+   "strength": 0.6,
+   "flicker": false
+  }
+ ],
+ "scatter": [],
+ "look": {
+  "fog_color": [
+   0.09,
+   0.085,
+   0.12
+  ],
+  "fog_range": [
+   18,
+   80
+  ],
+  "ambient": [
+   0.25,
+   0.23,
+   0.26
+  ],
+  "sun_color": [
+   0.06,
+   0.06,
+   0.08
+  ],
+  "sun_height": 45,
+  "sun_angle": 35,
+  "flicker": 0.2,
+  "zenith": [
+   0.02,
+   0.02,
+   0.04
+  ],
+  "stars": 0,
+  "effects": {}
+ },
+ "camera": {
+  "path": [
+   [
+    14,
+    3,
+    12,
+    0,
+    6,
+    0
+   ],
+   [
+    -2,
+    2.2,
+    13,
+    0,
+    7,
+    -4
+   ],
+   [
+    -16,
+    4,
+    9,
+    2,
+    6,
+    0
+   ],
+   [
+    -15,
+    6,
+    -9,
+    4,
+    5,
+    4
+   ],
+   [
+    0,
+    3,
+    -12,
+    0,
+    6,
+    6
+   ],
+   [
+    15,
+    5,
+    -8,
+    0,
+    5,
+    2
+   ]
+  ],
+  "seconds": 110,
+  "orbit": {
+   "center": [
+    0,
+    1.5,
+    0
+   ],
+   "radius": 14,
+   "height": 5
+  }
+ },
+ "walk": {
+  "spawn": [
+   8,
+   14,
+   24
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 2.8,
+   "sprintmult": 2.4,
+   "jumpheight": 1.25,
+   "gravity": 15
+  }
+ },
+ "mover": {
+  "item": 70,
+  "motion": "orbit",
+  "speed": 3,
+  "radius": 7,
+  "bob": 0,
+  "light": {
+   "color": [
+    0.8,
+    0.85,
+    1.0
+   ],
+   "radius": 8
+  }
+ }
+}

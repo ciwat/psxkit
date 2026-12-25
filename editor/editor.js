@@ -303,11 +303,27 @@ function hint() { $('hint').textContent = mode === 'walk' ? 'WASD or arrows: mov
 
 // ---------- library ----------
 let shown = [];
+async function models() {        // everything that can be placed, asked again after adding files
+  const j = await (await fetch('api/library')).json(), from = $('src').value; shapes = j.shapes; landforms = j.landforms; pictures = j.textures; library.clear();
+  const rows = j.models.map(([key, t, tris, license, review]) => { const kit = Object.keys(GROUPS).find(g => key.startsWith('kaykit/' + g)), group = kit ? 'Kit: ' + GROUPS[kit] : { mine: 'My models', smithsonian: 'Smithsonian', nasa: 'NASA', khronos: 'Khronos', polyhaven: 'Poly Haven' }[key.split('/')[0]] || 'Other'; return { key, title: t, tris, license, review, group, find: (t + ' ' + key).toLowerCase() }; });
+  for (const m of rows) if (m.group === 'My models') library.set(m.key, m); for (const k in shapes) library.set('shape/' + k, { key: 'shape/' + k, title: shapes[k], group: 'Shapes and crystals', find: 'shape ' + shapes[k].toLowerCase() });
+  rows.sort((a, b) => a.key.startsWith('kaykit') === b.key.startsWith('kaykit') ? 0 : a.key.startsWith('kaykit') ? -1 : 1); for (const m of rows) library.set(m.key, m);
+  $('src').replaceChildren(new Option('Everything', '')); for (const g of new Set(['My models', ...[...library.values()].map(m => m.group)])) $('src').add(new Option(g, g)); $('src').value = from; list();
+}
+async function addfiles(files) {
+  let last = null;
+  for (const f of files) {
+    toast('Adding ' + f.name + '…');
+    const r = await fetch('api/model?name=' + encodeURIComponent(f.name), { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: f }).then(r => r.json()).catch(() => ({ error: 'the editor stopped answering' }));
+    if (r.error) toast(f.name + ': ' + r.error); else last = r.added;
+  }
+  if (last) { await models(); $('q').value = ''; $('src').value = 'My models'; list(); toast('Added to My models'); }
+}
 function list() {
-  const q = $('q').value.trim().toLowerCase().split(/\s+/), s = $('src').value; shown = [...library.values()].filter(m => (!s || m.group === s) && q.every(w => m.find.includes(w))); $('count').textContent = shown.length.toLocaleString() + (shown.length === 1 ? ' model' : ' models'); $('models').replaceChildren(); $('models').scrollTop = 0; more();
+  const q = $('q').value.trim().toLowerCase().split(/\s+/), s = $('src').value; shown = [...library.values()].filter(m => (!s || m.group === s) && q.every(w => m.find.includes(w))); $('count').textContent = shown.length.toLocaleString() + (shown.length === 1 ? ' model' : ' models'); $('models').replaceChildren(); $('models').scrollTop = 0; if (s === 'My models' && !shown.length && !$('q').value) $('models').append(el('p', { textContent: 'Nothing here yet. Drop a .glb, .stl, .obj or .ply file on this window, or put it in the models folder and press Refresh.' })); more();
 }
 function more() { for (const m of shown.slice($('models').children.length, $('models').children.length + 60)) {
-  const b = el('button', { title: `${m.title}\n${m.tris ? m.tris.toLocaleString() + ' triangles, ' + m.license : 'Built-in shape'}${m.review ? '\nMay be damaged: check it' : ''}` }, m.key.startsWith('shape/') ? el('b', { textContent: { box: '■', column: '▮', steps: '▙', crystal: '♦', cluster: '❖', arch: '∩', dome: '◓', sphere: '●', ring: '◯', ramp: '◢', tube: '⊖', knot: '∞', mobius: '∝', helix: '⧖', attractor: '∂', sponge: '▦', spiral: '๑' }[m.key.slice(6)] }) : el('img', { loading: 'lazy', alt: '', src: 'thumb/' + m.key }), el('span', { textContent: m.title }));
+  const b = el('button', { title: `${m.title}\n${m.key.startsWith('shape/') ? 'Built-in shape' : (m.tris ? m.tris.toLocaleString() + ' triangles, ' : '') + m.license}${m.review ? '\nMay be damaged: check it' : ''}` }, m.key.startsWith('shape/') ? el('b', { textContent: { box: '■', column: '▮', steps: '▙', crystal: '♦', cluster: '❖', arch: '∩', dome: '◓', sphere: '●', ring: '◯', ramp: '◢', tube: '⊖', knot: '∞', mobius: '∝', helix: '⧖', attractor: '∂', sponge: '▦', spiral: '๑', lattice: '⬡', gyroid: '≋', dendrite: 'Ψ', buckyball: '⚛' }[m.key.slice(6)] }) : el('img', { loading: 'lazy', alt: '', src: 'thumb/' + m.key }), el('span', { textContent: m.title }));
   b.onclick = () => { stopplacing(); b.classList.add('on'); placing = { item: newitem(m.key), on: false }; piece(spec(placing.item)); hint(); over.focus({ preventScroll: true }); }; $('models').append(b); } }
 $('models').addEventListener('scroll', e => { const t = e.target; if (t.scrollTop + t.clientHeight > t.scrollHeight - 400) more(); });
 function newitem(model) { const t = { model, pos: [0, 0, 0], turn: [0, 0, 0], scale: isScan(model) ? 2 : 1 }; if (isScan(model)) t.detail = 'high'; if (model.startsWith('shape/')) t.color = /crystal|cluster/.test(model) ? [.55, .45, .9] : [.6, .58, .56]; if (/crystal|cluster/.test(model)) t.glow = .5; return t; }
@@ -457,10 +473,9 @@ const far = k => { const d = Math.max(0, cam.dist - 6); return { fog_range: [k.f
   const text = u => fetch(u).then(r => r.text()); [MAT, SKY] = await Promise.all([material('psx.material.jxs'), material('psx.sky.jxs')]); quad = mesh(new Float32Array([[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]].flatMap(p => [...p, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])));
   sources = { scenes: await text('max/psx.scenes.js'), walk: await text('max/psx.walk.js') }; const demo = script(sources.scenes, () => {}, {}); along = demo('loop'); effects = demo('effects'); const S = demo('SCENES');
   for (const n in S) { const m = S[n].material, d = norm(m.sun_dir); LOOKS[n] = { fog_color: m.fog_color, fog_range: m.fog_range, ambient: m.ambient, sun_color: m.sun_color, sun_height: Math.round(Math.asin(d[1]) / RAD), sun_angle: Math.round(Math.atan2(d[0], d[2]) / RAD), flicker: m.flicker[0], zenith: S[n].sky.zenith, stars: S[n].sky.stars[0] }; }
-  const j = await (await fetch('api/library')).json(); shapes = j.shapes; landforms = j.landforms; pictures = j.textures; for (const k in shapes) library.set('shape/' + k, { key: 'shape/' + k, title: shapes[k], group: 'Shapes and crystals', find: 'shape ' + shapes[k].toLowerCase() });
-  const rows = j.models.map(([key, t, tris, license, review]) => { const kit = Object.keys(GROUPS).find(g => key.startsWith('kaykit/' + g)), group = kit ? 'Kit: ' + GROUPS[kit] : { smithsonian: 'Smithsonian', nasa: 'NASA', khronos: 'Khronos', polyhaven: 'Poly Haven' }[key.split('/')[0]] || 'Other'; return { key, title: t, tris, license, review, group, find: (t + ' ' + key).toLowerCase() }; });
-  rows.sort((a, b) => a.key.startsWith('kaykit') === b.key.startsWith('kaykit') ? 0 : a.key.startsWith('kaykit') ? -1 : 1); for (const m of rows) library.set(m.key, m);
-  $('src').add(new Option('Everything', '')); for (const g of new Set([...library.values()].map(m => m.group))) $('src').add(new Option(g, g)); $('src').onchange = list; $('q').oninput = list; list(); await scenes();
+  await models(); $('q').oninput = list; $('src').onchange = list; await scenes();
+  $('add').onclick = () => $('file').click(); $('file').onchange = () => { addfiles([...$('file').files]); $('file').value = ''; }; $('rescan').onclick = async () => { for (const k of pieces.keys()) if (k.includes('"mine/')) pieces.delete(k); await models(); toast('Looked in the models folder again'); };
+  addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) addfiles([...e.dataTransfer.files]); });
   let draft = null; try { draft = JSON.parse(localStorage.getItem('psxkit-draft')); } catch {} if (draft && draft.items && draft.items.length) { load(draft, null); home = known.includes(draft.name) ? draft.name : null; } else { load(blank(), null); }
   hint(); status(); addEventListener('beforeunload', e => { if (dirty && scene.items.length) e.preventDefault(); });
   window.editor = { get scene() { return scene; }, get test() { return test; }, get things() { return things; }, get mode() { return mode; }, cam, load, project, aim };   // for the console and tests

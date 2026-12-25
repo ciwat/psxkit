@@ -155,7 +155,7 @@ function draw(view, fov, things, mat_, sky, near = .1, far = 300) {
   const h = low ? SIZE : Math.round(box.clientHeight * k), w = low ? Math.round(SIZE * box.clientWidth / Math.max(box.clientHeight, 1)) : Math.round(box.clientWidth * k);
   if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } c.classList.toggle('pixel', low);
   const aspect = w / h, V = viewmat(view), P = perspective(fov, aspect, near, far), t = Math.tan(fov * RAD / 2), VP = mat(P, V);
-  const plain = low ? { snap: [w, h] } : { snap: [0, 0], affine: [0], bits: [8], dither: [0] };
+  const sn = mat_.snap ? mat_.snap[0] / 320 : 1, plain = low ? { snap: [w * sn, h * sn] } : { snap: [0, 0], affine: [0], bits: [8], dither: [0] };
   gl.viewport(0, 0, w, h); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.activeTexture(gl.TEXTURE0);
   gl.useProgram(MAT.prog); MAT.set({ ...MAT.defaults, ...mat_, ...plain, tex0: 0, modelview: V });
   for (const o of things) { const W = o.world || IDENT; MAT.set({ mvp: mat(VP, W), world: W, modelview: mat(V, W) }); gl.bindTexture(gl.TEXTURE_2D, o.tex); gl.bindVertexArray(o.m.vao); gl.drawArrays(gl.TRIANGLES, 0, o.m.n); }
@@ -185,7 +185,7 @@ function overlay() {
     if (path.length > 1) line(Array.from({ length: 160 }, (_, i) => along(path, i / 160).slice(0, 3)), '#7fc8e8b0', 1.5, true); path.forEach((q, i) => mark(q, 9, '#7fc8e8', sel && sel.kind === 'stop' && sel.i === i, i + 1));
   }
 }
-let along;                              // the camera path function of psx.scenes.js
+let along, effects;                     // the camera path and effects functions of psx.scenes.js
 
 // ---------- pointing at things ----------
 function ray(x, y) { const c = $('over'), v = shot.view, a = (x / c.clientWidth * 2 - 1) * shot.t * shot.aspect, b = (1 - y / c.clientHeight * 2) * shot.t; return [v.pos, norm(add(add(v.fwd, v.right, a), v.up, b))]; }
@@ -307,7 +307,7 @@ function list() {
   const q = $('q').value.trim().toLowerCase().split(/\s+/), s = $('src').value; shown = [...library.values()].filter(m => (!s || m.group === s) && q.every(w => m.find.includes(w))); $('count').textContent = shown.length.toLocaleString() + (shown.length === 1 ? ' model' : ' models'); $('models').replaceChildren(); $('models').scrollTop = 0; more();
 }
 function more() { for (const m of shown.slice($('models').children.length, $('models').children.length + 60)) {
-  const b = el('button', { title: `${m.title}\n${m.tris ? m.tris.toLocaleString() + ' triangles, ' + m.license : 'Built-in shape'}${m.review ? '\nMay be damaged: check it' : ''}` }, m.key.startsWith('shape/') ? el('b', { textContent: { box: '■', column: '▮', steps: '◢', crystal: '♦', cluster: '❖' }[m.key.slice(6)] }) : el('img', { loading: 'lazy', alt: '', src: 'thumb/' + m.key }), el('span', { textContent: m.title }));
+  const b = el('button', { title: `${m.title}\n${m.tris ? m.tris.toLocaleString() + ' triangles, ' + m.license : 'Built-in shape'}${m.review ? '\nMay be damaged: check it' : ''}` }, m.key.startsWith('shape/') ? el('b', { textContent: { box: '■', column: '▮', steps: '▙', crystal: '♦', cluster: '❖', arch: '∩', dome: '◓', sphere: '●', ring: '◯', ramp: '◢', tube: '⊖' }[m.key.slice(6)] }) : el('img', { loading: 'lazy', alt: '', src: 'thumb/' + m.key }), el('span', { textContent: m.title }));
   b.onclick = () => { stopplacing(); b.classList.add('on'); placing = { item: newitem(m.key), on: false }; piece(spec(placing.item)); hint(); over.focus({ preventScroll: true }); }; $('models').append(b); } }
 $('models').addEventListener('scroll', e => { const t = e.target; if (t.scrollTop + t.clientHeight > t.scrollHeight - 400) more(); });
 function newitem(model) { const t = { model, pos: [0, 0, 0], turn: [0, 0, 0], scale: isScan(model) ? 2 : 1 }; if (isScan(model)) t.detail = 'high'; if (model.startsWith('shape/')) t.color = /crystal|cluster/.test(model) ? [.55, .45, .9] : [.6, .58, .56]; if (/crystal|cluster/.test(model)) t.glow = .5; return t; }
@@ -339,7 +339,9 @@ const TABS = {
   Look() {
     const k = scene.look, set = n => v => k[n] = v, presets = el('select'); presets.add(new Option('Copy from a demo scene…', '')); for (const n of Object.keys(LOOKS)) presets.add(new Option(n[0].toUpperCase() + n.slice(1), n)); presets.setAttribute('aria-label', 'Copy a look'); presets.onchange = () => { if (presets.value) { scene.look = clone(LOOKS[presets.value]); commit(); panel(); } };
     return [presets, el('h2', { textContent: 'Sky and fog' }), row('Fog colour', color(() => k.fog_color, set('fog_color'))), row('Fog starts', number(() => k.fog_range[0], v => k.fog_range[0] = v, 1, 0, 900)), row('Fog is total', number(() => k.fog_range[1], v => k.fog_range[1] = v, 1, 1, 1500)), row('Sky colour', color(() => k.zenith, set('zenith'))), row('Stars', ...slider(() => k.stars || 0, set('stars'), 0, 1)),
-      el('h2', { textContent: 'Light' }), row('Everywhere', color(() => k.ambient, set('ambient'))), row('Sun colour', color(() => k.sun_color, set('sun_color'))), row('Sun height', ...slider(() => k.sun_height, set('sun_height'), 0, 90, 1)), row('Sun from', ...slider(() => (k.sun_angle % 360 + 360) % 360, set('sun_angle'), 0, 360, 5)), row('Flicker', ...slider(() => k.flicker || 0, set('flicker'), 0, 1)), el('div', { className: 'bar' }, press('Add a light', addlight))];
+      el('h2', { textContent: 'Light' }), row('Everywhere', color(() => k.ambient, set('ambient'))), row('Sun colour', color(() => k.sun_color, set('sun_color'))), row('Sun height', ...slider(() => k.sun_height, set('sun_height'), 0, 90, 1)), row('Sun from', ...slider(() => (k.sun_angle % 360 + 360) % 360, set('sun_angle'), 0, 360, 5)), row('Flicker', ...slider(() => k.flicker || 0, set('flicker'), 0, 1)), el('div', { className: 'bar' }, press('Add a light', addlight)),
+      el('h2', { textContent: 'Effects' }), ...[['Black surfaces', 'silhouette', 0, 0, 1, .01], ['Scramble', 'scramble', 0, 0, 1, .01], ['Scramble pieces', 'scramble_cells', 16, 4, 64, 4], ['Scramble drift', 'drift', 0, 0, .1, .005], ['Vertex wobble', 'wobble', 1, 1, 6, .25], ['Colour bits', 'bits', 5, 2, 8, 1], ['Dither', 'dither', 1, 0, 3, .1], ['Texture warp', 'warp', 1, 0, 1, 1]]
+        .map(([label, key, plain, lo, hi, by]) => row(label, ...slider(() => k.effects?.[key] ?? plain, v => { (k.effects ||= {})[key] = v; if (v === plain) delete k.effects[key]; }, lo, hi, by)))];
   },
   Ground() {
     const g = scene.ground, land = g.shape || '';
@@ -434,7 +436,8 @@ $('play').onclick = () => trial(false); $('walk').onclick = () => trial(true); $
 function frame() {
   if (mode === 'edit') {
     const k = scene.look; things = visible();
-    draw(eyeview(), FOV, things.map(t => ({ m: t.d.m, tex: t.d.tex })), { ...k, sun_dir: sundir(k.sun_angle, k.sun_height), flicker: [k.flicker || 0], time: [performance.now() / 1000 % 1000], fog_radial: [1], ...far(k) }, { fog_color: k.fog_color, zenith: k.zenith, stars: [k.stars || 0] }, Math.max(.1, cam.dist * .008), 3000); meter();
+    const fx = k.effects || {}, more = effects(fx); if (fx.drift) more.scramble_shift = [(performance.now() / 1000 * fx.drift) % 1, (performance.now() / 1000 * fx.drift * .37) % 1];
+    draw(eyeview(), FOV, things.map(t => ({ m: t.d.m, tex: t.d.tex })), { ...k, ...(fx.warp === 0 && { affine: [0] }), ...more, sun_dir: sundir(k.sun_angle, k.sun_height), flicker: [k.flicker || 0], time: [performance.now() / 1000 % 1000], fog_radial: [1], ...far(k) }, { fog_color: k.fog_color, zenith: k.zenith, stars: [k.stars || 0], ...(more.bits && { bits: more.bits }), ...(more.dither && { dither: more.dither }) }, Math.max(.1, cam.dist * .008), 3000); meter();
   } else {
     if (mode === 'walk') test.walk('bang')(); test.scenes('bang')(); const p = test.mover.position || [0, 0, 0], a = (test.mover.rotatexyz || [0, 0, 0])[1] * RAD, c = Math.cos(a), s = Math.sin(a), W = new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, ...p, 1]);
     const v = mode === 'walk' ? test.scenes('view') : looking(test.cam.position, test.cam.lookat), out = [{ m: test.still, tex: test.tex }, { m: test.moving, tex: test.tex, world: W }];
@@ -447,7 +450,7 @@ const far = k => { const d = Math.max(0, cam.dist - 6); return { fog_range: [k.f
 
 (async () => {
   const text = u => fetch(u).then(r => r.text()); [MAT, SKY] = await Promise.all([material('psx.material.jxs'), material('psx.sky.jxs')]); quad = mesh(new Float32Array([[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]].flatMap(p => [...p, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])));
-  sources = { scenes: await text('max/psx.scenes.js'), walk: await text('max/psx.walk.js') }; const demo = script(sources.scenes, () => {}, {}); along = demo('loop'); const S = demo('SCENES');
+  sources = { scenes: await text('max/psx.scenes.js'), walk: await text('max/psx.walk.js') }; const demo = script(sources.scenes, () => {}, {}); along = demo('loop'); effects = demo('effects'); const S = demo('SCENES');
   for (const n in S) { const m = S[n].material, d = norm(m.sun_dir); LOOKS[n] = { fog_color: m.fog_color, fog_range: m.fog_range, ambient: m.ambient, sun_color: m.sun_color, sun_height: Math.round(Math.asin(d[1]) / RAD), sun_angle: Math.round(Math.atan2(d[0], d[2]) / RAD), flicker: m.flicker[0], zenith: S[n].sky.zenith, stars: S[n].sky.stars[0] }; }
   const j = await (await fetch('api/library')).json(); shapes = j.shapes; landforms = j.landforms; for (const k in shapes) library.set('shape/' + k, { key: 'shape/' + k, title: shapes[k], group: 'Shapes and crystals', find: 'shape ' + shapes[k].toLowerCase() });
   const rows = j.models.map(([key, t, tris, license, review]) => { const kit = Object.keys(GROUPS).find(g => key.startsWith('kaykit/' + g)), group = kit ? 'Kit: ' + GROUPS[kit] : { smithsonian: 'Smithsonian', nasa: 'NASA', khronos: 'Khronos', polyhaven: 'Poly Haven' }[key.split('/')[0]] || 'Other'; return { key, title: t, tris, license, review, group, find: (t + ' ' + key).toLowerCase() }; });

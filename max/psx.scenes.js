@@ -179,13 +179,23 @@ function sundir(angle, height) {        // degrees: angle 0 = towards +z, 90 = t
     var a = angle * Math.PI / 180, h = height * Math.PI / 180;
     return [Math.cos(h) * Math.sin(a), Math.sin(h), Math.cos(h) * Math.cos(a)];
 }
+// the "effects" of a scene's look -> shader settings
+function effects(e) {
+    var out = {}, k, w = e.wobble || 1;
+    for (k in { silhouette: 1, scramble: 1, scramble_cells: 1, bits: 1, dither: 1 }) if (e[k] !== undefined) out[k] = [e[k]];
+    if (w !== 1) out.snap = [320 / w, 180 / w];
+    return out;
+}
 function custom(s) {                    // scene file -> an entry like those in SCENES
     var k = s.look, m = s.mover, home = m ? s.items[m.item].pos : [0, -999, 0], c = s.camera || {}, path = c.path || [];
     var seconds = c.seconds || 40, o = c.orbit || { center: [0, 1.5, 0], radius: 10, height: 3 };
+    var fx = k.effects || {}, material = { fog_color: k.fog_color, fog_range: k.fog_range, ambient: k.ambient,
+        sun_dir: sundir(k.sun_angle, k.sun_height), sun_color: k.sun_color, flicker: [k.flicker || 0] }, extra = effects(fx), n;
+    for (n in extra) material[n] = extra[n];
     return {
         far: Math.max(150, k.fog_range[1] * 1.15),          // large maps see further
-        material: { fog_color: k.fog_color, fog_range: k.fog_range, ambient: k.ambient, sun_dir: sundir(k.sun_angle, k.sun_height),
-                    sun_color: k.sun_color, flicker: [k.flicker || 0] },
+        flat: fx.warp === 0,                                // no texture warp
+        material: material,
         sky: { zenith: k.zenith, stars: [k.stars || 0] },
         frame: function (t) {
             var a = t / seconds * 2 * Math.PI, eye, p = home.slice(), turn = 0, lights = [], l;
@@ -202,7 +212,8 @@ function custom(s) {                    // scene file -> an entry like those in 
                 l = m.light;
                 if (l && l.radius > 0) lights.push([p[0], p[1] + 0.5, p[2], l.radius].concat(l.color));
             }
-            return { eye: eye, position: p, rotate: [0, turn, 0], lights: lights };
+            var params = fx.drift ? { scramble_shift: [(t * fx.drift) % 1, (t * fx.drift * 0.37) % 1] } : null;
+            return { eye: eye, position: p, rotate: [0, turn, 0], lights: lights, params: params };
         }
     };
 }
@@ -213,10 +224,12 @@ var quad = new JitterMatrix(3, "float32", 6);
 function send(o, name, v) { outlet.apply(this, [o, "param", name].concat(v)); }
 function params() {
     var s = SCENES[current], k;
-    for (k in s.material) send(0, k, s.material[k]);
+    var plain = { snap: [320, 180], bits: [5], dither: [1], silhouette: [0], scramble: [0], scramble_cells: [16], scramble_shift: [0, 0] };
+    for (k in plain) if (!s.material[k]) apply(k, plain[k]);     // or the last scene's effects would stay on
+    for (k in s.material) apply(k, s.material[k]);
     for (k in s.sky) send(1, k, s.sky[k]);
     send(1, "fog_color", s.material.fog_color);
-    send(0, "affine", [walking ? 0.7 : 1]);      // full warp swims underfoot
+    send(0, "affine", [s.flat ? 0 : walking ? 0.7 : 1]);      // full warp swims underfoot
     send(0, "fog_radial", [walking]);
     for (k in overrides) apply(k, overrides[k]);
 }
@@ -283,6 +296,7 @@ function bang() {
 function frame(t) {
     var f = SCENES[current].frame(t), e = f.eye, i;
     send(0, "time", [t]);
+    if (f.params) for (var n in f.params) if (!overrides[n]) send(0, n, f.params[n]);
     for (i = 0; i < 4; i++) {
         var l = f.lights[i] || [0, 0, 0, 1, 0, 0, 0];
         send(0, "l" + i + "_pos", l.slice(0, 4)); send(0, "l" + i + "_color", l.slice(4, 7));

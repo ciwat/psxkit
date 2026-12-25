@@ -51,3 +51,11 @@ The `maxslope` walking setting stops the walker climbing ground steeper than tha
 The six large templates in `editor/templates/` are written by `python tools/make_worlds.py`.
 Run `python tools/make_worlds.py 5` for a different set of maps; things placed by hand move with the land's height,
 but it is worth walking the result to check nothing landed somewhere awkward.
+
+## Effects and new shapes
+
+`look.effects` sets per-scene effects, all optional: `silhouette` (0 to 1, surfaces go black), `scramble` (0 to 1) with
+`scramble_cells` and `drift` (how fast the scrambled texture slides), `wobble` (above 1 gives a coarser vertex grid),
+`bits` (colour bits per channel), `dither`, and `warp` (0 turns texture warp off).
+
+Shapes: `box`, `column`, `steps`, `crystal`, `cluster`, `arch`, `dome` (with a doorway), `sphere`, `ring`, `ramp`, `tube`.

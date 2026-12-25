@@ -52,3 +52,38 @@ def tier(b, key, img, r0, r1, y0, y1, seg=28):
 def checks(c0, c1, n=64, k=2, seed=1):
     a = np.asarray(tile((255, 255, 255), n, seed, .05), float)/255; m = np.add.outer(np.arange(n)//(n//k), np.arange(n)//(n//k)) % 2
     return Image.fromarray(np.clip(a*np.where(m[..., None], np.array(c1), np.array(c0)), 0, 255).astype('u1'))
+
+def grid(f, nu, nv, flip=False):
+    """Quads of the surface f(u, v), u and v running 0..1. flip turns the faces over."""
+    V = []
+    for i in range(nu):
+        for j in range(nv):
+            q = [f(i/nu, j/nv), f((i + 1)/nu, j/nv), f((i + 1)/nu, (j + 1)/nv), f(i/nu, (j + 1)/nv)]
+            V.append(q[::-1] if flip else q)
+    return V
+
+def solid_quads(kind):
+    """arch, dome, sphere, ramp, ring or tube: about one unit big, standing on the floor."""
+    T = 2*np.pi; c, s = np.cos, np.sin
+    if kind == 'sphere': return grid(lambda u, v: (.5*s(v*np.pi)*s(u*T), .5 - .5*c(v*np.pi), .5*s(v*np.pi)*c(u*T)), 14, 9)
+    if kind == 'dome':
+        q = grid(lambda u, v: (.5*c(v*np.pi/2)*s(u*T), .5*s(v*np.pi/2), .5*c(v*np.pi/2)*c(u*T)), 24, 8)
+        return [f for i, f in enumerate(q) if not (i//8 in (0, 23) and i % 8 < 3)]          # a doorway facing +z
+    if kind == 'ring': return grid(lambda u, v: ((.4 + .1*c(v*T))*c(u*T), .5 + (.4 + .1*c(v*T))*s(u*T), .1*s(v*T)), 24, 8)
+    if kind == 'tube': return grid(lambda u, v: (u - .5, .5 + .5*c(v*T), -.5*s(v*T)), 3, 12, True)
+    if kind == 'ramp':
+        a, b, d, e, f, g = (-.5, 0, .5), (.5, 0, .5), (.5, 0, -.5), (-.5, 0, -.5), (.5, 1, -.5), (-.5, 1, -.5)
+        return [[a, b, f, g], [d, e, g, f], [b, d, f, f], [e, a, g, g]]
+    if kind == 'arch':
+        ri, ro, y0, z = .34, .5, .5, .12; out = []
+        def side(pts):                                  # an outline in x, y, pushed through the depth
+            for (x0, h0), (x1, h1) in zip(pts, pts[1:] + pts[:1]): out.append([(x0, h0, z), (x0, h0, -z), (x1, h1, -z), (x1, h1, z)])
+        def face(q): out.append([(x, h, z) for x, h in q]); out.append([(x, h, -z) for x, h in q[::-1]])
+        for sign in (-1, 1):
+            q = [(sign*ri, 0), (sign*ro, 0), (sign*ro, y0), (sign*ri, y0)]; q = q if sign > 0 else q[::-1]; face(q); side(q)
+        for i in range(10):
+            a, b = i*np.pi/10, (i + 1)*np.pi/10
+            P = lambda r, t: (r*c(t), y0 + r*s(t)); face([P(ri, a), P(ro, a), P(ro, b), P(ri, b)])
+            out.append([(*P(ro, a), z), (*P(ro, a), -z), (*P(ro, b), -z), (*P(ro, b), z)]); out.append([(*P(ri, b), z), (*P(ri, b), -z), (*P(ri, a), -z), (*P(ri, a), z)])
+        return out
+    raise ValueError(kind)

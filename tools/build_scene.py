@@ -10,14 +10,15 @@ import numpy as np
 import trimesh
 from PIL import Image
 from psx_bake import Bake, rot_y
-from psx_shapes import SQ, checks, column, surface, tile
+from psx_shapes import SQ, checks, column, solid_quads, surface, tile
 from psx_terrain import SHAPES as LANDFORMS, add_terrain, height_function, place_scatter
 
 DEMOS = 'dungeon city mars hangar fossils reef statues anatomy colossus'.split()
 REMOTE = 'https://raw.githubusercontent.com/ciwat/open-models/main/'
 CACHE = os.path.join(os.path.expanduser('~'), '.cache', 'psxkit')
 PAGE = 512
-SHAPES = {'box': 'Box', 'column': 'Column', 'steps': 'Steps', 'crystal': 'Crystal', 'cluster': 'Crystal cluster'}
+SHAPES = {'box': 'Box', 'column': 'Column', 'steps': 'Steps', 'crystal': 'Crystal', 'cluster': 'Crystal cluster',
+          'arch': 'Arch', 'dome': 'Dome', 'sphere': 'Sphere', 'ring': 'Ring', 'ramp': 'Ramp', 'tube': 'Tube'}
 DETAIL = {'low': (500, 64), 'high': (2000, 128), 'max': (4500, 256)}        # triangles, texture size
 
 class SceneError(ValueError): pass
@@ -80,6 +81,8 @@ def shape(b, kind, color):
         V = [prism(.22, 1., .3)] if kind == 'crystal' else [prism(.13*s, 1.*s, .28*s, (x, 0, z), l, y) for x, z, s, l, y in
             ((0, 0, 1., 4, 20), (.17, .05, .68, 22, 80), (-.16, .08, .74, 20, -70), (.04, -.17, .6, 24, 170), (-.05, .18, .46, 30, 5), (.2, -.14, .42, 34, 130), (-.2, -.12, .38, 36, 230))]
         surface(t, key, img, np.concatenate(V), [SQ]*sum(len(v) for v in V))
+    elif kind in ('arch', 'dome', 'sphere', 'ring', 'ramp', 'tube'):
+        q = solid_quads(kind); surface(t, (kind, rgb(color)), tile(rgb(color), 64, 8, .12, 32 if kind in ('arch', 'ramp', 'dome') else None), q, [SQ]*len(q))
     else:
         img = tile(rgb(color), 64, 6, .12, 32); q = []
         if kind == 'column': column(t, key, img, 0, 0, .5, 1.); a = np.arange(8)*np.pi/4; q = [[(0, 1, 0), (.5*np.sin(k), 1, .5*np.cos(k)), (.5*np.sin(k + np.pi/4), 1, .5*np.cos(k + np.pi/4)), (0, 1, 0)] for k in a]
@@ -166,6 +169,8 @@ def tidy(s):
             raise SceneError('Scatter rule %d is not right: up to 4,000 copies of listed models.' % (i + 1))
         total += r.get('count', 100)
     if total > 8000: raise SceneError('Too many scattered copies: keep it under 8,000.')
+    fx = (s.get('look') or {}).get('effects') or {}
+    if not isinstance(fx, dict) or not all(num(v) for v in fx.values()): raise SceneError('The effects are not right.')
     g = s.get('ground')
     if g and g.get('shape') and (g['shape'] not in LANDFORMS or not all(num(g.get(k, 1)) for k in ('height', 'feature', 'seed', 'high', 'steep', 'tile'))
             or not all(vec(p, 3) or vec(p, 4) for p in g.get('pads') or []) or not all(len(p.get('points', [])) > 1 and all(vec(q, 2) for q in p['points']) and num(p.get('width', 4)) for p in g.get('paths') or [])

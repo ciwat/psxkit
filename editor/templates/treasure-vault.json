@@ -1,0 +1,1616 @@
+{
+ "version": 1,
+ "name": "treasure-vault",
+ "max_edge": 3,
+ "ground": {
+  "kind": "slabs",
+  "color": [
+   0.34,
+   0.28,
+   0.3
+  ],
+  "color2": [
+   0.34,
+   0.28,
+   0.3
+  ],
+  "bounds": [
+   -14,
+   -14,
+   14,
+   14
+  ],
+  "tile": 2,
+  "hills": 0
+ },
+ "items": [
+  {
+   "model": "kaykit/dungeon-remastered-wall-arched",
+   "pos": [
+    -12.0,
+    0.0,
+    -12.0
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-arched",
+   "pos": [
+    12.0,
+    0.0,
+    -12.0
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    -12.0,
+    0.0,
+    -14.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    -12.0,
+    0.0,
+    14.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    -12.0,
+    0.0,
+    -8.0
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    12.0,
+    0.0,
+    -8.0
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    -8.0,
+    0.0,
+    -14.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    -8.0,
+    0.0,
+    14.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-arched",
+   "pos": [
+    -12.0,
+    0.0,
+    -4.0
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-arched",
+   "pos": [
+    12.0,
+    0.0,
+    -4.0
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    -4.0,
+    0.0,
+    -14.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    -4.0,
+    0.0,
+    14.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    -12.0,
+    0.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    12.0,
+    0.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    0.0,
+    0.0,
+    -14.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-doorway",
+   "pos": [
+    0.0,
+    0.0,
+    14.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-arched",
+   "pos": [
+    -12.0,
+    0.0,
+    4.0
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-arched",
+   "pos": [
+    12.0,
+    0.0,
+    4.0
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    4.0,
+    0.0,
+    -14.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    4.0,
+    0.0,
+    14.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    -12.0,
+    0.0,
+    8.0
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    12.0,
+    0.0,
+    8.0
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    8.0,
+    0.0,
+    -14.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    8.0,
+    0.0,
+    14.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-arched",
+   "pos": [
+    -12.0,
+    0.0,
+    12.0
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall-arched",
+   "pos": [
+    12.0,
+    0.0,
+    12.0
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    12.0,
+    0.0,
+    -14.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-wall",
+   "pos": [
+    12.0,
+    0.0,
+    14.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    -7.0,
+    0.0,
+    -8.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-torch-mounted",
+   "pos": [
+    -7.0,
+    2.0,
+    -7.2
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    -7.0,
+    0.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-torch-mounted",
+   "pos": [
+    -7.0,
+    2.0,
+    0.8
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    -7.0,
+    0.0,
+    8.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-torch-mounted",
+   "pos": [
+    -7.0,
+    2.0,
+    8.8
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    7.0,
+    0.0,
+    -8.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-torch-mounted",
+   "pos": [
+    7.0,
+    2.0,
+    -7.2
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    7.0,
+    0.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-torch-mounted",
+   "pos": [
+    7.0,
+    2.0,
+    0.8
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-pillar",
+   "pos": [
+    7.0,
+    0.0,
+    8.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-torch-mounted",
+   "pos": [
+    7.0,
+    2.0,
+    8.8
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -2.57,
+    0.0,
+    -7.97
+   ],
+   "turn": [
+    0,
+    279.91226985126434,
+    0
+   ],
+   "scale": 1.7237777800618743
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    3.66,
+    0.0,
+    -9.5
+   ],
+   "turn": [
+    0,
+    330.56554645755443,
+    0
+   ],
+   "scale": 2.0324723790194614
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    -1.26,
+    0.0,
+    -10.4
+   ],
+   "turn": [
+    0,
+    23.45551105323871,
+    0
+   ],
+   "scale": 1.5819331923727458
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -0.15,
+    0.0,
+    -3.0
+   ],
+   "turn": [
+    0,
+    282.45954696216467,
+    0
+   ],
+   "scale": 2.179962693143411
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    -2.1,
+    0.0,
+    -5.44
+   ],
+   "turn": [
+    0,
+    266.6694538352695,
+    0
+   ],
+   "scale": 1.359017287837896
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    -1.27,
+    0.0,
+    -8.09
+   ],
+   "turn": [
+    0,
+    355.0458777408858,
+    0
+   ],
+   "scale": 2.185288896273492
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -0.3,
+    0.0,
+    -9.35
+   ],
+   "turn": [
+    0,
+    199.61887581486315,
+    0
+   ],
+   "scale": 1.849848296923807
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    2.46,
+    0.0,
+    -11.08
+   ],
+   "turn": [
+    0,
+    218.13801966333466,
+    0
+   ],
+   "scale": 1.444157854168009
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    -5.88,
+    0.0,
+    -9.81
+   ],
+   "turn": [
+    0,
+    22.41125906999883,
+    0
+   ],
+   "scale": 1.234103672174856
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    0.07,
+    0.0,
+    -7.38
+   ],
+   "turn": [
+    0,
+    81.39539785074169,
+    0
+   ],
+   "scale": 1.1593294446753166
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    0.09,
+    0.0,
+    -6.18
+   ],
+   "turn": [
+    0,
+    28.313601756941228,
+    0
+   ],
+   "scale": 1.9385153568031634
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    -3.1,
+    0.0,
+    -8.99
+   ],
+   "turn": [
+    0,
+    68.15952699416314,
+    0
+   ],
+   "scale": 1.385156941269168
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -3.77,
+    0.0,
+    -10.88
+   ],
+   "turn": [
+    0,
+    60.98141270028213,
+    0
+   ],
+   "scale": 1.3209620305965752
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    -0.86,
+    0.0,
+    -10.61
+   ],
+   "turn": [
+    0,
+    79.04760892191484,
+    0
+   ],
+   "scale": 1.9602992208790975
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    3.11,
+    0.0,
+    -10.65
+   ],
+   "turn": [
+    0,
+    64.59642924843372,
+    0
+   ],
+   "scale": 1.0088055933512334
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    1.04,
+    0.0,
+    -7.63
+   ],
+   "turn": [
+    0,
+    213.30944484415355,
+    0
+   ],
+   "scale": 1.7400460101593884
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    0.61,
+    0.0,
+    -9.62
+   ],
+   "turn": [
+    0,
+    5.279948406476884,
+    0
+   ],
+   "scale": 1.8647239982958905
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    0.1,
+    0.0,
+    -7.19
+   ],
+   "turn": [
+    0,
+    325.6515970952519,
+    0
+   ],
+   "scale": 1.1509870895502223
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -5.15,
+    0.0,
+    -10.16
+   ],
+   "turn": [
+    0,
+    205.88072497020423,
+    0
+   ],
+   "scale": 1.7268636317621042
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    1.47,
+    0.0,
+    -11.73
+   ],
+   "turn": [
+    0,
+    200.35544027564308,
+    0
+   ],
+   "scale": 1.6123775209426179
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    2.93,
+    0.0,
+    -10.95
+   ],
+   "turn": [
+    0,
+    146.4716181299472,
+    0
+   ],
+   "scale": 1.8013107246312972
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -1.39,
+    0.0,
+    -4.18
+   ],
+   "turn": [
+    0,
+    249.50185511400952,
+    0
+   ],
+   "scale": 1.8981210781165152
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    1.46,
+    0.0,
+    -7.97
+   ],
+   "turn": [
+    0,
+    119.17106330101569,
+    0
+   ],
+   "scale": 2.0760249683022076
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    4.63,
+    0.0,
+    -6.49
+   ],
+   "turn": [
+    0,
+    46.47043566068057,
+    0
+   ],
+   "scale": 1.598569125956827
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -3.73,
+    0.0,
+    -3.69
+   ],
+   "turn": [
+    0,
+    78.6793191112378,
+    0
+   ],
+   "scale": 1.3738404522608856
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    -0.41,
+    0.0,
+    -7.99
+   ],
+   "turn": [
+    0,
+    70.43023035585504,
+    0
+   ],
+   "scale": 1.0180234194437818
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    -1.63,
+    0.0,
+    -4.44
+   ],
+   "turn": [
+    0,
+    186.13919713547642,
+    0
+   ],
+   "scale": 1.670839089295618
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -1.82,
+    0.0,
+    -7.88
+   ],
+   "turn": [
+    0,
+    204.78756261758363,
+    0
+   ],
+   "scale": 1.6004815926141491
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    3.0,
+    0.0,
+    -11.93
+   ],
+   "turn": [
+    0,
+    269.57615898778204,
+    0
+   ],
+   "scale": 2.1930146335360967
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    4.93,
+    0.0,
+    -12.5
+   ],
+   "turn": [
+    0,
+    342.96655200576964,
+    0
+   ],
+   "scale": 1.1501241465135223
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -0.02,
+    0.0,
+    -10.92
+   ],
+   "turn": [
+    0,
+    219.16798744584273,
+    0
+   ],
+   "scale": 2.0189088177557095
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    -4.67,
+    0.0,
+    -5.46
+   ],
+   "turn": [
+    0,
+    233.58027682629742,
+    0
+   ],
+   "scale": 1.664342251600789
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    2.59,
+    0.0,
+    -8.73
+   ],
+   "turn": [
+    0,
+    47.94067661402113,
+    0
+   ],
+   "scale": 1.1866090480164002
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    0.69,
+    0.0,
+    -5.89
+   ],
+   "turn": [
+    0,
+    12.607696628918648,
+    0
+   ],
+   "scale": 1.5706226330678916
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    2.94,
+    0.0,
+    -9.69
+   ],
+   "turn": [
+    0,
+    113.79259230931635,
+    0
+   ],
+   "scale": 1.0730532685188796
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    2.51,
+    0.0,
+    -4.93
+   ],
+   "turn": [
+    0,
+    133.34607697905687,
+    0
+   ],
+   "scale": 1.1740607819853675
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -1.63,
+    0.0,
+    -7.47
+   ],
+   "turn": [
+    0,
+    48.95624532698398,
+    0
+   ],
+   "scale": 1.484807192487057
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    3.16,
+    0.0,
+    -6.46
+   ],
+   "turn": [
+    0,
+    44.999235667969614,
+    0
+   ],
+   "scale": 1.6812213943668723
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    -4.43,
+    0.0,
+    -7.54
+   ],
+   "turn": [
+    0,
+    340.65550610349936,
+    0
+   ],
+   "scale": 1.492134581305904
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    3.98,
+    0.0,
+    -4.47
+   ],
+   "turn": [
+    0,
+    143.92542510396865,
+    0
+   ],
+   "scale": 1.3999429793935518
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    -1.12,
+    0.0,
+    -7.33
+   ],
+   "turn": [
+    0,
+    318.890406996248,
+    0
+   ],
+   "scale": 2.1180488142735747
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    1.94,
+    0.0,
+    -6.48
+   ],
+   "turn": [
+    0,
+    285.39211275024,
+    0
+   ],
+   "scale": 1.7742414604008077
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    4.36,
+    0.0,
+    -7.83
+   ],
+   "turn": [
+    0,
+    51.540140106429696,
+    0
+   ],
+   "scale": 1.4253372182752067
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    0.8,
+    0.0,
+    -9.43
+   ],
+   "turn": [
+    0,
+    42.33089644547582,
+    0
+   ],
+   "scale": 1.3070849916070075
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    3.99,
+    0.0,
+    -7.57
+   ],
+   "turn": [
+    0,
+    183.84020278545404,
+    0
+   ],
+   "scale": 1.3759428245704568
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    0.42,
+    0.0,
+    -10.4
+   ],
+   "turn": [
+    0,
+    175.70501951125343,
+    0
+   ],
+   "scale": 2.0363420105305137
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    6.47,
+    0.0,
+    -10.96
+   ],
+   "turn": [
+    0,
+    203.15080437926437,
+    0
+   ],
+   "scale": 1.501125637538257
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    -1.16,
+    0.0,
+    -5.88
+   ],
+   "turn": [
+    0,
+    337.8003840351309,
+    0
+   ],
+   "scale": 1.5015405034816078
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -6.68,
+    0.0,
+    -6.93
+   ],
+   "turn": [
+    0,
+    294.98891302403376,
+    0
+   ],
+   "scale": 1.5454161193832636
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    0.96,
+    0.0,
+    -7.91
+   ],
+   "turn": [
+    0,
+    288.6336617932205,
+    0
+   ],
+   "scale": 1.090778636319278
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    -3.02,
+    0.0,
+    -6.17
+   ],
+   "turn": [
+    0,
+    94.82474679024295,
+    0
+   ],
+   "scale": 1.8634667026346448
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -0.81,
+    0.0,
+    -7.44
+   ],
+   "turn": [
+    0,
+    284.9570788458296,
+    0
+   ],
+   "scale": 1.621670440362485
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-medium",
+   "pos": [
+    -1.53,
+    0.0,
+    -10.61
+   ],
+   "turn": [
+    0,
+    146.2131381248597,
+    0
+   ],
+   "scale": 1.8257763611120885
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-small",
+   "pos": [
+    1.64,
+    0.0,
+    -6.4
+   ],
+   "turn": [
+    0,
+    269.3556932473617,
+    0
+   ],
+   "scale": 1.096183582682112
+  },
+  {
+   "model": "kaykit/dungeon-remastered-coin-stack-large",
+   "pos": [
+    -3.38,
+    0.0,
+    -7.66
+   ],
+   "turn": [
+    0,
+    191.81812856572122,
+    0
+   ],
+   "scale": 1.1778740979134243
+  },
+  {
+   "model": "kaykit/dungeon-remastered-chest-gold",
+   "pos": [
+    -4.0,
+    0.0,
+    -5.0
+   ],
+   "turn": [
+    0,
+    30,
+    0
+   ],
+   "scale": 1.3
+  },
+  {
+   "model": "kaykit/dungeon-remastered-chest",
+   "pos": [
+    4.5,
+    0.0,
+    -6.0
+   ],
+   "turn": [
+    0,
+    -40,
+    0
+   ],
+   "scale": 1.3
+  },
+  {
+   "model": "kaykit/dungeon-remastered-chest-gold",
+   "pos": [
+    6.0,
+    0.0,
+    -11.0
+   ],
+   "turn": [
+    0,
+    -15,
+    0
+   ],
+   "scale": 1.6
+  },
+  {
+   "model": "shape/column",
+   "pos": [
+    0.0,
+    0.0,
+    -11.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.6,
+    1.6,
+    2.6
+   ],
+   "color": [
+    0.45,
+    0.1,
+    0.14
+   ]
+  },
+  {
+   "model": "smithsonian/usnm-1127933-150k-571f86e2",
+   "pos": [
+    0.0,
+    2.2,
+    -11.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 2.2,
+   "detail": "high",
+   "tint": [
+    1.0,
+    0.78,
+    0.3
+   ],
+   "glow": 0.45
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -6.02,
+    3,
+    -7
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 9,
+   "strength": 1.0,
+   "flicker": true
+  },
+  {
+   "pos": [
+    -6.02,
+    3,
+    1
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 9,
+   "strength": 1.0,
+   "flicker": true
+  },
+  {
+   "pos": [
+    -6.02,
+    3,
+    9
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 9,
+   "strength": 1.0,
+   "flicker": true
+  },
+  {
+   "pos": [
+    6.02,
+    3,
+    -7
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 9,
+   "strength": 1.0,
+   "flicker": true
+  },
+  {
+   "pos": [
+    6.02,
+    3,
+    1
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 9,
+   "strength": 1.0,
+   "flicker": true
+  },
+  {
+   "pos": [
+    6.02,
+    3,
+    9
+   ],
+   "color": [
+    1.0,
+    0.68,
+    0.35
+   ],
+   "radius": 9,
+   "strength": 1.0,
+   "flicker": true
+  }
+ ],
+ "scatter": [],
+ "look": {
+  "fog_color": [
+   0.03,
+   0.015,
+   0.02
+  ],
+  "fog_range": [
+   8,
+   34
+  ],
+  "ambient": [
+   0.2,
+   0.16,
+   0.18
+  ],
+  "sun_color": [
+   0.1,
+   0.08,
+   0.08
+  ],
+  "sun_height": 45,
+  "sun_angle": 35,
+  "flicker": 0.6,
+  "zenith": [
+   0,
+   0,
+   0
+  ],
+  "stars": 0,
+  "effects": {}
+ },
+ "camera": {
+  "path": [],
+  "seconds": 45,
+  "orbit": {
+   "center": [
+    0,
+    1.5,
+    0
+   ],
+   "radius": 9,
+   "height": 4.5
+  }
+ },
+ "walk": {
+  "spawn": [
+   0,
+   11,
+   0
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 2.8,
+   "sprintmult": 2.4,
+   "jumpheight": 1.25,
+   "gravity": 15
+  },
+  "bounds": [
+   -11,
+   -13,
+   11,
+   13
+  ]
+ },
+ "mover": {
+  "item": 99,
+  "motion": "spin",
+  "speed": 28,
+  "radius": 0,
+  "bob": 0.12,
+  "light": {
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "radius": 10
+  }
+ }
+}

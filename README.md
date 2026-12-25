@@ -34,6 +34,9 @@ After changing a scene, build it and pick it again in Max. To start from somethi
 
 Scenes are plain JSON files: see [docs/scene-file.md](docs/scene-file.md). `python tools/build_scene.py max/psx_<name>_scene.json` builds one without the editor. Each build also writes `psx_<name>_credits.txt`. Most models are CC0; NASA's follow its media guidelines.
 
+There are 25 smaller themed templates too, from `treasure-vault` to `empty-pool` and `mirror-lake`. They are written by
+`tools/make_scenes.py` and `tools/make_quiet_scenes.py`, and their pictures by `tools/make_textures.py`.
+
 For large maps (400 x 400 and up), open one of the templates such as `alpine-pass` or `lighthouse-isle` with **Open…**,
 or choose a **Landform** in the Ground tab. These scenes are much heavier than the small ones: up to about 400,000
 triangles, and a 15 to 60 MB mesh file after **Build for Max**.

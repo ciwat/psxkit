@@ -56,7 +56,7 @@ const blank = () => ({ version: 1, name: 'my-scene', max_edge: 3,
   look: { fog_color: [.16, .15, .26], fog_range: [10, 40], ambient: [.42, .4, .5], sun_color: [.45, .38, .32], sun_height: 50, sun_angle: 35, flicker: .45, zenith: [.04, .05, .14], stars: .4 },
   camera: { path: [], seconds: 40, orbit: { center: [0, 1.5, 0], radius: 11, height: 4 } }, walk: { spawn: [0, 7, 0], params: { eyeheight: 1.65, movespeed: 2.8, sprintmult: 2.4, jumpheight: 1.25, gravity: 15 } } });
 let scene = blank(), sel = null, placing = null, mode = 'edit', tab = 'Object', dirty = false, built = '', library = new Map(), shapes = {};
-let past = [], future = [], now = JSON.stringify(scene), landforms = {};
+let past = [], future = [], now = JSON.stringify(scene), landforms = {}, pictures = [];
 const LAND = { flat: [0, 60], hills: [16, 80], mountains: [45, 90], valley: [40, 75], canyon: [32, 80], craters: [16, 70], island: [24, 70], dunes: [12, 45], marsh: [4, 34] };
 const cam = { target: [0, 1, 0], yaw: 25, pitch: 28, dist: 17 }, FOV = 50;
 const isScan = m => !m.startsWith('kaykit/') && !m.startsWith('shape/');
@@ -77,7 +77,7 @@ function refresh() { $('name').value = scene.name; panel(); status(); }
 
 // ---------- geometry from the converter ----------
 const pieces = new Map();
-const spec = t => t.ground ? { ground: t.ground, scatter: t.scatter } : { model: t.model, ...(t.model.startsWith('shape/') ? { color: t.color } : isScan(t.model) ? { detail: t.detail || 'high', ...(t.shell && { shell: true }), ...(t.tint && { tint: t.tint }) } : {}) };
+const spec = t => t.ground ? { ground: t.ground, scatter: t.scatter } : { model: t.model, ...(t.model.startsWith('shape/') ? { color: t.color, ...(t.texture && { texture: t.texture, ...(t.repeat && { repeat: t.repeat }) }) } : isScan(t.model) ? { detail: t.detail || 'high', ...(t.shell && { shell: true }), ...(t.tint && { tint: t.tint }) } : {}) };
 function piece(s) {
   const key = JSON.stringify(s); if (pieces.has(key)) return pieces.get(key);
   const p = { ready: false, failed: false }; pieces.set(key, p);
@@ -307,7 +307,7 @@ function list() {
   const q = $('q').value.trim().toLowerCase().split(/\s+/), s = $('src').value; shown = [...library.values()].filter(m => (!s || m.group === s) && q.every(w => m.find.includes(w))); $('count').textContent = shown.length.toLocaleString() + (shown.length === 1 ? ' model' : ' models'); $('models').replaceChildren(); $('models').scrollTop = 0; more();
 }
 function more() { for (const m of shown.slice($('models').children.length, $('models').children.length + 60)) {
-  const b = el('button', { title: `${m.title}\n${m.tris ? m.tris.toLocaleString() + ' triangles, ' + m.license : 'Built-in shape'}${m.review ? '\nMay be damaged: check it' : ''}` }, m.key.startsWith('shape/') ? el('b', { textContent: { box: '■', column: '▮', steps: '▙', crystal: '♦', cluster: '❖', arch: '∩', dome: '◓', sphere: '●', ring: '◯', ramp: '◢', tube: '⊖' }[m.key.slice(6)] }) : el('img', { loading: 'lazy', alt: '', src: 'thumb/' + m.key }), el('span', { textContent: m.title }));
+  const b = el('button', { title: `${m.title}\n${m.tris ? m.tris.toLocaleString() + ' triangles, ' + m.license : 'Built-in shape'}${m.review ? '\nMay be damaged: check it' : ''}` }, m.key.startsWith('shape/') ? el('b', { textContent: { box: '■', column: '▮', steps: '▙', crystal: '♦', cluster: '❖', arch: '∩', dome: '◓', sphere: '●', ring: '◯', ramp: '◢', tube: '⊖', knot: '∞', mobius: '∝', helix: '⧖', attractor: '∂', sponge: '▦', spiral: '๑' }[m.key.slice(6)] }) : el('img', { loading: 'lazy', alt: '', src: 'thumb/' + m.key }), el('span', { textContent: m.title }));
   b.onclick = () => { stopplacing(); b.classList.add('on'); placing = { item: newitem(m.key), on: false }; piece(spec(placing.item)); hint(); over.focus({ preventScroll: true }); }; $('models').append(b); } }
 $('models').addEventListener('scroll', e => { const t = e.target; if (t.scrollTop + t.clientHeight > t.scrollHeight - 400) more(); });
 function newitem(model) { const t = { model, pos: [0, 0, 0], turn: [0, 0, 0], scale: isScan(model) ? 2 : 1 }; if (isScan(model)) t.detail = 'high'; if (model.startsWith('shape/')) t.color = /crystal|cluster/.test(model) ? [.55, .45, .9] : [.6, .58, .56]; if (/crystal|cluster/.test(model)) t.glow = .5; return t; }
@@ -330,7 +330,11 @@ const TABS = {
     const m = scene.mover && scene.mover.item === sel.i ? scene.mover : null, scan = isScan(c.model), shape = c.model.startsWith('shape/'), info = library.get(c.model), t = c.turn || (c.turn = [0, 0, 0]); c.scale ??= 1;
     const r = [el('h2', { textContent: title(c.model) }), row('Position', ...vec(c.pos)), row('Turn', ...vec(t, 15)), ...(scan ? [row('Size', number(() => Array.isArray(c.scale) ? Math.max(...c.scale) : c.scale, v => c.scale = v, .1, .05, 200))] : Array.isArray(c.scale) ? [row('Size', ...vec(c.scale, .1, ['width', 'height', 'depth'], .01, 200))] : [row('Size', number(() => c.scale, v => c.scale = v, .1, .01, 200), press('Stretch', () => { c.scale = [c.scale, c.scale, c.scale]; panel(); commit(); }))])];
     if (scan) r.push(row('Detail', pick([['low', 'Low: 500 triangles'], ['high', 'High: 2,000 triangles'], ['max', 'Max: 4,500 triangles']], () => c.detail || 'high', v => c.detail = v)), row('CT scan', check(() => c.shell, v => v ? c.shell = true : delete c.shell), el('span', { textContent: 'drop hidden insides' })));
-    if (shape) r.push(row('Colour', color(() => c.color, v => c.color = v)));
+    if (shape) {
+      r.push(row('Colour', color(() => c.color, v => c.color = v)));
+      if (!/crystal|cluster|steps/.test(c.model)) { const p = pick([['', 'Plain colour'], ...pictures.map(n => [n, title(n)])], () => c.texture || '', v => { if (v) { if (!c.texture) c.color = [1, 1, 1]; c.texture = v; } else { delete c.texture; delete c.repeat; } }); p.setAttribute('aria-label', 'Picture'); r.push(row('Picture', p)); }
+      if (c.texture && /box|column|sphere|dome|ring|tube/.test(c.model)) r.push(row('Repeats', ...['across', 'up', 'deep'].slice(0, c.model === 'shape/box' ? 3 : 2).map((n, i) => number(() => c.repeat?.[i] ?? 1, v => { c.repeat = [...(c.repeat || [1, 1, 1])]; c.repeat[i] = Math.round(v); }, 1, 1, 40, 'Repeats ' + n))));
+    }
     r.push(row('Glow', ...slider(() => c.glow || 0, v => c.glow = v, 0, 2)), row('Moves', check(() => m, v => { if (v) scene.mover = { item: sel.i, motion: 'spin', speed: 45, radius: 4, bob: 0, light: { color: [1, .8, .5], radius: 0 } }; else delete scene.mover; }), el('span', { textContent: 'one object per scene' })));
     if (m) { m.light ||= { color: [1, .8, .5], radius: 0 }; r.push(row('Motion', pick([['spin', 'Turn on the spot'], ['orbit', 'Circle around']], () => m.motion, v => m.motion = v)), row('Speed', number(() => m.speed, v => m.speed = v, 5), el('span', { textContent: '° / s' })), ...(m.motion === 'orbit' ? [row('Circle', number(() => m.radius || 0, v => m.radius = v, .5, 0, 100))] : []), row('Bob', ...slider(() => m.bob || 0, v => m.bob = v, 0, 1)), row('Carries light', number(() => m.light.radius, v => m.light.radius = v, .5, 0, 40, 'Reach'), color(() => m.light.color, v => m.light.color = v))); }
     r.push(el('div', { className: 'bar' }, press('Copy', duplicate), press('Drop to floor', drop), press('Delete', remove))); if (scene.ground.kind !== 'none') r.push(el('div', { className: 'bar' }, press('Scatter copies', () => { let s = Array.isArray(c.scale) ? Math.max(...c.scale) : c.scale; if (scene.ground.shape && c.model.startsWith('kaykit/') && s <= 1.5) s *= 5;    // kit pieces are toy sized
@@ -353,6 +357,7 @@ const TABS = {
       if (!scene.camera.path.length) { scene.camera.orbit = { center: [0, 4, 0], radius: 140, height: g.height + 25 }; scene.camera.seconds = 150; } if (v === 'island' || v === 'marsh') g.water ??= v === 'marsh' ? -.4 : 0; else delete g.water;
     });
     const r = [row('Landform', form), row('Pattern', pick([['slabs', 'Stone slabs'], ['plain', 'Plain'], ['checks', 'Checks'], ['none', 'No ground']], () => g.kind, v => g.kind = v))]; if (g.kind === 'none') return r;
+    r.push(row('Picture', pick([['', 'Use the pattern'], ...pictures.map(n => [n, title(n)])], () => g.texture || '', v => { if (v) { if (!g.texture) g.color = [1, 1, 1]; g.texture = v; } else delete g.texture; })));
     // land settings take effect when you finish typing, since each change remakes the whole map
     const set = (name, get, put, step_, min, max) => { const e = el('input', { type: 'number', step: step_, value: +(+get()).toFixed(2) }); e.setAttribute('aria-label', name); e.onchange = () => { const v = parseFloat(e.value); if (isFinite(v)) reshape(() => put(Math.max(min, Math.min(max, v)))); }; return e; };
     const size = (a, b) => set(a ? 'depth' : 'width', () => g.bounds[b] - g.bounds[a], v => { const m = (g.bounds[a] + g.bounds[b]) / 2; g.bounds[a] = m - v / 2; g.bounds[b] = m + v / 2; }, 2, 2, 800);
@@ -452,7 +457,7 @@ const far = k => { const d = Math.max(0, cam.dist - 6); return { fog_range: [k.f
   const text = u => fetch(u).then(r => r.text()); [MAT, SKY] = await Promise.all([material('psx.material.jxs'), material('psx.sky.jxs')]); quad = mesh(new Float32Array([[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]].flatMap(p => [...p, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])));
   sources = { scenes: await text('max/psx.scenes.js'), walk: await text('max/psx.walk.js') }; const demo = script(sources.scenes, () => {}, {}); along = demo('loop'); effects = demo('effects'); const S = demo('SCENES');
   for (const n in S) { const m = S[n].material, d = norm(m.sun_dir); LOOKS[n] = { fog_color: m.fog_color, fog_range: m.fog_range, ambient: m.ambient, sun_color: m.sun_color, sun_height: Math.round(Math.asin(d[1]) / RAD), sun_angle: Math.round(Math.atan2(d[0], d[2]) / RAD), flicker: m.flicker[0], zenith: S[n].sky.zenith, stars: S[n].sky.stars[0] }; }
-  const j = await (await fetch('api/library')).json(); shapes = j.shapes; landforms = j.landforms; for (const k in shapes) library.set('shape/' + k, { key: 'shape/' + k, title: shapes[k], group: 'Shapes and crystals', find: 'shape ' + shapes[k].toLowerCase() });
+  const j = await (await fetch('api/library')).json(); shapes = j.shapes; landforms = j.landforms; pictures = j.textures; for (const k in shapes) library.set('shape/' + k, { key: 'shape/' + k, title: shapes[k], group: 'Shapes and crystals', find: 'shape ' + shapes[k].toLowerCase() });
   const rows = j.models.map(([key, t, tris, license, review]) => { const kit = Object.keys(GROUPS).find(g => key.startsWith('kaykit/' + g)), group = kit ? 'Kit: ' + GROUPS[kit] : { smithsonian: 'Smithsonian', nasa: 'NASA', khronos: 'Khronos', polyhaven: 'Poly Haven' }[key.split('/')[0]] || 'Other'; return { key, title: t, tris, license, review, group, find: (t + ' ' + key).toLowerCase() }; });
   rows.sort((a, b) => a.key.startsWith('kaykit') === b.key.startsWith('kaykit') ? 0 : a.key.startsWith('kaykit') ? -1 : 1); for (const m of rows) library.set(m.key, m);
   $('src').add(new Option('Everything', '')); for (const g of new Set([...library.values()].map(m => m.group))) $('src').add(new Option(g, g)); $('src').onchange = list; $('q').oninput = list; list(); await scenes();

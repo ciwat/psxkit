@@ -1,0 +1,523 @@
+{
+ "version": 1,
+ "name": "sponge-chapel",
+ "max_edge": 3,
+ "ground": {
+  "kind": "slabs",
+  "color": [
+   0.5,
+   0.47,
+   0.55
+  ],
+  "color2": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "bounds": [
+   -44,
+   -44,
+   44,
+   44
+  ],
+  "tile": 9,
+  "hills": 0,
+  "texture": "interference"
+ },
+ "items": [
+  {
+   "model": "shape/sponge",
+   "pos": [
+    0.0,
+    -13.56,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    40.5,
+    40.5,
+    40.5
+   ],
+   "color": [
+    0.6,
+    0.58,
+    0.64
+   ]
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    19.4,
+    0.1,
+    0.0
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    13.4,
+    13.3,
+    0.3
+   ],
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "texture": "stained-glass",
+   "repeat": [
+    1,
+    1,
+    1
+   ],
+   "glow": 0.45
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    0.0,
+    0.1,
+    -19.4
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    13.4,
+    13.3,
+    0.3
+   ],
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "texture": "stained-glass",
+   "repeat": [
+    1,
+    1,
+    1
+   ],
+   "glow": 0.45
+  },
+  {
+   "model": "shape/box",
+   "pos": [
+    -19.4,
+    0.1,
+    -0.0
+   ],
+   "turn": [
+    0,
+    270,
+    0
+   ],
+   "scale": [
+    13.4,
+    13.3,
+    0.3
+   ],
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "texture": "stained-glass",
+   "repeat": [
+    1,
+    1,
+    1
+   ],
+   "glow": 0.45
+  },
+  {
+   "model": "kaykit/city-builder-bits-bench",
+   "pos": [
+    -3.0,
+    0.0,
+    4.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 6.5
+  },
+  {
+   "model": "kaykit/city-builder-bits-bench",
+   "pos": [
+    3.0,
+    0.0,
+    4.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 6.5
+  },
+  {
+   "model": "kaykit/city-builder-bits-bench",
+   "pos": [
+    -3.0,
+    0.0,
+    7.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 6.5
+  },
+  {
+   "model": "kaykit/city-builder-bits-bench",
+   "pos": [
+    3.0,
+    0.0,
+    7.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 6.5
+  },
+  {
+   "model": "kaykit/city-builder-bits-bench",
+   "pos": [
+    -3.0,
+    0.0,
+    10.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 6.5
+  },
+  {
+   "model": "kaykit/city-builder-bits-bench",
+   "pos": [
+    3.0,
+    0.0,
+    10.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 6.5
+  },
+  {
+   "model": "kaykit/city-builder-bits-bench",
+   "pos": [
+    -3.0,
+    0.0,
+    13.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 6.5
+  },
+  {
+   "model": "kaykit/city-builder-bits-bench",
+   "pos": [
+    3.0,
+    0.0,
+    13.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 6.5
+  },
+  {
+   "model": "shape/mobius",
+   "pos": [
+    0.0,
+    2.4,
+    -6.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    5.4,
+    5.4,
+    5.4
+   ],
+   "color": [
+    0.95,
+    0.9,
+    0.8
+   ],
+   "glow": 0.45
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    0.0,
+    5,
+    15.0
+   ],
+   "color": [
+    1.0,
+    0.6,
+    0.85
+   ],
+   "radius": 13,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    0.0,
+    5,
+    8.0
+   ],
+   "color": [
+    1.0,
+    0.6,
+    0.85
+   ],
+   "radius": 13,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    15.0,
+    5,
+    9.18485099360515e-16
+   ],
+   "color": [
+    0.6,
+    0.7,
+    1.0
+   ],
+   "radius": 13,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    8.0,
+    5,
+    4.898587196589413e-16
+   ],
+   "color": [
+    0.6,
+    0.7,
+    1.0
+   ],
+   "radius": 13,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    1.83697019872103e-15,
+    5,
+    -15.0
+   ],
+   "color": [
+    0.8,
+    0.6,
+    1.0
+   ],
+   "radius": 13,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    9.797174393178826e-16,
+    5,
+    -8.0
+   ],
+   "color": [
+    0.8,
+    0.6,
+    1.0
+   ],
+   "radius": 13,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -15.0,
+    5,
+    -2.7554552980815444e-15
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.55
+   ],
+   "radius": 13,
+   "strength": 1.0,
+   "flicker": false
+  },
+  {
+   "pos": [
+    -8.0,
+    5,
+    -1.4695761589768238e-15
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.55
+   ],
+   "radius": 13,
+   "strength": 1.0,
+   "flicker": false
+  }
+ ],
+ "scatter": [],
+ "look": {
+  "fog_color": [
+   0.13,
+   0.1,
+   0.18
+  ],
+  "fog_range": [
+   18,
+   95
+  ],
+  "ambient": [
+   0.27,
+   0.25,
+   0.33
+  ],
+  "sun_color": [
+   0.3,
+   0.26,
+   0.3
+  ],
+  "sun_height": 35,
+  "sun_angle": 20,
+  "flicker": 0.4,
+  "zenith": [
+   0.03,
+   0.02,
+   0.06
+  ],
+  "stars": 0.6,
+  "effects": {}
+ },
+ "camera": {
+  "path": [
+   [
+    0,
+    3,
+    34,
+    0,
+    5,
+    0
+   ],
+   [
+    2,
+    3,
+    16,
+    0,
+    4,
+    -6
+   ],
+   [
+    5,
+    5,
+    4,
+    0,
+    4,
+    -8
+   ],
+   [
+    0,
+    4,
+    1,
+    -12,
+    5,
+    -2
+   ],
+   [
+    -2,
+    5,
+    6,
+    0,
+    4,
+    -10
+   ],
+   [
+    -2,
+    4,
+    22,
+    0,
+    5,
+    0
+   ]
+  ],
+  "seconds": 100,
+  "orbit": {
+   "center": [
+    0,
+    1.5,
+    0
+   ],
+   "radius": 14,
+   "height": 5
+  }
+ },
+ "walk": {
+  "spawn": [
+   0,
+   31,
+   0
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 2.8,
+   "sprintmult": 2.4,
+   "jumpheight": 1.25,
+   "gravity": 15
+  }
+ },
+ "mover": {
+  "item": 12,
+  "motion": "spin",
+  "speed": 10,
+  "radius": 0,
+  "bob": 0.25,
+  "light": {
+   "color": [
+    1.0,
+    0.9,
+    0.75
+   ],
+   "radius": 16
+  }
+ }
+}

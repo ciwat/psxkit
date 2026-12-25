@@ -87,3 +87,87 @@ def solid_quads(kind):
             out.append([(*P(ro, a), z), (*P(ro, a), -z), (*P(ro, b), -z), (*P(ro, b), z)]); out.append([(*P(ri, b), z), (*P(ri, b), -z), (*P(ri, a), -z), (*P(ri, a), z)])
         return out
     raise ValueError(kind)
+
+def around(path, r, sides=6, closed=True):
+    """Quads of a tube of radius r along a list of points."""
+    P = np.asarray(path, float); n = len(P); T = np.roll(P, -1, 0) - np.roll(P, 1, 0)
+    if not closed: T[0], T[-1] = P[1] - P[0], P[-1] - P[-2]
+    T /= np.linalg.norm(T, axis=1, keepdims=True); up = np.array([0, 1., 0]) if abs(T[0][1]) < .9 else np.array([1., 0, 0]); A = np.zeros_like(P)
+    for i in range(n): up = up - T[i]*(up @ T[i]); up /= np.linalg.norm(up); A[i] = up                    # carried along, so the tube does not twist suddenly
+    B = np.cross(T, A); a = np.arange(sides)*2*np.pi/sides; R = P[:, None] + r*(np.cos(a)[None, :, None]*A[:, None] + np.sin(a)[None, :, None]*B[:, None])
+    twist = 0
+    if closed: twist = int(np.argmin([np.linalg.norm(R[-1] - np.roll(R[0], -k, 0)) for k in range(sides)]))
+    V = []
+    for i in range(n if closed else n - 1):
+        j, k = (i + 1) % n, twist if closed and i == n - 1 else 0
+        V += [[R[i, m], R[i, (m + 1) % sides], R[j, (m + 1 + k) % sides], R[j, (m + k) % sides]] for m in range(sides)]
+    return V
+
+def fit(V):
+    """Scale to one unit at the longest side, standing on the floor, centred."""
+    V = np.asarray(V, float); lo, hi = V.reshape(-1, 3).min(0), V.reshape(-1, 3).max(0); c = (lo + hi)/2; c[1] = lo[1]; return (V - c)/(hi - lo).max()
+
+def maths_quads(kind):
+    """knot, mobius, helix, attractor, sponge or spiral."""
+    t = np.linspace(0, 2*np.pi, 90, endpoint=False); c, s = np.cos, np.sin
+    if kind == 'knot': return fit(around(np.stack([s(t) + 2*s(2*t), c(t) - 2*c(2*t), -s(3*t)], 1), .42, 7))
+    if kind == 'mobius':
+        f = lambda u, v: ((1 + v*c(u/2))*c(u), (1 + v*c(u/2))*s(u), v*s(u/2)); V = []
+        for i in range(48):
+            a, b = i*2*np.pi/48, (i + 1)*2*np.pi/48
+            for v0, v1 in ((-.36, 0), (0, .36)): q = [f(a, v0), f(b, v0), f(b, v1), f(a, v1)]; V += [q, q[::-1]]
+        return fit(V)
+    if kind == 'helix':                                         # two strands joined by rungs
+        h = np.linspace(0, 1, 44); V = []; side = [np.stack([.17*c(h*13 + o), h, .17*s(h*13 + o)], 1) for o in (0, 2.5)]
+        for p in side: V += around(p, .028, 5, False)
+        for i in range(1, 43, 2): V += around([side[0][i], side[1][i]], .013, 4, False)
+        return fit(V)
+    if kind == 'attractor':                                     # the Lorenz system
+        p = np.array([1., 1., 20.]); P = []
+        for i in range(9200):
+            p = p + .004*np.array([10*(p[1] - p[0]), p[0]*(28 - p[2]) - p[1], p[0]*p[1] - 8/3*p[2]])
+            if i > 1000 and i % 13 == 0: P.append((p[0], p[2], p[1]))
+        return fit(around(P, .42, 4, False))
+    if kind == 'sponge':                                        # Menger sponge, two levels
+        n = 9; F = np.ones((n, n, n), bool)
+        for i in np.ndindex(n, n, n):
+            for d in (1, 3):
+                if sum((k//d) % 3 == 1 for k in i) > 1: F[i] = False
+        G = np.pad(F, 1); V = []
+        for ax, d, q in ((0, 1, [(1, 0, 1), (1, 0, 0), (1, 1, 0), (1, 1, 1)]), (0, -1, [(0, 0, 0), (0, 0, 1), (0, 1, 1), (0, 1, 0)]), (1, 1, [(0, 1, 1), (1, 1, 1), (1, 1, 0), (0, 1, 0)]),
+                         (1, -1, [(0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)]), (2, 1, [(0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)]), (2, -1, [(1, 0, 0), (0, 0, 0), (0, 1, 0), (1, 1, 0)])):
+            for i in np.argwhere(F & ~np.roll(G, -d, ax)[1:-1, 1:-1, 1:-1]): V.append([i + np.array(k) for k in q])
+        return fit(V)
+    if kind == 'spiral':                                        # a stair winding once round, rising one unit
+        V = []; n = 20
+        for i in range(n):
+            a, b = i*2*np.pi/n, (i + 1.15)*2*np.pi/n; y1 = (i + 1)/n; y0 = y1 - 1.6/n; p = lambda r, w, y: (r*s(w), y, r*c(w))
+            for r0, r1 in ((.1, .3), (.3, .5)): V += [[p(r0, a, y1), p(r1, a, y1), p(r1, b, y1), p(r0, b, y1)], [p(r0, b, y0), p(r1, b, y0), p(r1, a, y0), p(r0, a, y0)], [p(r1, a, y0), p(r0, a, y0), p(r0, a, y1), p(r1, a, y1)][::-1], [p(r0, b, y0), p(r1, b, y0), p(r1, b, y1), p(r0, b, y1)][::-1]]
+            V.append([p(.5, a, y0), p(.5, b, y0), p(.5, b, y1), p(.5, a, y1)])
+        for i in range(8): V.append([p(.1, i*np.pi/4, 0), p(.1, (i + 1)*np.pi/4, 0), p(.1, (i + 1)*np.pi/4, 1.), p(.1, i*np.pi/4, 1.)])
+        return V
+    raise ValueError(kind)
+
+def picture_quads(kind, rep):
+    """Quads and tile coordinates that show a picture rep times across each face, or wrapped round a curved shape."""
+    rx, ry, rz = rep; V, U = [], []
+    if kind == 'box':
+        for o, a, b, na, nb in (((-.5, 0, .5), (1, 0, 0), (0, 1, 0), rx, ry), ((.5, 0, -.5), (-1, 0, 0), (0, 1, 0), rx, ry), ((.5, 0, .5), (0, 0, -1), (0, 1, 0), rz, ry),
+                                ((-.5, 0, -.5), (0, 0, 1), (0, 1, 0), rz, ry), ((-.5, 1, .5), (1, 0, 0), (0, 0, -1), rx, rz), ((-.5, 0, -.5), (1, 0, 0), (0, 0, 1), rx, rz)):
+            o, a, b = map(np.array, (o, a, b))
+            for i in range(na):
+                for j in range(nb): V.append([o + a*(i + p)/na + b*(j + q)/nb for p, q in ((0, 0), (1, 0), (1, 1), (0, 1))]); U.append(SQ)
+        return V, U
+    nu, nv = {'sphere': (16, 10), 'dome': (24, 8), 'ring': (24, 8), 'tube': (4, 12), 'column': (12, 1)}[kind]
+    nu, nv = -(-nu//rx)*rx, -(-nv//ry)*ry; T = 2*np.pi; c, s = np.cos, np.sin
+    f = {'sphere': lambda u, v: (.5*s(v*np.pi)*s(u*T), .5 - .5*c(v*np.pi), .5*s(v*np.pi)*c(u*T)), 'dome': lambda u, v: (.5*c(v*np.pi/2)*s(u*T), .5*s(v*np.pi/2), .5*c(v*np.pi/2)*c(u*T)),
+         'ring': lambda u, v: ((.4 + .1*c(v*T))*c(u*T), .5 + (.4 + .1*c(v*T))*s(u*T), .1*s(v*T)), 'tube': lambda u, v: (u - .5, .5 + .5*c(v*T), -.5*s(v*T)), 'column': lambda u, v: (.5*s(u*T), v, .5*c(u*T))}[kind]
+    q = grid(f, nu, nv, kind == 'tube')
+    for k, face in enumerate(q):
+        i, j = divmod(k, nv)
+        if kind == 'dome' and i in (0, nu - 1) and j < nv*3/8: continue
+        a, b = (i % (nu//rx))/(nu//rx), (j % (nv//ry))/(nv//ry); da, db = rx/nu, ry/nv; w = [(a, 1 - b), (a + da, 1 - b), (a + da, 1 - b - db), (a, 1 - b - db)]
+        V.append(face); U.append(w[::-1] if kind == 'tube' else w)
+    if kind == 'column':
+        for i in range(nu): a, b = i*T/nu, (i + 1)*T/nu; V.append([(0, 1, 0), (.5*s(a), 1, .5*c(a)), (.5*s(b), 1, .5*c(b)), (0, 1, 0)]); U.append([(.5, .5), (.5 + .5*s(a), .5 + .5*c(a)), (.5 + .5*s(b), .5 + .5*c(b)), (.5, .5)])
+    return V, U

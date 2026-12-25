@@ -1,32 +1,8 @@
 #!/usr/bin/env python3
 """Write the themed scene templates: python tools/make_scenes.py
 Open them in the scene editor under "Start from a copy"."""
-import json, os
 import numpy as np
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-D = 'kaykit/dungeon-remastered-'; F = 'kaykit/furniture-bits-'; S = 'kaykit/space-base-bits-'; SI = 'smithsonian/'; N = 'nasa/'
-warm = (1., .68, .35); white = (.85, .9, 1.); teal = (.3, .9, .85); violet = (.65, .45, 1.)
-
-def obj(model, x, y, z, scale=1., turn=0, **more):
-    return dict(model=model, pos=[round(float(x), 2), round(float(y), 2), round(float(z), 2)], turn=turn if isinstance(turn, list) else [0, turn, 0], scale=scale, **more)
-def sh(kind, x, y, z, size, color, turn=0, **more): return obj('shape/' + kind, x, y, z, list(size), turn, color=list(color), **more)
-def lamp(x, y, z, color=warm, radius=10, flicker=False, strength=1.): return dict(pos=[x, y, z], color=list(color), radius=radius, strength=strength, flicker=flicker)
-def floor(half, color, kind='slabs', tile=2, **more): return dict(dict(kind=kind, color=list(color), color2=list(more.pop('color2', color)), bounds=[-half, -half, half, half], tile=tile, hills=0), **more)
-def look(fog, zenith, far, ambient, sun=(.4, .36, .34), height=45, angle=35, stars=0, flicker=.4, **effects):
-    return dict(fog_color=list(fog), fog_range=list(far), ambient=list(ambient), sun_color=list(sun), sun_height=height, sun_angle=angle, flicker=flicker, zenith=list(zenith), stars=stars, effects=effects)
-
-def scene(name, ground, look_, items, lights=(), mover=None, spawn=(0, 8, 0), bounds=None, orbit=(14, 5, 1.5), seconds=60, walk=None, scatter=(), max_edge=3):
-    s = dict(version=1, name=name, max_edge=max_edge, ground=ground, items=items, lights=list(lights), scatter=list(scatter), look=look_,
-             camera=dict(path=[], seconds=seconds, orbit=dict(center=[0, orbit[2], 0], radius=orbit[0], height=orbit[1])),
-             walk=dict(spawn=list(spawn), params=dict(dict(eyeheight=1.65, movespeed=2.8, sprintmult=2.4, jumpheight=1.25, gravity=15), **(walk or {}))))
-    if bounds: s['walk']['bounds'] = list(bounds)
-    if mover: s['mover'] = mover
-    with open(os.path.join(HERE, '..', 'editor', 'templates', name + '.json'), 'w') as f: json.dump(s, f, indent=1)
-    print(name, len(items), 'objects')
-
-def carried(items, item, motion='spin', speed=20, radius=0, bob=0, light=white, reach=0):
-    items.append(item); return dict(item=len(items) - 1, motion=motion, speed=speed, radius=radius, bob=bob, light=dict(color=list(light), radius=reach))
+from scene_kit import *
 
 # 1 --- asteroid hopping: stepping stones up to real asteroids, low gravity
 I, L = [], []
@@ -34,8 +10,8 @@ a = 0.
 for i in range(14):
     r = 7 + i*1.9; a += 6/r if i else 0; x, z, y = r*np.sin(a), r*np.cos(a), -.2 + i*.85
     I.append(sh('column', x, y, z, (3.6 - i*.1, .5, 3.6 - i*.1), (.34, .32, .38)))
-    if i % 3 == 0: I.append(sh('crystal', x + .9, y + .5, z, (.8, 1.1, .8), violet, glow=.9)); L.append(lamp(x, y + 2, z, violet, 9))
-for m, x, y, z, s, yaw in (('asteroid-433-eros', 24, 9, -20, 26, 40), ('asteroid-101955-bennu', -26, 14, -8, 18, 0), ('asteroid-25143-itokawa', -6, 20, 30, 22, 100), ('asteroid-4-vesta-b', 50, -6, 34, 30, 0)):
+    if i % 3 == 0: I.append(sh('crystal', x + 1.35*np.sin(a), y + .4, z + 1.35*np.cos(a), (.6, 1.1, .6), violet, glow=.9)); L.append(lamp(x, y + 2, z, violet, 9))
+for m, x, y, z, s, yaw in (('asteroid-433-eros', 24, 9, -20, 26, 40), ('asteroid-101955-bennu', -26, 21, -8, 18, 0), ('asteroid-25143-itokawa', -6, 20, 30, 22, 100), ('asteroid-4-vesta-b', 50, -6, 34, 30, 0)):
     I.append(obj(N + m, x, y, z, s, yaw, detail='high'))
 mv = carried(I, obj(N + 'asteroid-216-kleopatra', 0, 24, 0, 10, detail='high'), speed=14, bob=.6)
 scene('asteroid-hop', dict(floor(60, (0, 0, 0)), kind='none'), look((.01, .01, .03), (0, 0, .02), (60, 220), (.24, .22, .34), (1., .86, .7), 22, 120, stars=1, bits=5), I, L, mv,
@@ -96,7 +72,7 @@ for i in range(46):
     heading += .34 if i % 12 < 8 else -.5; step = 2.5 if i % 6 == 5 else 1.7; x += step*np.sin(heading); z += step*np.cos(heading); y += .45
     w = 2.8 if i % 10 == 9 else 1.6; c = hues[(i//3) % 5]
     I.append(sh('box', x, y, z, (w, .35, w), c, np.degrees(heading)))
-    if i % 10 == 9: I += [sh('ring', x, y + .35, z, (2.6, 2.6, 2.6), c, np.degrees(heading), glow=.7)]; L.append(lamp(float(x), float(y + 3), float(z), c, 12))
+    if i % 10 == 9: I += [sh('ring', x, y - .75, z, (5.2, 5.2, 5.2), c, np.degrees(heading), glow=.7)]; L.append(lamp(float(x), float(y + 3), float(z), c, 12))
 for i in range(40):
     a, r, h = rng.uniform(0, 6.3), rng.uniform(16, 45), rng.uniform(-5, 28)
     I.append(sh(('sphere', 'box', 'ring', 'crystal')[i % 4], r*np.sin(a), h, r*np.cos(a), [float(rng.uniform(1, 3.5))]*3, hues[i % 5], [float(v) for v in rng.uniform(0, 90, 3)], glow=.25))

@@ -81,7 +81,7 @@ def pattern(kind, color, color2, seed):
     if kind == 'checks': return checks(color, color2)
     return tile(color, seed=seed, slabs=32 if kind == 'slabs' else None, amount=.16)
 
-def add_terrain(b, g, rgb):
+def add_terrain(b, g, rgb, picture=None):
     """Ground mesh coloured by height and steepness, with optional paths and water."""
     x0, z0, x1, z1 = g['bounds']; t = max(float(g.get('tile', 3)), .5); h = height_function(g)
     line = lambda a, e: a + t*np.arange(int(np.ceil((e - a)/t - 1e-6)) + 1)
@@ -101,15 +101,18 @@ def add_terrain(b, g, rgb):
         if c.get('path'): layers.append(('path', c['path'], along(C[:, 0], C[:, 2], pts)[0] < w*.5 + 1.2*noise(C[:, 0]/3, C[:, 2]/3, 11)))
     which = np.zeros(len(P), int); imgs = []
     for i, (name, col, mask) in enumerate(layers):
-        which[mask] = i; imgs.append(('ground-' + name, pattern(kind if name == 'base' else 'plain', rgb(col), rgb(g.get('color2') or base), 3 + i)))
+        which[mask] = i
+        if picture and name == 'base': imgs.append(picture); continue
+        imgs.append(('ground-' + name, pattern(kind if name == 'base' else 'plain', rgb(col), rgb(g.get('color2') or base), 3 + i)))
     first = len(b.parts)
     def quads(key, img, P, N, turn):
-        x, y, s = b.page.add(key, img, 64); uv = np.array([(.5, .5), (.5, s - .5), (s - .5, s - .5), (s - .5, .5)])
+        x, y, s = b.page.add(key, img, img.size[0]); uv = np.array([(.5, .5), (.5, s - .5), (s - .5, s - .5), (s - .5, .5)])
         U = (uv[(np.arange(4)[None] + turn[:, None]) % 4] + [x, y])/b.page.size
         for q in ([0, 1, 2], [0, 2, 3]): b.soup(P[:, q], U[:, q], N[:, q])
     turn = (np.abs(noise(C[:, 0]*7.3, C[:, 2]*7.3, 21))*97).astype(int) % 4
     for i, (key, img) in enumerate(imgs):
         m = which == i
+        if key[0] == 'picture': quads(key, img, P[m], N[m], 0*turn[m]); continue                    # kept straight, so it joins up
         if m.any(): quads(key, img, P[m], N[m], turn[m])
     if water is not None:
         m = P[..., 1].min(1) < water

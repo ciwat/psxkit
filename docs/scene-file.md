@@ -59,3 +59,15 @@ but it is worth walking the result to check nothing landed somewhere awkward.
 `bits` (colour bits per channel), `dither`, and `warp` (0 turns texture warp off).
 
 Shapes: `box`, `column`, `steps`, `crystal`, `cluster`, `arch`, `dome` (with a doorway), `sphere`, `ring`, `ramp`, `tube`.
+
+## Pictures and mathematical shapes
+
+`textures/` holds square pictures made by `python tools/make_textures.py`: simulations (`reaction-diffusion`, `cells`, `rule-30`),
+fractals and attractors, sky and planet maps, and plain interior materials. Put your own `.png` or `.jpg` there, named with small letters,
+digits, `-` or `_`, and restart the editor. Pictures are cropped square and reduced to 128 pixels at most.
+
+- On a shape: `"texture": "moon"`, and `"repeat": [across, up, deep]` for box, column, sphere, dome, ring and tube. `color` multiplies the picture.
+- On the ground: `"texture"` replaces the pattern, once per tile.
+
+More shapes: `knot`, `mobius`, `helix`, `attractor` (Lorenz), `sponge` (Menger) and `spiral` (a climbable stair).
+`walk.spawn` takes an optional fourth number, the height to start at: `[x, z, turn, height]`.

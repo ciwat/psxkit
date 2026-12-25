@@ -1,0 +1,268 @@
+{
+ "version": 1,
+ "name": "attractor-shore",
+ "max_edge": 3,
+ "ground": {
+  "kind": "plain",
+  "color": [
+   0.74,
+   0.75,
+   0.78
+  ],
+  "color2": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "bounds": [
+   -150,
+   -150,
+   150,
+   150
+  ],
+  "tile": 5,
+  "hills": 0,
+  "shape": "island",
+  "height": 9,
+  "feature": 48,
+  "seed": 17,
+  "water": 0.3,
+  "water_color": [
+   0.34,
+   0.38,
+   0.42
+  ],
+  "texture": "contours",
+  "colors": {
+   "steep": [
+    0.4,
+    0.4,
+    0.43
+   ]
+  },
+  "steep": 0.8,
+  "pads": [
+   [
+    0,
+    0,
+    26,
+    2.2
+   ]
+  ],
+  "paths": []
+ },
+ "items": [
+  {
+   "model": "shape/attractor",
+   "pos": [
+    0.0,
+    -3.5,
+    -6.0
+   ],
+   "turn": [
+    0,
+    25,
+    0
+   ],
+   "scale": [
+    46,
+    46,
+    46
+   ],
+   "color": [
+    0.24,
+    0.21,
+    0.24
+   ]
+  },
+  {
+   "model": "kaykit/city-builder-bits-bench",
+   "pos": [
+    1.5,
+    2.2,
+    21.0
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "scale": 5.5
+  },
+  {
+   "model": "kaykit/city-builder-bits-streetlight",
+   "pos": [
+    -2.2,
+    2.2,
+    21.5
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ],
+   "scale": 4.6
+  },
+  {
+   "model": "shape/attractor",
+   "pos": [
+    -24.0,
+    1.4,
+    14.0
+   ],
+   "turn": [
+    0,
+    80,
+    0
+   ],
+   "scale": [
+    5,
+    5,
+    5
+   ],
+   "color": [
+    0.3,
+    0.27,
+    0.3
+   ]
+  },
+  {
+   "model": "shape/attractor",
+   "pos": [
+    20.0,
+    1.4,
+    12.0
+   ],
+   "turn": [
+    0,
+    200,
+    0
+   ],
+   "scale": [
+    3.4,
+    3.4,
+    3.4
+   ],
+   "color": [
+    0.3,
+    0.27,
+    0.3
+   ]
+  },
+  {
+   "model": "shape/attractor",
+   "pos": [
+    -16.0,
+    1.4,
+    -22.0
+   ],
+   "turn": [
+    0,
+    140,
+    0
+   ],
+   "scale": [
+    7,
+    7,
+    7
+   ],
+   "color": [
+    0.3,
+    0.27,
+    0.3
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -1.4,
+    6,
+    21.2
+   ],
+   "color": [
+    1.0,
+    0.86,
+    0.6
+   ],
+   "radius": 13,
+   "strength": 1.0,
+   "flicker": true
+  }
+ ],
+ "scatter": [
+  {
+   "models": [
+    "kaykit/medieval-hexagon-pack-rock-single-a",
+    "kaykit/medieval-hexagon-pack-rock-single-b"
+   ],
+   "count": 240,
+   "scale": [
+    2,
+    9
+   ],
+   "slope": 1.5
+  }
+ ],
+ "look": {
+  "fog_color": [
+   0.6,
+   0.62,
+   0.65
+  ],
+  "fog_range": [
+   22,
+   130
+  ],
+  "ambient": [
+   0.52,
+   0.53,
+   0.56
+  ],
+  "sun_color": [
+   0.3,
+   0.3,
+   0.3
+  ],
+  "sun_height": 50,
+  "sun_angle": 30,
+  "flicker": 0.4,
+  "zenith": [
+   0.42,
+   0.45,
+   0.5
+  ],
+  "stars": 0,
+  "effects": {
+   "dither": 1.3
+  }
+ },
+ "camera": {
+  "path": [],
+  "seconds": 130,
+  "orbit": {
+   "center": [
+    0,
+    8,
+    0
+   ],
+   "radius": 48,
+   "height": 15
+  }
+ },
+ "walk": {
+  "spawn": [
+   4,
+   27,
+   0
+  ],
+  "params": {
+   "eyeheight": 1.65,
+   "movespeed": 3.4,
+   "sprintmult": 2.4,
+   "jumpheight": 1.25,
+   "gravity": 15,
+   "maxslope": 1.1
+  }
+ }
+}

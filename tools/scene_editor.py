@@ -9,7 +9,7 @@ import argparse, hashlib, io, json, os, struct, sys, threading, urllib.parse, we
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import numpy as np
 from psx_bake import Bake
-from build_scene import CACHE, LANDFORMS, SHAPES, Library, SceneError, add_ground, add_scatter, build, check_name, names, piece, tidy, write_list, DETAIL
+from build_scene import CACHE, LANDFORMS, SHAPES, TEXTURES, textures, Library, SceneError, add_ground, add_scatter, build, check_name, names, piece, tidy, write_list, DETAIL
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json',
@@ -19,6 +19,8 @@ baking = threading.Lock()
 def version():
     h = hashlib.sha256()
     for f in ('psx_bake.py', 'psx_shapes.py', 'psx_terrain.py', 'build_scene.py'): h.update(open(os.path.join(HERE, f), 'rb').read())
+    if os.path.isdir(TEXTURES):
+        for f in sorted(os.listdir(TEXTURES)): h.update(('%s %d' % (f, os.stat(os.path.join(TEXTURES, f)).st_mtime_ns)).encode())
     return h.hexdigest()[:12]
 
 def geometry(lib, spec, stamp):
@@ -75,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
             with open(self.lib.thumb(rest), 'rb') as f: return self.reply(f.read(), 'image/webp', cache=True)
         if path == '/api/library':
             rows = [[k, r['title'], r['triangles']['after'], r['license'], bool(r.get('review'))] for k, r in self.lib.rows.items()]
-            return self.reply(dict(models=rows, shapes=SHAPES, landforms=LANDFORMS, local=bool(self.lib.root)))
+            return self.reply(dict(models=rows, shapes=SHAPES, landforms=LANDFORMS, textures=textures(), local=bool(self.lib.root)))
         if path == '/api/scenes': return self.reply(dict(scenes=names(self.out), templates=sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'editor', 'templates')) if f.endswith('.json'))))
         if path == '/api/scene': return self.disk(self.out, 'psx_%s_scene.json' % check_name(q.get('name')))
         if path == '/api/piece': return self.reply(geometry(self.lib, json.loads(q.get('spec', '{}')), self.stamp), 'application/octet-stream')
